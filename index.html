@@ -131,5 +131,46 @@ async function copyAppLink(){
 }
 showCalendarPlaceholder();
 </script>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+<script>
+function payWithPaystack(plan) {
+    const plans = {
+        premium: {
+            amount: 1000000,
+            name: "Premium - 30 Days"
+        },
+        vip: {
+            amount: 5000000,
+            name: "VIP - 1 Year"
+        }
+    };
+
+    const selected = plans[plan];
+
+    if (!selected) return;
+
+    const publicKey = "YOUR_PAYSTACK_PUBLIC_TEST_KEY";
+
+    let handler = PaystackPop.setup({
+        key: publicKey,
+        email: prompt("Enter your email address:"),
+        amount: selected.amount,
+        currency: "NGN",
+        ref: "ASTRO_" + Date.now(),
+
+        callback: function(response) {
+            alert("Payment submitted! Reference: " + response.reference +
+            ". Verification is still required before activating your plan.");
+        },
+
+        onClose: function() {
+            alert("Payment window closed.");
+        }
+    });
+
+    handler.openIframe();
+}
+</script>
 </body>
 </html>
