@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1220">
+<meta name="description" content="ASTRO: YAHAYA ABDULLAHI — 28 Moon Stations, zodiac reference and subscription information.">
+<title>ASTRO: YAHAYA ABDULLAHI - Premium Islamic Astrology</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0B1220;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:15px;margin:0}
+.header{background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;padding:25px;border-radius:0 0 25px 25px}
+.logo{width:130px;height:130px;border-radius:50%;border:4px solid #fff;object-fit:cover;background:#fff}
+.card{background:#1A2332;padding:20px;border-radius:20px;margin:15px 0;border:1px solid gold}
+.premium{background:linear-gradient(135deg,#2A1A00,#4A3200);border:2px solid gold}
+.gold{color:gold}
+button{background:gold;color:#000;padding:14px;border:none;border-radius:12px;font-weight:bold;width:100%;margin:6px 0;font-size:16px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn-green{background:#25D366;color:#fff}
+.btn-blue{background:#0A66C2;color:#fff}
+.btn-black{background:#000;color:#fff;border:1px solid gold}
+a{color:gold;text-decoration:none;font-weight:bold}
+.zodiac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.z{background:#0B1220;border:1px solid #333;padding:12px;border-radius:15px;font-size:13px;min-width:0}
+.z img{width:55px;height:55px;border-radius:50%;background:#fff;padding:2px}
+.z b{color:gold;display:block;margin:4px 0}
+input{width:95%;max-width:420px;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
+.price{font-size:28px;color:gold;font-weight:bold}
+.bankbox{background:#fff;color:#000;padding:15px;border-radius:15px;text-align:left;font-size:16px;overflow-wrap:anywhere}
+.small-note{font-size:13px;line-height:1.5;color:#ddd}
+@media(max-width:420px){body{padding:10px}.header{padding:20px 12px}.card{padding:15px}.zodiac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="header">
+<img class="logo" src="https://i.postimg.cc/Hkd1xKST/IMG-20261219-020447.jpg" alt="ASTRO logo">
+<h1>🌙 ASTRO</h1>
+<h2>YAHAYA ABDULLAHI</h2>
+<p>Professional Islamic Astrology | 28 Moon Stations</p>
+<div id="google_translate_element"></div>
+</div>
+<div class="card"><h3>📍 Your Location</h3><p id="loc" role="status" aria-live="polite">Location has not been requested.</p><button type="button" onclick="getLoc()">Refresh Location</button><p class="small-note">Location access is optional. Your coordinates are displayed only on this page.</p></div>
+<div class="card"><h3>🌙 Today's Moon Station - FREE</h3><h2 class="gold" id="moon">Calculation unavailable</h2><p>Sun: <b id="sun">Not calculated</b> | Moon: <b id="moonsign">Not calculated</b></p><p class="small-note">The station display below is a calendar placeholder, not a verified astronomical calculation.</p></div>
+<div class="card"><h3>⭐ 12 Zodiacs - Ruling Planets</h3>
+<div class="zodiac">
+<div class="z"><img alt="Aries symbol" src="https://upload.wikimedia.org/wikipedia/commons/9/92/Aries.svg"><b>♈ Aries</b>Mars - Fire</div>
+<div class="z"><img alt="Taurus symbol" src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Taurus.svg"><b>♉ Taurus</b>Venus - Earth</div>
+<div class="z"><img alt="Gemini symbol" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Gemini.svg"><b>♊ Gemini</b>Mercury - Air</div>
+<div class="z"><img alt="Cancer symbol" src="https://upload.wikimedia.org/wikipedia/commons/1/13/Cancer.svg"><b>♋ Cancer</b>Moon - Water</div>
+<div class="z"><img alt="Leo symbol" src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Leo.svg"><b>♌ Leo</b>Sun - Fire</div>
+<div class="z"><img alt="Virgo symbol" src="https://upload.wikimedia.org/wikipedia/commons/1/19/Virgo.svg"><b>♍ Virgo</b>Mercury - Earth</div>
+<div class="z"><img alt="Libra symbol" src="https://upload.wikimedia.org/wikipedia/commons/7/75/Libra.svg"><b>♎ Libra</b>Venus - Air</div>
+<div class="z"><img alt="Scorpio symbol" src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Scorpio.svg"><b>♏ Scorpio</b>Pluto - Water</div>
+<div class="z"><img alt="Sagittarius symbol" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Sagittarius.svg"><b>♐ Sagittarius</b>Jupiter - Fire</div>
+<div class="z"><img alt="Capricorn symbol" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Capricorn.svg"><b>♑ Capricorn</b>Saturn - Earth</div>
+<div class="z"><img alt="Aquarius symbol" src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Aquarius.svg"><b>♒ Aquarius</b>Uranus - Air</div>
+<div class="z"><img alt="Pisces symbol" src="https://upload.wikimedia.org/wikipedia/commons/3/35/Pisces.svg"><b>♓ Pisces</b>Neptune - Water</div>
+</div></div>
+<div class="card"><h3>📅 Check Your Zodiac</h3><input type="date" id="dob" aria-label="Date of birth" max="9999-12-31" onchange="calcZodiac()"><p id="myzodiac" class="gold" aria-live="polite">Select date of birth</p><p class="small-note">This is a conventional Western zodiac date lookup, not an Islamic religious ruling.</p></div>
+<div class="card premium">
+<h2>👑 ASTRO PREMIUM</h2>
+<p>✅ Personal Full Reading ✅ 28 Huruf ✅ Marriage, Business & Wealth ✅ Private WhatsApp Consultation</p>
+<p class="price">₦10,000 / 30 Days</p>
+<div class="bankbox"><b>💳 Pay With Bank Transfer:</b><br><br>Bank: <b>First Bank Plc</b><br>Account Number: <b>3117651165</b><br>Account Name: <b>ABDULLAHI YAHAYA</b><br><br><small>Bank transfer activation is not automated yet. Do not treat a WhatsApp receipt message as verified payment.</small></div>
+<button class="btn-green" type="button" onclick="openWhatsApp('Assalamu Alaikum, I have made a bank transfer for ASTRO PREMIUM. Please verify my payment.')">🟢 I Have Paid - Contact Support</button>
+<button class="btn-blue" type="button" onclick="alert('Paystack checkout is not configured yet. Please contact support or use the bank transfer details above.')">💳 Pay With Card - Paystack (Coming Soon)</button>
+</div>
+<div class="card premium"><h3>💎 VIP - One Year</h3><p class="price">₦50,000 / Year</p><p>Bank: First Bank Plc | 3117651165 | ABDULLAHI YAHAYA</p><button class="btn-green" type="button" onclick="openWhatsApp('Assalamu Alaikum, I want ASTRO VIP for ₦50,000. Please send the verified payment instructions.')">Join VIP on WhatsApp</button></div>
+<div class="card"><h3>📤 Share This App</h3><button class="btn-green" type="button" onclick="shareApp()">Share on WhatsApp</button><button class="btn-black" type="button" onclick="window.open('https://www.tiktok.com/@k.swisskanopoly','_blank','noopener,noreferrer')">Follow on TikTok @k.swisskanopoly</button><button type="button" onclick="copyAppLink()">📋 Copy App Link</button><p id="copyStatus" class="small-note" aria-live="polite"></p></div>
+<div class="card"><h3>📞 Contact - WhatsApp</h3><p><a href="https://wa.me/2349033030292">📱 +234 903 303 0292</a></p><p><a href="https://wa.me/2347049125344">📱 +234 704 912 5344</a></p><p><a href="https://wa.me/2347018916947">📱 +234 701 891 6947</a></p></div>
+<script>
+const APP_URL = 'https://kswisskanopoly.github.io/astro-app/';
+const stations = ["Al-Sharatain","Al-Butain","Al-Thurayya","Al-Dabaran","Al-Haqa","Al-Hana","Al-Dhira","Al-Nathra","Al-Tarf","Al-Jabha","Al-Zubra","Al-Sarfa","Al-Awwa","Al-Simak","Al-Ghafr","Al-Zubana","Al-Iklil","Al-Qalb","Al-Shawla","Al-Naaim","Al-Balda","Saad Al-Dhabih","Saad Al-Bula","Saad Al-Suud","Saad Al-Akhbiya","Al-Fargh Al-Muqaddam","Al-Fargh Al-Muakhar","Al-Rasha"];
+function showCalendarPlaceholder(){
+  const now = new Date();
+  const index = (now.getDate() - 1) % stations.length;
+  document.getElementById('moon').textContent = (index + 1) + '. ' + stations[index];
+  document.getElementById('sun').textContent = 'Not calculated';
+  document.getElementById('moonsign').textContent = 'Not calculated';
+}
+function getLoc(){
+  const output = document.getElementById('loc');
+  if (!navigator.geolocation) { output.textContent = 'Location is not supported by this browser.'; return; }
+  output.textContent = 'Requesting location permission…';
+  navigator.geolocation.getCurrentPosition(
+    pos => { output.textContent = 'Latitude: ' + pos.coords.latitude.toFixed(4) + ' | Longitude: ' + pos.coords.longitude.toFixed(4); },
+    err => {
+      const messages = {1:'Location permission was denied. You can still use ASTRO.',2:'Your location is currently unavailable.',3:'Location request timed out. Please try again.'};
+      output.textContent = messages[err.code] || 'Unable to retrieve location.';
+    },
+    {enableHighAccuracy:false,timeout:10000,maximumAge:300000}
+  );
+}
+function calcZodiac(){
+  const value = document.getElementById('dob').value;
+  const output = document.getElementById('myzodiac');
+  if (!value) { output.textContent = 'Select date of birth'; return; }
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day || date > new Date()) { output.textContent = 'Please select a valid date that is not in the future.'; return; }
+  const ranges = [
+    ['Capricorn','Saturn',1,19],['Aquarius','Uranus',2,18],['Pisces','Neptune',3,20],
+    ['Aries','Mars',4,19],['Taurus','Venus',5,20],['Gemini','Mercury',6,20],
+    ['Cancer','Moon',7,22],['Leo','Sun',8,22],['Virgo','Mercury',9,22],
+    ['Libra','Venus',10,22],['Scorpio','Pluto',11,21],['Sagittarius','Jupiter',12,21]
+  ];
+  let result;
+  if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) result = ['Capricorn','Saturn'];
+  else {
+    const boundaries = [[1,20],[2,19],[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22]];
+    let idx = boundaries.findIndex(([m,d]) => month < m || (month === m && day < d));
+    if (idx === -1) idx = 0;
+    result = ranges[idx].slice(0,2);
+  }
+  output.textContent = 'Your Zodiac: ' + result[0] + ' | Ruling Planet: ' + result[1];
+}
+function openWhatsApp(message){window.open('https://wa.me/2349033030292?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');}
+function shareApp(){
+  const message = 'Check my ASTRO App - Daily Moon Station and zodiac reference by Yahaya Abdullahi: ' + APP_URL;
+  window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+}
+async function copyAppLink(){
+  const status = document.getElementById('copyStatus');
+  try {
+    if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(APP_URL);
+    status.textContent = 'App link copied.';
+  } catch (error) {
+    status.textContent = 'Copy is unavailable in this browser. App link: ' + APP_URL;
+  }
+}
+showCalendarPlaceholder();
+</script>
+</body>
+</html>
