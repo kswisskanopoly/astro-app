@@ -1,176 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B1220">
-<meta name="description" content="ASTRO: YAHAYA ABDULLAHI — 28 Moon Stations, zodiac reference and subscription information.">
-<title>ASTRO: YAHAYA ABDULLAHI - Premium Islamic Astrology</title>
+<meta name="theme-color" content="#10251f">
+<meta name="description" content="ASTRO: YAHAYA ABDULLAHI — an accessible Islamic, calendar, astronomy and learning reference project.">
+<title>ASTRO: YAHAYA ABDULLAHI</title>
 <style>
-*{box-sizing:border-box}
-body{background:#0B1220;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:15px;margin:0}
-.header{background:linear-gradient(135deg,#FFD700,#B8860B);color:#000;padding:25px;border-radius:0 0 25px 25px}
-.logo{width:130px;height:130px;border-radius:50%;border:4px solid #fff;object-fit:cover;background:#fff}
-.card{background:#1A2332;padding:20px;border-radius:20px;margin:15px 0;border:1px solid gold}
-.premium{background:linear-gradient(135deg,#2A1A00,#4A3200);border:2px solid gold}
-.gold{color:gold}
-button{background:gold;color:#000;padding:14px;border:none;border-radius:12px;font-weight:bold;width:100%;margin:6px 0;font-size:16px;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.btn-green{background:#25D366;color:#fff}
-.btn-blue{background:#0A66C2;color:#fff}
-.btn-black{background:#000;color:#fff;border:1px solid gold}
-a{color:gold;text-decoration:none;font-weight:bold}
-.zodiac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.z{background:#0B1220;border:1px solid #333;padding:12px;border-radius:15px;font-size:13px;min-width:0}
-.z img{width:55px;height:55px;border-radius:50%;background:#fff;padding:2px}
-.z b{color:gold;display:block;margin:4px 0}
-input{width:95%;max-width:420px;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
-.price{font-size:28px;color:gold;font-weight:bold}
-.bankbox{background:#fff;color:#000;padding:15px;border-radius:15px;text-align:left;font-size:16px;overflow-wrap:anywhere}
-.small-note{font-size:13px;line-height:1.5;color:#ddd}
-@media(max-width:420px){body{padding:10px}.header{padding:20px 12px}.card{padding:15px}.zodiac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{color-scheme:dark;--bg:#0b1714;--panel:#142720;--panel2:#1b332a;--gold:#e8c66a;--ink:#f5f4eb;--muted:#c0cec5;--line:#355346;--green:#9bd3ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--gold)}button,input,textarea,select{font:inherit}.wrap{width:min(1050px,92%);margin:auto}.hero{padding:52px 0 38px;background:radial-gradient(ellipse at 85% 0%,#315a43 0,transparent 48%),linear-gradient(140deg,#10251f,#172b23)}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1.05;margin:.25em 0}.hero p{max-width:680px;color:var(--muted);font-size:1.08rem}.tag{display:inline-block;border:1px solid var(--line);padding:5px 11px;border-radius:99px;color:var(--green);font-size:.82rem}.nav{display:flex;gap:8px;flex-wrap:wrap;padding:15px 0}.nav a{padding:7px 11px;border-radius:8px;background:var(--panel);text-decoration:none;font-size:.9rem}.section{padding:30px 0}.section h2{font-size:1.7rem;margin:0 0 8px}.lead{color:var(--muted);max-width:760px;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}.card h3{margin:0 0 8px;color:var(--gold)}.card p{margin:0;color:var(--muted)}.notice{border-left:4px solid var(--gold);padding:12px 15px;background:#1d2a20;color:var(--muted);border-radius:0 10px 10px 0}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;padding:0;list-style:none}.list li{background:var(--panel2);border-radius:8px;padding:8px 10px}.form{display:grid;gap:12px;max-width:650px}.form label{display:grid;gap:5px;color:var(--muted)}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0d1d17;color:var(--ink)}textarea{min-height:115px;resize:vertical}.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--gold);color:#172219;font-weight:750}.status{min-height:1.5em;color:var(--green)}footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}small{color:var(--muted)}@media(min-width:760px){.hero{padding:72px 0 55px}}
 </style>
 </head>
 <body>
-<div class="header">
-<img class="logo" src="https://i.postimg.cc/Hkd1xKST/IMG-20261219-020447.jpg" alt="ASTRO logo">
-<h1>🌙 ASTRO</h1>
-<h2>YAHAYA ABDULLAHI</h2>
-<p>Professional Islamic Astrology | 28 Moon Stations</p>
-<div id="google_translate_element"></div>
-</div>
-<div class="card"><h3>📍 Your Location</h3><p id="loc" role="status" aria-live="polite">Location has not been requested.</p><button type="button" onclick="getLoc()">Refresh Location</button><p class="small-note">Location access is optional. Your coordinates are displayed only on this page.</p></div>
-<div class="card"><h3>🌙 Today's Moon Station - FREE</h3><h2 class="gold" id="moon">Calculation unavailable</h2><p>Sun: <b id="sun">Not calculated</b> | Moon: <b id="moonsign">Not calculated</b></p><p class="small-note">The station display below is a calendar placeholder, not a verified astronomical calculation.</p></div>
-<div class="card"><h3>⭐ 12 Zodiacs - Ruling Planets</h3>
-<div class="zodiac">
-<div class="z"><img alt="Aries symbol" src="https://upload.wikimedia.org/wikipedia/commons/9/92/Aries.svg"><b>♈ Aries</b>Mars - Fire</div>
-<div class="z"><img alt="Taurus symbol" src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Taurus.svg"><b>♉ Taurus</b>Venus - Earth</div>
-<div class="z"><img alt="Gemini symbol" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Gemini.svg"><b>♊ Gemini</b>Mercury - Air</div>
-<div class="z"><img alt="Cancer symbol" src="https://upload.wikimedia.org/wikipedia/commons/1/13/Cancer.svg"><b>♋ Cancer</b>Moon - Water</div>
-<div class="z"><img alt="Leo symbol" src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Leo.svg"><b>♌ Leo</b>Sun - Fire</div>
-<div class="z"><img alt="Virgo symbol" src="https://upload.wikimedia.org/wikipedia/commons/1/19/Virgo.svg"><b>♍ Virgo</b>Mercury - Earth</div>
-<div class="z"><img alt="Libra symbol" src="https://upload.wikimedia.org/wikipedia/commons/7/75/Libra.svg"><b>♎ Libra</b>Venus - Air</div>
-<div class="z"><img alt="Scorpio symbol" src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Scorpio.svg"><b>♏ Scorpio</b>Pluto - Water</div>
-<div class="z"><img alt="Sagittarius symbol" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Sagittarius.svg"><b>♐ Sagittarius</b>Jupiter - Fire</div>
-<div class="z"><img alt="Capricorn symbol" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Capricorn.svg"><b>♑ Capricorn</b>Saturn - Earth</div>
-<div class="z"><img alt="Aquarius symbol" src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Aquarius.svg"><b>♒ Aquarius</b>Uranus - Air</div>
-<div class="z"><img alt="Pisces symbol" src="https://upload.wikimedia.org/wikipedia/commons/3/35/Pisces.svg"><b>♓ Pisces</b>Neptune - Water</div>
-</div></div>
-<div class="card"><h3>📅 Check Your Zodiac</h3><input type="date" id="dob" aria-label="Date of birth" max="9999-12-31" onchange="calcZodiac()"><p id="myzodiac" class="gold" aria-live="polite">Select date of birth</p><p class="small-note">This is a conventional Western zodiac date lookup, not an Islamic religious ruling.</p></div>
-<div class="card premium">
-<h2>👑 ASTRO PREMIUM</h2>
-<p>✅ Personal Full Reading ✅ 28 Huruf ✅ Marriage, Business & Wealth ✅ Private WhatsApp Consultation</p>
-<p class="price">₦10,000 / 30 Days</p>
-<div class="bankbox"><b>💳 Bank transfer:</b><br><br>For payment instructions, contact ASTRO support privately on WhatsApp. Do not send money to account details received from unofficial sources.<br><br><small>Bank transfer activation is not automated yet. Your payment must be verified by support before any plan is activated.</small></div>
-<button class="btn-green" type="button" onclick="openWhatsApp('Assalamu Alaikum, I have made a bank transfer for ASTRO PREMIUM. Please verify my payment.')">🟢 I Have Paid - Contact Support</button>
-<button class="btn-blue" type="button" onclick="alert('Card payment is not available yet. Please contact ASTRO support for private payment instructions.')">💳 Pay With Card - Paystack (Coming Soon)</button>
-</div>
-<div class="card premium"><h3>💎 VIP - One Year</h3><p class="price">₦50,000 / Year</p><p>Contact ASTRO support privately for payment instructions. Bank details are not published on this website.</p><button class="btn-green" type="button" onclick="openWhatsApp('Assalamu Alaikum, I want ASTRO VIP for ₦50,000. Please send the verified payment instructions.')">Join VIP on WhatsApp</button></div>
-<div class="card"><h3>📤 Share This App</h3><button class="btn-green" type="button" onclick="shareApp()">Share on WhatsApp</button><button class="btn-black" type="button" onclick="window.open('https://www.tiktok.com/@k.swisskanopoly','_blank','noopener,noreferrer')">Follow on TikTok @k.swisskanopoly</button><button type="button" onclick="copyAppLink()">📋 Copy App Link</button><p id="copyStatus" class="small-note" aria-live="polite"></p></div>
-<div class="card"><h3>📞 Contact - WhatsApp</h3><p><a href="https://wa.me/2349033030292">📱 +234 903 303 0292</a></p><p><a href="https://wa.me/2347049125344">📱 +234 704 912 5344</a></p><p><a href="https://wa.me/2347018916947">📱 +234 701 891 6947</a></p></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">A reference and learning project</div><h1>🌙 ASTRO</h1><h2>YAHAYA ABDULLAHI</h2><p>Explore Islamic calendar knowledge, Arabic letters, astronomy and carefully sourced learning materials in one accessible place.</p><span class="tag">Big App for Many Users</span> <span class="tag">Early development</span></div></header>
+<main class="wrap">
+<nav class="nav" aria-label="Main navigation"><a href="#moon">Moon stations</a><a href="#huruf">28 Huruf</a><a href="#calendar">Islamic months</a><a href="#references">Quran &amp; Hadith</a><a href="#learning">Daily learning</a><a href="#feedback">Feedback</a></nav>
+<section class="section" id="about"><h2>Welcome to ASTRO</h2><p class="lead">ASTRO is being developed as a broad reference library. The sections below distinguish available educational information from features that are still being prepared.</p><div class="notice"><strong>Accuracy note:</strong> Astronomy and calendar explanations are educational references, not predictions about personal events or substitutes for qualified religious guidance. Religious texts and rulings will be published only with traceable sources and careful review.</div></section>
+<section class="section" id="moon"><h2>🌙 The 28 Moon Stations</h2><p class="lead">The traditional manazil al-qamar divide the Moon's apparent path into 28 stations. This list is a reference, not a calculation of tonight's observed station.</p><div class="grid" id="stations"></div></section>
+<section class="section" id="huruf"><h2>ا 28 Huruf</h2><p class="lead">An introductory Arabic-letter reference. Pronunciation, writing forms and examples will be added with reviewed learning material.</p><div class="card"><div id="letters" aria-label="Arabic alphabet" dir="rtl" style="font-size:2rem;letter-spacing:.15em"></div><small>Arabic letter forms can vary by position in a word.</small></div></section>
+<section class="section" id="calendar"><h2>📅 The 12 Islamic Months</h2><p class="lead">The Hijri calendar is lunar. Month beginnings depend on the calendar authority and local moon-sighting or calculation method.</p><ol class="list" id="months"></ol></section>
+<section class="section" id="references"><h2>📖 Quran and Hadith references</h2><p class="lead">This section is reserved for references with surah/ayah details, Hadith collection and numbering, and source notes. No unsourced quotation is presented as verified content.</p><div class="grid"><article class="card"><h3>Quran</h3><p>Verified verse references and translations will be added with clear attribution.</p></article><article class="card"><h3>Hadith</h3><p>Collection, book/chapter, numbering and grading details will be recorded where available.</p></article><article class="card"><h3>Prayer guidance</h3><p>Practical learning notes will identify differences of scholarly interpretation and point readers to qualified scholars.</p></article></div></section>
+<section class="section" id="learning"><h2>✨ Daily learning — 365 posts planned</h2><p class="lead">A year-round learning collection is planned. Daily posts will be published only after their content and sources are reviewed.</p><div class="card"><h3>Content library status</h3><p>The 365-post library is planned and is not yet published.</p></div><div class="grid" style="margin-top:14px"><article class="card"><h3>5000 Names collection</h3><p>A planned names reference. Any Names of Allah supplied by the project owner must be preserved exactly as supplied and checked before publication.</p></article><article class="card"><h3>Sun, Moon and sky</h3><p>Introductory astronomy explanations, with observable science distinguished from historical cultural systems.</p></article><article class="card"><h3>2 Rakats Salat</h3><p>A planned prayer-learning section. Detailed instructions require reliable references and scholarly review.</p></article></div></section>
+<section class="section" id="feedback"><h2>💬 Help improve ASTRO</h2><p class="lead">Send a correction, suggestion or accessibility issue. Please do not include private or sensitive personal information.</p><form class="form" id="feedbackForm"><label>Topic<select name="category"><option value="suggestion">Suggestion</option><option value="correction">Correction</option><option value="accessibility">Accessibility</option><option value="other">Other</option></select></label><label>Your name (optional)<input name="name" maxlength="80" autocomplete="name"></label><label>Email (optional)<input name="email" type="email" maxlength="254" autocomplete="email"></label><label>Message<textarea name="message" minlength="10" maxlength="2000" required></textarea></label><button class="btn" type="submit">Send feedback</button><p class="status" id="feedbackStatus" role="status" aria-live="polite"></p></form></section>
+</main>
+<footer><div class="wrap"><strong>ASTRO: YAHAYA ABDULLAHI</strong><p>Built for accessible learning. Features marked as planned are not yet available.</p><p><a href="https://github.com/kswisskanopoly/astro-app">Source repository</a> · <a href="https://www.tiktok.com/@k.swisskanopoly">TikTok</a></p><small>ASTRO does not offer personal-event predictions or claim to issue religious rulings.</small></div></footer>
 <script>
-const APP_URL = 'https://kswisskanopoly.github.io/astro-app/';
-const stations = ["Al-Sharatain","Al-Butain","Al-Thurayya","Al-Dabaran","Al-Haqa","Al-Hana","Al-Dhira","Al-Nathra","Al-Tarf","Al-Jabha","Al-Zubra","Al-Sarfa","Al-Awwa","Al-Simak","Al-Ghafr","Al-Zubana","Al-Iklil","Al-Qalb","Al-Shawla","Al-Naaim","Al-Balda","Saad Al-Dhabih","Saad Al-Bula","Saad Al-Suud","Saad Al-Akhbiya","Al-Fargh Al-Muqaddam","Al-Fargh Al-Muakhar","Al-Rasha"];
-function showCalendarPlaceholder(){
-  const now = new Date();
-  const index = (now.getDate() - 1) % stations.length;
-  document.getElementById('moon').textContent = (index + 1) + '. ' + stations[index];
-  document.getElementById('sun').textContent = 'Not calculated';
-  document.getElementById('moonsign').textContent = 'Not calculated';
-}
-function getLoc(){
-  const output = document.getElementById('loc');
-  if (!navigator.geolocation) { output.textContent = 'Location is not supported by this browser.'; return; }
-  output.textContent = 'Requesting location permission…';
-  navigator.geolocation.getCurrentPosition(
-    pos => { output.textContent = 'Latitude: ' + pos.coords.latitude.toFixed(4) + ' | Longitude: ' + pos.coords.longitude.toFixed(4); },
-    err => {
-      const messages = {1:'Location permission was denied. You can still use ASTRO.',2:'Your location is currently unavailable.',3:'Location request timed out. Please try again.'};
-      output.textContent = messages[err.code] || 'Unable to retrieve location.';
-    },
-    {enableHighAccuracy:false,timeout:10000,maximumAge:300000}
-  );
-}
-function calcZodiac(){
-  const value = document.getElementById('dob').value;
-  const output = document.getElementById('myzodiac');
-  if (!value) { output.textContent = 'Select date of birth'; return; }
-  const [year, month, day] = value.split('-').map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day || date > new Date()) { output.textContent = 'Please select a valid date that is not in the future.'; return; }
-  const ranges = [
-    ['Capricorn','Saturn',1,19],['Aquarius','Uranus',2,18],['Pisces','Neptune',3,20],
-    ['Aries','Mars',4,19],['Taurus','Venus',5,20],['Gemini','Mercury',6,20],
-    ['Cancer','Moon',7,22],['Leo','Sun',8,22],['Virgo','Mercury',9,22],
-    ['Libra','Venus',10,22],['Scorpio','Pluto',11,21],['Sagittarius','Jupiter',12,21]
-  ];
-  let result;
-  if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) result = ['Capricorn','Saturn'];
-  else {
-    const boundaries = [[1,20],[2,19],[3,21],[4,20],[5,21],[6,21],[7,23],[8,23],[9,23],[10,23],[11,22],[12,22]];
-    let idx = boundaries.findIndex(([m,d]) => month < m || (month === m && day < d));
-    if (idx === -1) idx = 0;
-    result = ranges[idx].slice(0,2);
-  }
-  output.textContent = 'Your Zodiac: ' + result[0] + ' | Ruling Planet: ' + result[1];
-}
-function openWhatsApp(message){window.open('https://wa.me/2349033030292?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');}
-function shareApp(){
-  const message = 'Check my ASTRO App - Daily Moon Station and zodiac reference by Yahaya Abdullahi: ' + APP_URL;
-  window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
-}
-async function copyAppLink(){
-  const status = document.getElementById('copyStatus');
-  try {
-    if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(APP_URL);
-    status.textContent = 'App link copied.';
-  } catch (error) {
-    status.textContent = 'Copy is unavailable in this browser. App link: ' + APP_URL;
-  }
-}
-showCalendarPlaceholder();
+const stations=["Al-Sharatain","Al-Butain","Al-Thurayya","Al-Dabaran","Al-Haqa","Al-Hana","Al-Dhira","Al-Nathra","Al-Tarf","Al-Jabha","Al-Zubra","Al-Sarfa","Al-Awwa","Al-Simak","Al-Ghafr","Al-Zubana","Al-Iklil","Al-Qalb","Al-Shawla","Al-Naaim","Al-Balda","Saad Al-Dhabih","Saad Al-Bula","Saad Al-Suud","Saad Al-Akhbiya","Al-Fargh Al-Muqaddam","Al-Fargh Al-Muakhar","Al-Rasha"];
+const months=["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Awwal","Jumada al-Thani","Rajab","Sha'ban","Ramadan","Shawwal","Dhu al-Qi'dah","Dhu al-Hijjah"];
+const letters=["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
+const addItems=(id,items,render)=>{const root=document.getElementById(id);items.forEach((item,i)=>{const el=document.createElement(id==="months"?"li":"span");el.textContent=render(item,i);root.appendChild(el);});};
+addItems("stations",stations,(s,i)=>String(i+1).padStart(2,"0")+" · "+s);addItems("months",months,s=>s);addItems("letters",letters,s=>s+" ");
+document.getElementById("feedbackForm").addEventListener("submit",async event=>{event.preventDefault();const form=event.currentTarget;const status=document.getElementById("feedbackStatus");const data=Object.fromEntries(new FormData(form).entries());status.textContent="Sending…";try{const response=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await response.json();if(!response.ok)throw new Error(result.error||"Feedback could not be sent.");status.textContent="Thank you. Your feedback has been received.";form.reset();}catch(error){status.textContent=error.message==="Failed to fetch"?"Feedback service is not connected yet. Please try again later.":error.message;}});
 </script>
-  <script src="https://js.paystack.co/v1/inline.js"></script>
-
-<script>
-function payWithPaystack(plan) {
-    const plans = {
-        premium: {
-            amount: 1000000,
-            name: "Premium - 30 Days"
-        },
-        vip: {
-            amount: 5000000,
-            name: "VIP - 1 Year"
-        }
-    };
-
-    const selected = plans[plan];
-
-    if (!selected) return;
-
-    const publicKey = "pk_test_9529b5aef1c4a4b666e0bae42489711a5847818f";
-
-    let handler = PaystackPop.setup({
-        key: publicKey,
-        email: prompt("Enter your email address:"),
-        amount: selected.amount,
-        currency: "NGN",
-        ref: "ASTRO_" + Date.now(),
-
-        callback: function(response) {
-            alert("Payment submitted! Reference: " + response.reference +
-            ". Verification is still required before activating your plan.");
-        },
-
-        onClose: function() {
-            alert("Payment window closed.");
-        }
-    });
-
-    handler.openIframe();
-}
-</script>
-</body>
-</html>
+</body></html>
