@@ -6,6 +6,7 @@ export async function onRequestPost({ request, env }) {
   if (length > 6000) return json({ error: "Message is too large." }, 413);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Please submit valid form data." }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Please submit a valid feedback object." }, 400);
   const allowed = new Set(["suggestion", "correction", "accessibility", "other"]);
   const category = String(body.category || "other").trim();
   const name = String(body.name || "").trim();
