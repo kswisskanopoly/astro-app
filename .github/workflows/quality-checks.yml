@@ -75,7 +75,7 @@ jobs:
               "astro_ops_tasks",
               "astro_approval_queue",
               "astro_subscriptions",
-              "astro_ops_events",
+              "astro_ops_events",\n              "astro_whatsapp_events",
           }
           actual = {
               row[0]
