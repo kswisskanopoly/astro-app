@@ -1,0 +1,100 @@
+name: ASTRO quality checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/**"
+      - "migrations/**"
+      - "wrangler.toml"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "functions/**"
+      - "migrations/**"
+      - "wrangler.toml"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Pages Functions and D1 schema
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No Pages Functions found."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+
+      - name: Apply and verify D1 migrations in disposable SQLite
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          from pathlib import Path
+
+          db = sqlite3.connect(":memory:")
+          migrations = sorted(Path("migrations").glob("*.sql"))
+          if not migrations:
+              raise SystemExit("No SQL migrations found.")
+
+          for migration in migrations:
+              print(f"Applying {migration}")
+              db.executescript(migration.read_text(encoding="utf-8"))
+
+          expected = {
+              "feedback",
+              "astro_leads",
+              "astro_content_queue",
+              "astro_ops_tasks",
+              "astro_approval_queue",
+              "astro_subscriptions",
+              "astro_ops_events",
+          }
+          actual = {
+              row[0]
+              for row in db.execute(
+                  "SELECT name FROM sqlite_master WHERE type='table'"
+              )
+          }
+          missing = expected - actual
+          if missing:
+              raise SystemExit(f"Missing tables: {sorted(missing)}")
+
+          # Verify important data-integrity constraints remain enforced.
+          try:
+              db.execute(
+                  "INSERT INTO astro_subscriptions "
+                  "(customer_email, plan_code, amount_kobo, provider) "
+                  "VALUES ('test@example.com', 'invalid', 100, 'paystack')"
+              )
+          except sqlite3.IntegrityError:
+              pass
+          else:
+              raise SystemExit("Subscription plan CHECK constraint was not enforced.")
+
+          print(f"PASS: {len(migrations)} migrations applied; {len(expected)} tables verified.")
+          PY
