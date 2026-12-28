@@ -22,9 +22,19 @@ export async function onRequestPost({ request, env }) {
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > 5000) return json({ error: "Submission is too large." }, 413);
 
+  let rawBody;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json({ error: "Please submit valid form data." }, 400);
+  }
+  if (new TextEncoder().encode(rawBody).byteLength > 5000) {
+    return json({ error: "Submission is too large." }, 413);
+  }
+
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(rawBody);
   } catch {
     return json({ error: "Please submit valid form data." }, 400);
   }
