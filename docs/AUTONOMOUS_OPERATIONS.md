@@ -264,3 +264,24 @@ Example request:
 ```
 
 The endpoint is committed but cannot be considered production-ready until migration 0002 is applied and the deployed Pages Function is tested against the live D1 binding. Add a real edge rate limiter before promoting the public form; the duplicate check is not a substitute for abuse protection.
+
+
+## 13. Implemented protected administration APIs
+
+The following endpoints are implemented in the repository:
+- `GET /api/admin/ops/summary`: aggregate counts for leads, approvals, content, subscriptions, tasks, and seven-day operational events.
+- `GET /api/admin/approvals?status=pending`: lists approval metadata (not proposed payloads or customer secrets); supports pending, approved, rejected, expired, or all.
+- `PATCH /api/admin/approvals/:id`: records a human approval/rejection, reviewer identity, optional note, timestamp, and audit event. Only pending records can be decided once.
+
+All three endpoints use `functions/_lib/admin-auth.js` and require an `Authorization: Bearer <token>` header. The Cloudflare Pages secret `ASTRO_ADMIN_TOKEN` must be configured with a randomly generated value of at least 32 characters before the endpoints will authorize anyone. This secret has not been configured by this code change. Never put it in frontend JavaScript, Git, a public issue, or a normal environment variable exposed to builds.
+
+Example approval decision body:
+```json
+{
+  "decision": "approved",
+  "reviewer": "ASTRO administrator",
+  "note": "Reviewed against the supporting evidence."
+}
+```
+
+The decision endpoint changes approval-queue status only. It does not itself publish content, issue refunds, change prices, activate subscriptions, send messages, or execute the proposed action. Those remain separate workflows requiring their own authorization and verified integrations. Before production use, add edge-level rate limiting and configure the secret through the Cloudflare Pages secret manager.
