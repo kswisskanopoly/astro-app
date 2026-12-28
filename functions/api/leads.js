@@ -14,8 +14,8 @@ const clean = (value, max) => {
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "Lead capture is temporarily unavailable." }, 503);
 
-  const contentType = request.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().includes("application/json")) {
+  const contentType = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
     return json({ error: "Submit the form using JSON." }, 415);
   }
 
@@ -51,6 +51,19 @@ export async function onRequestPost({ request, env }) {
   const interest = clean(body.interest, 500);
   const plan = clean(body.plan_interest, 20) || "general";
   const consent = body.consent_to_contact === true;
+
+  // Reject oversized fields instead of silently storing a truncated version.
+  if ((body.name !== undefined && typeof body.name !== "string") ||
+      (body.email !== undefined && typeof body.email !== "string") ||
+      (body.phone !== undefined && typeof body.phone !== "string") ||
+      (body.interest !== undefined && typeof body.interest !== "string") ||
+      (typeof body.name === "string" && body.name.trim().length > 80) ||
+      (typeof body.email === "string" && body.email.trim().length > 254) ||
+      (typeof body.phone === "string" && body.phone.trim().length > 32) ||
+      (typeof body.interest === "string" && body.interest.trim().length > 500) ||
+      (body.plan_interest !== undefined && typeof body.plan_interest !== "string")) {
+    return json({ error: "One or more form fields have an invalid type or exceed the allowed length." }, 400);
+  }
 
   if (!consent) {
     return json({ error: "Please provide permission to be contacted before submitting." }, 400);
