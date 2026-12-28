@@ -51,3 +51,12 @@ The feedback form will report that storage is not configured until the D1 bindin
 ## Source
 
 https://github.com/kswisskanopoly/astro-app
+
+
+## Autonomous business operations
+
+The initial ASTRO operations architecture, agent instructions, workflow definitions, approval matrix, message templates and error-handling policy are documented in [docs/AUTONOMOUS_OPERATIONS.md](docs/AUTONOMOUS_OPERATIONS.md).
+
+The additive D1 schema is in `migrations/0002_operations.sql`. Apply this migration to `astro-db` before using the operational tables. It does not alter the existing feedback table.
+
+**Important implementation status:** this commit adds the operations design and database foundation; it does not activate CRM/admin APIs, AI-provider calls, external messaging, automated publishing, payment processing, or subscription entitlements. Those require secure authentication, server-side provider verification, configuration and end-to-end tests. Never place provider secrets in the frontend or Git.
