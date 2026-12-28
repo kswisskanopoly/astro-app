@@ -236,3 +236,31 @@ Thank you for supporting ASTRO.
 ## 11. Success metrics
 
 Track weekly: qualified opt-in leads, response time, lead-to-paid conversion, verified collections by plan, reconciliation exceptions, active/expired subscriptions, content review turnaround, source completeness, customer issue resolution time, failed jobs, and owner hours recovered. Do not publish targets as achieved results until measured.
+
+
+## 12. Implemented lead-capture endpoint
+
+`POST /api/leads` is now implemented in `functions/api/leads.js` and depends on migration 0002 being applied to D1.
+
+Controls:
+- JSON-only request, bounded request size, strict field-length limits, and email/phone validation.
+- Requires explicit `consent_to_contact: true`; at least one contact method is required.
+- Includes a honeypot field named `website` and a 60-second duplicate-submission check.
+- Stores only the submitted contact details, interest, plan interest, consent flag, and source.
+- Adds a minimal operational event; no raw request body, IP address, payment data, or credentials are logged.
+- Does not send email/WhatsApp, qualify leads with AI, or grant paid access.
+
+Example request:
+```json
+{
+  "name": "Example visitor",
+  "email": "visitor@example.com",
+  "phone": "",
+  "interest": "I would like to learn about ASTRO",
+  "plan_interest": "general",
+  "consent_to_contact": true,
+  "website": ""
+}
+```
+
+The endpoint is committed but cannot be considered production-ready until migration 0002 is applied and the deployed Pages Function is tested against the live D1 binding. Add a real edge rate limiter before promoting the public form; the duplicate check is not a substitute for abuse protection.
