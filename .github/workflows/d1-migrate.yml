@@ -1,0 +1,43 @@
+name: Apply ASTRO D1 migrations
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type APPLY-ASTRO-MIGRATIONS to apply pending migrations to the remote astro-db database"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-d1-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: ${{ inputs.confirm == 'APPLY-ASTRO-MIGRATIONS' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply pending D1 migrations
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 migrations apply astro-db --remote
+
+      - name: Verify operational tables
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 execute astro-db --remote --command "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('astro_leads','astro_content_queue','astro_ops_tasks','astro_approval_queue','astro_subscriptions','astro_ops_events') ORDER BY name;"
