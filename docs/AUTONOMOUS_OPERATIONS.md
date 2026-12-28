@@ -279,9 +279,8 @@ Example approval decision body:
 ```json
 {
   "decision": "approved",
-  "reviewer": "ASTRO administrator",
   "note": "Reviewed against the supporting evidence."
 }
 ```
 
-The decision endpoint changes approval-queue status only. It does not itself publish content, issue refunds, change prices, activate subscriptions, send messages, or execute the proposed action. Those remain separate workflows requiring their own authorization and verified integrations. Before production use, add edge-level rate limiting and configure the secret through the Cloudflare Pages secret manager.
+The decision endpoint records the reviewer as an authenticated ASTRO administrator using the shared token; it deliberately does not trust a client-supplied reviewer name. It returns an `audit_recorded` flag so an audit-write failure is not mistaken for a failed decision. The endpoint changes approval-queue status only. It does not itself publish content, issue refunds, change prices, activate subscriptions, send messages, or execute the proposed action. Those remain separate workflows requiring their own authorization and verified integrations. Before production use, add edge-level rate limiting and configure the secret through the Cloudflare Pages secret manager.
