@@ -146,7 +146,13 @@ export async function onRequestPost({ request, env }) {
   for (const entry of Array.isArray(payload.entry) ? payload.entry : []) {
     for (const change of Array.isArray(entry?.changes) ? entry.changes : []) {
       for (const message of Array.isArray(change?.value?.messages) ? change.value.messages : []) {
-        if (typeof message?.id === "string" && typeof message?.from === "string") messages.push(message);
+        if (
+          typeof message?.id === "string" &&
+          message.id.length > 0 &&
+          message.id.length <= 256 &&
+          typeof message?.from === "string" &&
+          /^\d{7,20}$/.test(message.from)
+        ) messages.push(message);
       }
     }
   }
