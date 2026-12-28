@@ -61,7 +61,7 @@ async function sendWhatsAppText(env, recipient, body) {
   const version = env.WHATSAPP_GRAPH_API_VERSION;
   const phoneNumberId = env.WHATSAPP_PHONE_NUMBER_ID;
   const accessToken = env.WHATSAPP_ACCESS_TOKEN;
-  if (!version || !/^v\\d+\\.\\d+$/.test(version) || !phoneNumberId || !accessToken) {
+  if (!version || !/^v\d+\.\d+$/.test(version) || !phoneNumberId || !accessToken) {
     throw new Error("WhatsApp Cloud API settings are incomplete.");
   }
 
