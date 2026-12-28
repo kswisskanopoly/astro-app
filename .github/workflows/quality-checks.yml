@@ -50,6 +50,9 @@ jobs:
             node --check "$file"
           done
 
+      - name: Run API regression tests
+        run: node --test tests/*.test.js
+
       - name: Apply and verify D1 migrations in disposable SQLite
         run: |
           python3 - <<'PY'
