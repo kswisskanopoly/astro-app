@@ -16,7 +16,9 @@ export async function onRequestPatch({ request, env, params }) {
   const parsed = await readJson(request, 2000);
   if (parsed.error) return parsed.error;
   const decision = parsed.value.decision;
-  const reviewer = typeof parsed.value.reviewer === "string" ? parsed.value.reviewer.trim().slice(0, 80) : "";
+  // A client-supplied reviewer name is not an identity proof. This endpoint
+  // uses one shared administrator credential, so record that fact honestly.
+  const reviewer = "authenticated ASTRO administrator (shared token)";
   const note = typeof parsed.value.note === "string" ? parsed.value.note.trim().slice(0, 1000) : "";
 
   if (!["approved", "rejected"].includes(decision)) {
@@ -33,11 +35,16 @@ export async function onRequestPatch({ request, env, params }) {
       return adminError("Approval not found or it has already been reviewed.", 409);
     }
 
-    await env.DB.prepare(
-      "INSERT INTO astro_ops_events (event_type, entity_type, entity_id, outcome, message, metadata_json) VALUES ('approval.decided', 'approval', ?, 'success', 'A human reviewer recorded an approval decision.', ?)"
-    ).bind(String(id), JSON.stringify({ decision, reviewer })).run();
+    let auditRecorded = true;
+    try {
+      await env.DB.prepare(
+        "INSERT INTO astro_ops_events (event_type, entity_type, entity_id, outcome, message, metadata_json) VALUES ('approval.decided', 'approval', ?, 'success', 'An authenticated administrator recorded an approval decision.', ?)"
+      ).bind(String(id), JSON.stringify({ decision, reviewer })).run();
+    } catch {
+      auditRecorded = false;
+    }
 
-    return json({ ok: true, id, decision, reviewed_by: reviewer });
+    return json({ ok: true, id, decision, reviewed_by: reviewer, audit_recorded: auditRecorded });
   } catch {
     return adminError("The decision could not be saved. Please retry or inspect the operations log.", 503);
   }
