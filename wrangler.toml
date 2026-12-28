@@ -1,5 +1,10 @@
 # Cloudflare Pages project configuration.
-# Add a D1 binding named DB in Pages > Settings > Functions.
+# This file is the source of truth for Pages Functions bindings.
 name = "astro-app"
 compatibility_date = "2026-12-24"
 pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "astro-db"
+database_id = "85334786-3675-4323-b5d8-964580c41377"
