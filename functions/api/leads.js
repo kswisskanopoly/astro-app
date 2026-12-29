@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env }) {
 
   const declaredLength = request.headers.get("content-length");
   if (declaredLength !== null) {
-    if (!/^\\d+$/.test(declaredLength)) {
+    if (!/^\d+$/.test(declaredLength)) {
       return json({ error: "Invalid request length." }, 400);
     }
     if (Number(declaredLength) > 5000) {
