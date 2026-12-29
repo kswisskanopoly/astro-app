@@ -32,7 +32,7 @@ A feature is available only when implemented and verified. Planned sections are 
 - No build command is required.
 
 ### Pages Functions
-- `GET /api/health` — reports application status and whether the D1 binding exists. It does not prove that every migration has been applied.
+- `GET /api/health` — reports application status, whether the D1 binding exists, and whether all nine expected application tables are present. `database_ready: true` confirms the expected tables are visible to the Pages Function; it does not replace a backup, data-integrity or production smoke-test review.
 - `POST /api/feedback` — validates and stores website feedback.
 - `POST /api/leads` — accepts contact-consented enquiries; this endpoint still needs edge-level rate limiting before public promotion.
 - `GET /api/admin/ops/summary` — protected operational summary.
