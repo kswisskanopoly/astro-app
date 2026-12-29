@@ -40,4 +40,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: d1 execute astro-db --remote --command "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('feedback','astro_leads','astro_content_queue','astro_ops_tasks','astro_approval_queue','astro_subscriptions','astro_ops_events','astro_whatsapp_events') ORDER BY name;"
+          command: d1 execute astro-db --remote --command "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('feedback','astro_leads','astro_content_queue','astro_ops_tasks','astro_approval_queue','astro_subscriptions','astro_ops_events','astro_whatsapp_events','astro_whatsapp_preferences') ORDER BY name;"
