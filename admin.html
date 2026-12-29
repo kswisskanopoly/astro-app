@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="Private ASTRO operations dashboard. Access requires the configured administrator token.">
+  <title>ASTRO Operations | Administrator</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">ASTRO · Restricted operations</div>
+      <h1>Operations</h1>
+      <p>Review internal operational counts and pending approval requests.</p>
+      <a class="tag" href="/">Return to ASTRO website</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="section" aria-labelledby="access-heading">
+      <h2 id="access-heading">Administrator access</h2>
+      <p class="lead">Enter the ASTRO administrator token configured in Cloudflare Pages. The token is held in this page's memory only and is not saved to browser storage.</p>
+      <form class="form" id="authForm">
+        <label for="adminToken">Administrator token
+          <input id="adminToken" name="token" type="password" autocomplete="off" minlength="32" maxlength="512" required>
+        </label>
+        <div class="row">
+          <button class="btn" type="submit" id="signInButton">Sign in</button>
+          <button class="btn" type="button" id="signOutButton" hidden>Sign out</button>
+        </div>
+        <p class="status" id="adminStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="section" id="dashboard" hidden aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading">Operational overview</h2>
+      <div class="grid" id="summaryCards" aria-live="polite"></div>
+      <div class="row" style="margin-top:14px">
+        <h2>Pending approvals</h2>
+        <button class="btn" type="button" id="refreshButton">Refresh</button>
+      </div>
+      <div id="approvalsList" class="grid"></div>
+      <p class="status" id="approvalStatus" role="status" aria-live="polite"></p>
+      <p class="notice">Approving or rejecting a request records a human decision only. It does not itself publish content, issue refunds, change prices, activate subscriptions or send messages.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <strong>ASTRO: YAHAYA ABDULLAHI</strong>
+      <p><a href="/">Home</a> · <a href="/privacy.html">Privacy</a></p>
+      <small>Do not use this dashboard on a shared or untrusted device. Sign out when finished.</small>
+    </div>
+  </footer>
+</body>
+</html>
