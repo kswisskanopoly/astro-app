@@ -19,8 +19,15 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Submit the form using JSON." }, 415);
   }
 
-  const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > 5000) return json({ error: "Submission is too large." }, 413);
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength !== null) {
+    if (!/^\\d+$/.test(declaredLength)) {
+      return json({ error: "Invalid request length." }, 400);
+    }
+    if (Number(declaredLength) > 5000) {
+      return json({ error: "Submission is too large." }, 413);
+    }
+  }
 
   let rawBody;
   try {
@@ -61,7 +68,8 @@ export async function onRequestPost({ request, env }) {
       (typeof body.email === "string" && body.email.trim().length > 254) ||
       (typeof body.phone === "string" && body.phone.trim().length > 32) ||
       (typeof body.interest === "string" && body.interest.trim().length > 500) ||
-      (body.plan_interest !== undefined && typeof body.plan_interest !== "string")) {
+      (body.plan_interest !== undefined && typeof body.plan_interest !== "string") ||
+      (typeof body.plan_interest === "string" && body.plan_interest.trim().length > 20)) {
     return json({ error: "One or more form fields have an invalid type or exceed the allowed length." }, 400);
   }
 
