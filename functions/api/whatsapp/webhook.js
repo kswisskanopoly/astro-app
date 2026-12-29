@@ -86,7 +86,7 @@ function replyFor(message) {
   const choice = text.toLowerCase();
   const zodiac = zodiacFromText(text);
   if (zodiac) return zodiacReply(zodiac);
-  if (/\b(zodiac|horoscope|star sign|sun sign)\b/i.test(text)) return "I can identify a Western tropical sun sign. Please send your sign name (for example, Leo) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. I will reply with its traditional ruling planet and a short explanation. This is cultural astrology information, not a prediction.";
+  if (/\b(zodiac|horoscope|star sign|sun sign|my sign|birth date|birthday)\b/i.test(text)) return "I can identify a Western tropical sun sign. Please send your sign name (for example, Leo) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. I will reply with its traditional ruling planet and a short explanation. This is cultural astrology information, not a prediction.";
   if (/^(hi|hello|hey|start|menu|0)$/i.test(choice)) {
     return "Welcome to ASTRO 🌙\nExplore Islamic calendar knowledge, Arabic letters, astronomy and learning resources.\n\nReply with a number:\n1 — About ASTRO\n2 — Moon stations and Hijri calendar\n3 — Arabic 28 Huruf\n4 — Quran and Hadith references\n5 — Daily learning and the Names collection\n6 — Contact the ASTRO team\n7 — Zodiac sign classification and explanations\n\nSend a sign name (e.g. Taurus) or birth date (YYYY-MM-DD) to get a zodiac explanation. Type MENU at any time.";
   }
