@@ -21,6 +21,8 @@ A feature is available only when implemented and verified. Planned sections are 
 
 ### Frontend
 - Responsive static website: `index.html`.
+- Four interface languages: English, Hausa, Arabic (right-to-left layout), and French. Some source names and specialist references remain in their original form.
+- Live world clock for Lagos, London, New York, Dubai, Tokyo and Johannesburg, using the browser's `Intl.DateTimeFormat` and IANA time-zone support.
 - External same-origin styles: `styles.css`.
 - External same-origin interactions: `app.js`.
 - Restricted operations dashboard shell: `admin.html` with `admin.js`; API access still requires the configured administrator token.
