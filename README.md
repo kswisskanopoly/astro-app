@@ -73,7 +73,7 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 
 - `_headers` configures CSP, HSTS, anti-framing, MIME-sniffing protection, referrer policy and browser permissions.
 - Admin endpoints require the Cloudflare Pages secret `ASTRO_ADMIN_TOKEN` (minimum 32 characters). It is not configured by repository code and must never be placed in frontend JavaScript.
-- Public lead capture requires a real edge-level rate limit before it is promoted.
+- Public lead capture is disabled by default. It requires a real edge-level rate limit and explicit `ASTRO_LEADS_ENABLED=true` plus `ASTRO_LEADS_RATE_LIMIT_CONFIRMED=true` configuration before activation. These flags are an owner confirmation, not a substitute for configuring the Cloudflare rule.
 - GitHub Actions checks JavaScript syntax, runs regression tests, and applies migrations to a disposable SQLite database.
 - A green CI run does not prove that Cloudflare production settings, live D1 migrations, WhatsApp credentials or external payment providers are configured.
 
@@ -83,7 +83,7 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 - The first planetary hour is assigned from the weekday ruler, then follows the traditional Chaldean planetary sequence.
 - Sunrise and sunset use a local NOAA-style solar approximation at a standard apparent solar altitude. Observed horizons, terrain and atmospheric conditions can change actual times.
 - The influence labels (Mushtari/Jupiter and Zohra/Venus: Excellent; Shams/Sun and Qamar/Moon: Good; Otarid/Mercury: Normal; Zohal/Saturn and Mirrikh/Mars: Unfavourable) are the supplied traditional classifications, not scientifically established effects or religious rulings. This 12-day-hour plus 12-night-hour calculator is planetary hours; it does not claim to implement the distinct traditional eight-period Choghadiya timetable.
-- Browser geolocation requires HTTPS and the customer's explicit permission. If permission is not granted, the calculator remains unavailable rather than guessing a location. Coordinates are used locally and are not transmitted to ASTRO.
+- Browser geolocation requires HTTPS and the customer's explicit permission. If permission is not granted, the calculator remains unavailable rather than guessing a location. Coordinates are used locally and are not transmitted to ASTRO. The displayed time zone comes from the device settings, not from GPS or reverse geocoding; customers should check their device time-zone setting when travelling.
 
 ## Choghadiya method
 
