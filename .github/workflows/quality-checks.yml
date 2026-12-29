@@ -7,6 +7,10 @@ on:
       - "functions/**"
       - "migrations/**"
       - "tests/**"
+      - "app.js"
+      - "styles.css"
+      - "index.html"
+      - "_headers"
       - "wrangler.toml"
       - ".github/workflows/**"
   pull_request:
@@ -14,6 +18,10 @@ on:
       - "functions/**"
       - "migrations/**"
       - "tests/**"
+      - "app.js"
+      - "styles.css"
+      - "index.html"
+      - "_headers"
       - "wrangler.toml"
       - ".github/workflows/**"
   workflow_dispatch:
@@ -27,7 +35,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate Pages Functions and D1 schema
+    name: Validate Pages frontend, Functions and D1 schema
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -43,8 +51,9 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
+          files+=(app.js)
           if [ "${#files[@]}" -eq 0 ]; then
-            echo "No Pages Functions found."
+            echo "No JavaScript files found."
             exit 1
           fi
           for file in "${files[@]}"; do
