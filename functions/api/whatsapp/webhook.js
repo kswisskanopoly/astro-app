@@ -49,10 +49,10 @@ function zodiacFromText(text) {
   const signName = zodiacBotSigns.find(sign => new RegExp("\\b" + sign.name + "\\b", "i").test(text));
   if (signName) return signName;
   let month = 0, day = 0;
-  let match = text.match(/\\b(?:19|20)\\d{2}[-/.](0?[1-9]|1[0-2])[-/.](0?[1-9]|[12]\\d|3[01])\\b/);
+  let match = text.match(/\b(?:19|20)\d{2}[-/.](0?[1-9]|1[0-2])[-/.](0?[1-9]|[12]\d|3[01])\b/);
   if (match) { month = Number(match[1]); day = Number(match[2]); }
   if (!month) {
-    match = text.match(/\\b(0?[1-9]|[12]\\d|3[01])[-/.](0?[1-9]|1[0-2])[-/.](?:19|20)\\d{2}\\b/);
+    match = text.match(/\b(0?[1-9]|[12]\d|3[01])[-/.](0?[1-9]|1[0-2])[-/.](?:19|20)\d{2}\b/);
     if (match) { day = Number(match[1]); month = Number(match[2]); }
   }
   if (!month) return null;
@@ -66,7 +66,19 @@ function zodiacFromText(text) {
 }
 function zodiacReply(sign) {
   const ruler = sign.modern === sign.planet ? sign.planet : sign.planet + "; " + sign.modern;
-  return "ASTRO Zodiac Guide 🌟\\n\\nYour sign: " + sign.name + "\\nTypical date range: " + sign.dates + "\\nRuling planet: " + ruler + "\\nElement: " + sign.element + "\\nQuality: " + sign.quality + "\\n\\nIn common Western astrology, " + sign.name + " is traditionally associated with " + sign.meaning + ". These are cultural/astrological interpretations, not scientific personality assessments or guaranteed predictions. Exact sign boundaries can vary by year, birth time and time zone.\\n\\nYou can ask another question or type MENU for support options.";
+  return [
+    "ASTRO Zodiac Guide 🌟",
+    "",
+    "Your sign: " + sign.name,
+    "Typical date range: " + sign.dates,
+    "Ruling planet: " + ruler,
+    "Element: " + sign.element,
+    "Quality: " + sign.quality,
+    "",
+    "In common Western astrology, " + sign.name + " is traditionally associated with " + sign.meaning + ". These are cultural/astrological interpretations, not scientific personality assessments or guaranteed predictions. Exact sign boundaries can vary by year, birth time and time zone.",
+    "",
+    "You can ask another question or type MENU for support options."
+  ].join("\n");
 }
 
 function replyFor(message) {
@@ -74,9 +86,9 @@ function replyFor(message) {
   const choice = text.toLowerCase();
   const zodiac = zodiacFromText(text);
   if (zodiac) return zodiacReply(zodiac);
-  if (/\\b(zodiac|horoscope|star sign|sun sign)\\b/i.test(text)) return "I can identify a Western tropical sun sign. Please send your sign name (for example, Leo) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. I will reply with its traditional ruling planet and a short explanation. This is cultural astrology information, not a prediction.";
+  if (/\b(zodiac|horoscope|star sign|sun sign)\b/i.test(text)) return "I can identify a Western tropical sun sign. Please send your sign name (for example, Leo) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. I will reply with its traditional ruling planet and a short explanation. This is cultural astrology information, not a prediction.";
   if (/^(hi|hello|hey|start|menu|0)$/i.test(choice)) {
-    return "Welcome to ASTRO 🌙\nExplore Islamic calendar knowledge, Arabic letters, astronomy and learning resources.\n\nReply with a number:\n1 — About ASTRO\n2 — Moon stations and Hijri calendar\n3 — Arabic 28 Huruf\n4 — Quran and Hadith references\n5 — Daily learning and the Names collection\n6 — Contact the ASTRO team\n\nYou can type MENU at any time.";
+    return "Welcome to ASTRO 🌙\nExplore Islamic calendar knowledge, Arabic letters, astronomy and learning resources.\n\nReply with a number:\n1 — About ASTRO\n2 — Moon stations and Hijri calendar\n3 — Arabic 28 Huruf\n4 — Quran and Hadith references\n5 — Daily learning and the Names collection\n6 — Contact the ASTRO team\n7 — Zodiac sign classification and explanations\n\nSend a sign name (e.g. Taurus) or birth date (YYYY-MM-DD) to get a zodiac explanation. Type MENU at any time.";
   }
   if (choice === "1" || choice.includes("about")) {
     return "ASTRO is a learning and reference project by Yahaya Abdullahi, bringing together Islamic calendar knowledge, Arabic letters, astronomy and carefully sourced learning materials. Website: https://kswisskanopoly.github.io/astro-app/\n\nReply MENU to see all topics.";
@@ -93,7 +105,7 @@ function replyFor(message) {
   if (choice === "5" || choice.includes("daily") || choice.includes("names")) {
     return "ASTRO is planning a 365-day learning collection and a 5000 Names reference. Content will be added with review and source checks. Supplied Names of Allah are preserved as provided.\n\nReply MENU to see all topics.";
   }
-  if (choice === "7") return "Send your zodiac sign name (for example, Aries) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. ASTRO will identify the tropical sun sign and explain its traditional ruling planet, element and common astrological associations.\\n\\nThis is cultural astrology information, not scientific assessment or guaranteed prediction.";
+  if (choice === "7") return ["Send your zodiac sign name (for example, Aries) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. ASTRO will identify the tropical sun sign and explain its traditional ruling planet, element and common astrological associations.","","This is cultural astrology information, not scientific assessment or guaranteed prediction."].join("\n");
   if (choice === "6" || choice.includes("support") || choice.includes("human")) {
     return "Thank you for contacting ASTRO. Your message has reached this WhatsApp bot. Please describe the help you need; a human support inbox and staff notification are not yet connected. Please use the contact information on the ASTRO website.\n\nWebsite: https://kswisskanopoly.github.io/astro-app/";
   }
