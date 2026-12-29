@@ -22,13 +22,13 @@ A feature is available only when implemented and verified. Planned sections are 
 ### Frontend
 - Responsive static website: `index.html`.
 - Four interface languages: English, Hausa, Arabic (right-to-left layout), and French. Some source names and specialist references remain in their original form.
-- Live world clock for Lagos, London, New York, Dubai, Tokyo and Johannesburg, using the browser's `Intl.DateTimeFormat` and IANA time-zone support.
+- Location-aware planetary-hours clock: requests device geolocation with customer permission, calculates local sunrise/sunset and 12 unequal planetary hours by day and night, displays the supplied traditional planet classifications, and updates the current-hour countdown. Coordinates remain in the browser session and are not sent to the server. No world-clock city list is included.
 - Twelve-sign Western tropical zodiac reference with original SVG symbol artwork, date ranges, traditional/modern ruling-planet notes and short cultural descriptions. Birth-date sun-sign classification runs locally in the browser.
 - Customer support entry points and a structured zodiac question handoff to WhatsApp. The website handoff opens WhatsApp; the webhook bot can provide predefined zodiac explanations when its Cloud API configuration is active. No birth date is added to the prefilled message automatically.
 - External same-origin styles: `styles.css`.
 - External same-origin interactions: `app.js`.
 - Restricted operations dashboard shell: `admin.html` with `admin.js`; API access still requires the configured administrator token.
-- Strict Content Security Policy: scripts and styles load from the same origin; no inline JavaScript or CSS is required.
+- Strict Content Security Policy: scripts and styles load from the same origin; no inline JavaScript or CSS is required. Geolocation is permitted for this origin only.
 - No build command is required.
 
 ### Pages Functions
@@ -77,7 +77,7 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 - GitHub Actions checks JavaScript syntax, runs regression tests, and applies migrations to a disposable SQLite database.
 - A green CI run does not prove that Cloudflare production settings, live D1 migrations, WhatsApp credentials or external payment providers are configured.
 
-## Responsible use and accuracy
+## Planetary clock method and responsible use\n\n- Planetary hours are calculated as twelve equal divisions of the actual daylight interval and twelve equal divisions of the following night interval; these are not fixed 60-minute hours.\n- The first planetary hour is assigned from the weekday ruler, then follows the traditional Chaldean planetary sequence.\n- Sunrise and sunset use a local NOAA-style solar approximation at a standard apparent solar altitude. Observed horizons, terrain and atmospheric conditions can change actual times.\n- The influence labels (Mushtari/Jupiter and Zohra/Venus: Excellent; Shams/Sun and Qamar/Moon: Good; Otarid/Mercury: Normal; Zohal/Saturn and Mirrikh/Mars: Unfavourable) are the supplied traditional classifications, not scientifically established effects or religious rulings.\n- Browser geolocation requires HTTPS and the customer's explicit permission. If permission is not granted, the calculator remains unavailable rather than guessing a location. Coordinates are used locally and are not transmitted to ASTRO.\n\n## Responsible use and accuracy
 
 - Quranic text, Hadith references, translations, prayer guidance and religious explanations must be checked against reliable sources.
 - Differences in scholarly interpretation should be identified respectfully.
