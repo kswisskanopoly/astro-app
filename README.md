@@ -45,7 +45,7 @@ A feature is available only when implemented and verified. Planned sections are 
 - `migrations/0002_operations.sql` — leads, content queue, tasks, approvals, subscription metadata and operational events.
 - `migrations/0003_whatsapp_events.sql and migrations/0004_whatsapp_language_preferences.sql` — privacy-minimal WhatsApp webhook deduplication.
 
-The repository's CI workflow applies all migrations to a disposable SQLite database and runs the API regression tests. This validates the committed schema and code; it does not migrate or verify the live Cloudflare D1 database.
+The repository's CI workflow applies all migrations to a disposable SQLite database and runs the API regression tests. Live production verification was also completed on 29 December 2026: `https://astro-app-agy.pages.dev/api/health` returned `status: ok`, `database_configured: true` and `database_ready: true`. The Pages Function can therefore see all nine expected application tables. This does not verify backup/restore readiness, data integrity, every feature, or the exact database identity shown in the Cloudflare binding settings.
 
 ### Not yet activated
 - No live payment collection or verified Paystack transaction flow.
@@ -63,8 +63,8 @@ The project is designed for Cloudflare Pages and Cloudflare D1 free tiers. Free-
 2. Use the repository root and `.` as the build output directory. No build command is required.
 3. Confirm the existing D1 binding name is `DB` and it points to `astro-db`.
 4. The **Apply ASTRO D1 migrations** workflow was manually dispatched on 29 December 2026; run #2 completed successfully. Future migrations still require the configured Cloudflare GitHub Actions secrets and the exact confirmation phrase shown in the workflow.
-5. Open `/api/health` on the deployed Pages domain. Confirm `database_configured: true` and `database_ready: true`; the latter means all nine expected application tables are visible to the Pages Function.
-6. Submit a controlled feedback test and verify that it is stored in D1. Do not use real customer personal information for the test.
+5. **Completed 29 December 2026:** the production `/api/health` endpoint returned `status: ok`, `database_configured: true` and `database_ready: true`, confirming that all nine expected application tables are visible to the Pages Function. After any future binding or migration change, repeat this check and confirm the Cloudflare binding still points to `astro-db`.
+6. A controlled feedback write/read smoke test remains outstanding. When performed, use synthetic test data only and verify the record in D1; do not use real customer personal information.
 7. Configure the admin token and WhatsApp secrets only through Cloudflare's secret manager, after reviewing the relevant setup guides.
 
 Never put API keys, tokens or secrets in frontend files or Git. Do not run destructive database changes.
