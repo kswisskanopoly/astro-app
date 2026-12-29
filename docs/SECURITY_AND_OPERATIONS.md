@@ -1,0 +1,71 @@
+# ASTRO security and operations assurance
+
+Last reviewed: 29 December 2026
+
+This runbook records what the repository can verify, what depends on Cloudflare or Meta account settings, and the remaining controls needed before ASTRO is promoted as a production service. It is an engineering checklist, not a security certification or legal opinion.
+
+## Assurance baseline
+
+- OWASP Application Security Verification Standard (ASVS) 5.0.0, using applicable Level 1 controls as a practical baseline.
+- OWASP REST Security guidance: validate content types, types, ranges and lengths; reject malformed input; use bounded request bodies and safe output handling.
+- Nigeria Data Protection Act 2023 and the NDPC General Application and Implementation Directive (GAID) 2025.
+- Cloudflare Pages Functions, D1, WAF rate-limiting and Turnstile platform guidance.
+
+## Controls implemented in the repository
+
+- Strict same-origin Content Security Policy and browser security headers in `_headers`.
+- External JavaScript and CSS assets; keyboard skip navigation and visible focus indicators.
+- Server-side input validation, content-type checks and bounded request bodies for public JSON endpoints.
+- Admin API uses a server-side secret, bearer authentication, no-store responses and no persistent browser token storage.
+- Admin dashboard renders untrusted database text through `textContent`, not HTML injection sinks.
+- WhatsApp webhook verifies HMAC-SHA256 against the raw request body before parsing; event IDs are deduplicated.
+- D1 schema migrations are tested against a disposable SQLite database in CI.
+- Regression tests cover admin authentication, feedback, lead capture, WhatsApp signature verification/retries and static frontend security assumptions.
+
+## Production blockers and risk register
+
+| Priority | Item | Current state | Required closure |
+|---|---|---|---|
+| Critical | Production D1 schema | Repository migrations pass local CI; live schema is unverified. | Apply the reviewed migrations to the existing `astro-db` through the manually confirmed workflow, then verify all expected tables on the deployed service. |
+| Critical | Public lead abuse prevention | The endpoint has a honeypot and short duplicate suppression only. These are not a true rate limit. | Configure the Cloudflare WAF rate-limit rule below where the API hostname is on a Cloudflare-managed zone, or integrate and configure Turnstile. Keep lead capture unpromoted until a server-enforced control is active. |
+| Critical | Privacy retention schedule | No fixed retention periods or automated deletion schedule are configured. | The data controller must approve specific retention periods for feedback, enquiries, operational events and webhook IDs; publish them in the notice and implement a reviewed deletion process. Do not invent a retention period in code. |
+| Critical | Rights-request contact channel | WhatsApp bot has no staffed inbox or staff notification. | Publish and test a human-monitored contact channel for access, correction, deletion, objection and consent-withdrawal requests before relying on WhatsApp for these requests. |
+| High | Admin credential and attribution | One shared `ASTRO_ADMIN_TOKEN`; reviewer attribution is explicitly recorded as a shared administrator. | Set a unique high-entropy secret in Cloudflare only. Limit who receives it, rotate it after suspected exposure, and consider an identity-aware access layer before adding more administrators. Never paste it into chat or Git. |
+| High | WhatsApp production connection | Webhook code is implemented, but account configuration and real delivery are unverified. | Verify Meta app mode, webhook subscription, supported Graph API version, phone-number ID, long-lived token, signature secret and live message round-trip. Coexistence is not implemented. |
+| High | Payment and subscriptions | No live payment collection or entitlement activation. | Keep payment claims disabled until server-side Paystack initialization, signed webhook verification, transaction verification, idempotency, refund controls and subscription expiry tests are implemented. |
+| Medium | Monitoring and recovery | CI is available; production alerts and restore drills are not evidenced. | Review Cloudflare logs, monitor failed API/webhook responses, export/backup D1 according to an approved schedule and test restoration in a non-production database. |
+| Medium | Content verification | Religious and astronomy content is deliberately cautious; many learning collections remain planned. | Require source notes, review status and a correction path before publishing Quran/Hadith quotations, rulings, calendar claims or supplied Names of Allah. Preserve supplied Names of Allah verbatim. |
+
+## Free Cloudflare WAF rate-limit option
+
+Cloudflare's current Free plan includes one rate-limiting rule. The Free plan rule supports path matching and uses IP as the counting characteristic. If the hostname serving `/api/leads` is on a Cloudflare-managed zone and requests pass through Cloudflare, use the single rule for this endpoint:
+
+1. Open the Cloudflare dashboard and select the zone that serves the deployed ASTRO API.
+2. Open **Security → Security rules → Create rule → Rate limiting rules**.
+3. Name it `ASTRO lead capture rate limit`.
+4. Match the path `/api/leads`. On the Free plan, use the available path field; do not rely on a method filter that the plan does not expose.
+5. Count by **IP**.
+6. Set the threshold to **5 requests in 10 seconds**.
+7. Choose **Block** as the action and save.
+8. Test normal form submission and repeated submissions from a controlled test environment. Confirm that legitimate users are not unintentionally blocked.
+
+This rule is an edge control, not an application-level identity system. Shared mobile-network IP addresses can represent multiple legitimate visitors. If ASTRO is served only on a shared `pages.dev` hostname without a zone the owner controls, this zone-level rule may not be available for that hostname. In that case, use Turnstile or a supported application-level control instead. Do not claim this control is active until it is configured and tested in the Cloudflare dashboard.
+
+## Turnstile alternative
+
+Cloudflare Turnstile has a Free plan and can protect forms on sites that are not proxied through Cloudflare. It requires both a public site key in the browser and server-side Siteverify validation with a private secret. A client-only widget is not protection. Add it only after creating the widget for the exact production hostname, storing the secret in Cloudflare Pages secrets, adding server-side validation, and testing expired, replayed, missing and invalid tokens. Do not place the secret in the repository or frontend.
+
+## D1 deployment and verification
+
+The GitHub Actions migration workflow is manual and requires the exact confirmation phrase `APPLY-ASTRO-MIGRATIONS` plus the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. This workflow has not been dispatched by this code change. After deployment:
+
+- Confirm the Pages project's D1 binding is named `DB` and points to the intended `astro-db`.
+- Cloudflare's Pages binding documentation notes that a binding change requires a redeployment to take effect.
+- Check `/api/health`; note that `database_configured: true` only confirms a binding is present, not that every migration exists.
+- Verify all eight expected tables and submit a controlled feedback test.
+- Confirm the admin endpoints remain unavailable until the secret is configured.
+- Never run destructive SQL or alter existing customer records as part of this checklist.
+
+## Release gates
+
+Do not describe ASTRO as fully production-ready until the Critical items above are closed and verified. A green GitHub Actions run means the repository checks passed; it does not certify legal compliance, production deployment, account configuration, security against all attacks or availability.
