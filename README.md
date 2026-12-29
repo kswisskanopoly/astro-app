@@ -62,9 +62,9 @@ The project is designed for Cloudflare Pages and Cloudflare D1 free tiers. Free-
 1. Connect this repository to the existing Cloudflare Pages project.
 2. Use the repository root and `.` as the build output directory. No build command is required.
 3. Confirm the existing D1 binding name is `DB` and it points to `astro-db`.
-4. Apply pending migrations using the repository's manually dispatched **Apply ASTRO D1 migrations** workflow. It requires the configured Cloudflare GitHub Actions secrets and the exact confirmation phrase shown in the workflow.
-5. Open `/api/health` on the deployed Pages domain. Confirm `database_configured: true`; then verify required tables separately.
-6. Submit a feedback test and verify that it is stored in D1.
+4. The **Apply ASTRO D1 migrations** workflow was manually dispatched on 29 December 2026; run #2 completed successfully. Future migrations still require the configured Cloudflare GitHub Actions secrets and the exact confirmation phrase shown in the workflow.
+5. Open `/api/health` on the deployed Pages domain. Confirm `database_configured: true` and `database_ready: true`; the latter means all nine expected application tables are visible to the Pages Function.
+6. Submit a controlled feedback test and verify that it is stored in D1. Do not use real customer personal information for the test.
 7. Configure the admin token and WhatsApp secrets only through Cloudflare's secret manager, after reviewing the relevant setup guides.
 
 Never put API keys, tokens or secrets in frontend files or Git. Do not run destructive database changes.
