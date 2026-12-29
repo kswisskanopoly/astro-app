@@ -112,6 +112,93 @@ function replyFor(message) {
   return "Thank you for messaging ASTRO. I can help you find information about our project and learning sections. Reply MENU to see the topics, or visit the ASTRO website. A live human-support inbox is not yet connected.";
 }
 
+
+const LANGUAGE_LABELS = {en:"English",ha:"Hausa",ar:"العربية",fr:"Français"};
+function languagePrompt() {
+  return "Welcome to ASTRO. Please choose your preferred language:\n1 — English\n2 — Hausa\n3 — العربية\n4 — Français\n\nReply LANGUAGE any time to change it.";
+}
+function parseLanguage(text) {
+  const t=(text||"").trim().toLowerCase();
+  if (/^(1|english|en)$/.test(t)) return "en";
+  if (/^(2|hausa|ha)$/.test(t)) return "ha";
+  if (/^(3|arabic|العربية|ar)$/.test(t)) return "ar";
+  if (/^(4|french|français|francais|fr)$/.test(t)) return "fr";
+  return null;
+}
+const localizedMenus = {
+ en:"Welcome to ASTRO 🌙\n1 — About ASTRO\n2 — Moon stations and Hijri calendar\n3 — Arabic letters\n4 — Quran and Hadith references\n5 — Learning and Names collection\n6 — Customer support\n7 — Zodiac guide\n\nType LANGUAGE to change language.",
+ ha:"Barka da zuwa ASTRO 🌙\n1 — Game da ASTRO\n2 — Tashoshin wata da kalandar Hijira\n3 — Haruffan Larabci\n4 — Nassoshi daga Alƙur'ani da Hadisi\n5 — Koyo da tarin Sunaye\n6 — Taimakon kwastomomi\n7 — Jagorar taurari\n\nRubuta LANGUAGE don canza harshe.",
+ ar:"مرحباً بكم في ASTRO 🌙\n1 — عن ASTRO\n2 — منازل القمر والتقويم الهجري\n3 — الحروف العربية\n4 — مراجع القرآن والحديث\n5 — التعلم ومجموعة الأسماء\n6 — دعم العملاء\n7 — دليل الأبراج\n\nاكتب LANGUAGE لتغيير اللغة.",
+ fr:"Bienvenue sur ASTRO 🌙\n1 — À propos d’ASTRO\n2 — Stations lunaires et calendrier hégirien\n3 — Lettres arabes\n4 — Références du Coran et des hadiths\n5 — Apprentissage et collection de noms\n6 — Service client\n7 — Guide du zodiaque\n\nÉcrivez LANGUAGE pour changer de langue."
+};
+const localizedContent = {
+ ha:{
+  about:"ASTRO aikin ilmantarwa da bincike ne game da kalandar Musulunci, haruffan Larabci, ilimin sararin samaniya da kayan koyo. Yanar gizo: https://kswisskanopoly.github.io/astro-app/",
+  moon:"Sashen tashoshin wata na ASTRO ya gabatar da manazil al-qamar 28 da watannin Hijira 12. Farkon wata na iya bambanta bisa ganin wata ko hukuma.",
+  letters:"ASTRO na da bayanin koyon haruffan Larabci 28.",
+  quran:"Sashen Alƙur'ani da Hadisi yana nufin amfani da nassoshi masu tushe. Don fatawa, a tuntubi malami mai cancanta.",
+  support:"Na gode da tuntuɓar ASTRO. Bayyana taimakon da kake buƙata. Ba a haɗa akwatin saƙon ma'aikacin tallafi ba tukuna.",
+  zodiac:"Aiko da sunan alamar taurari ko ranar haihuwa (YYYY-MM-DD ko DD/MM/YYYY) domin samun bayani.",
+  change:"An canza harshenku zuwa Hausa."
+ },
+ ar:{
+  about:"ASTRO مشروع تعليمي ومرجعي يجمع المعرفة بالتقويم الإسلامي والحروف العربية وعلم الفلك ومواد التعلم. الموقع: https://kswisskanopoly.github.io/astro-app/",
+  moon:"يقدم قسم منازل القمر في ASTRO المنازل الثمانية والعشرين وأشهر التقويم الهجري الاثني عشر. قد يختلف بدء الشهر حسب رؤية الهلال والجهة المعتمدة.",
+  letters:"يتضمن ASTRO مرجعاً تمهيدياً للحروف العربية الثمانية والعشرين.",
+  quran:"يهدف قسم القرآن والحديث إلى استخدام مراجع قابلة للتحقق. يُرجى الرجوع إلى عالم مؤهل في المسائل الشرعية.",
+  support:"شكراً لتواصلك مع ASTRO. يرجى وصف المساعدة المطلوبة. لم يتم ربط صندوق دعم بشري بعد.",
+  zodiac:"أرسل اسم برجك أو تاريخ ميلادك (YYYY-MM-DD أو DD/MM/YYYY) للحصول على شرح.",
+  change:"تم تغيير لغتك إلى العربية."
+ },
+ fr:{
+  about:"ASTRO est un projet éducatif et documentaire consacré au calendrier islamique, aux lettres arabes, à l’astronomie et aux ressources d’apprentissage. Site : https://kswisskanopoly.github.io/astro-app/",
+  moon:"La section des stations lunaires présente les 28 manazil al-qamar et les 12 mois hégiriens. Le début du mois peut varier selon l’observation lunaire ou l’autorité suivie.",
+  letters:"ASTRO propose une introduction aux 28 lettres arabes.",
+  quran:"La section Coran et hadith vise à fournir des références vérifiables. Consultez un érudit qualifié pour les avis religieux.",
+  support:"Merci d’avoir contacté ASTRO. Décrivez votre besoin. Une boîte de réception humaine n’est pas encore connectée.",
+  zodiac:"Envoyez votre signe astrologique ou votre date de naissance (AAAA-MM-JJ ou JJ/MM/AAAA) pour obtenir une explication.",
+  change:"Votre langue est maintenant le français."
+ }
+};
+function localizedZodiac(sign, language) {
+ if (language==="en") return zodiacReply(sign);
+ const ruler=sign.planet+(sign.modern!==sign.planet?"; "+sign.modern:"");
+ if(language==="ha") return ["Jagorar Taurari ta ASTRO 🌟","Alamar ku: "+sign.name,"Ranar da aka saba dangantawa: "+sign.dates,"Duniyar jagora: "+ruler,"Sinadari: "+sign.element,"A al'adar taurari ta Yamma, ana danganta "+sign.name+" da "+sign.meaning+". Wannan fassarar al'ada ce, ba kimiyyar tantance hali ko tabbacin abin da zai faru ba."].join("\n");
+ if(language==="ar") return ["دليل الأبراج من ASTRO 🌟","برجك: "+sign.name,"الفترة المعتادة: "+sign.dates,"الكوكب الحاكم: "+ruler,"العنصر: "+sign.element,"في التقاليد الفلكية الغربية، يرتبط "+sign.name+" عادةً بـ "+sign.meaning+". هذه تفسيرات ثقافية وليست تقييماً علمياً للشخصية أو تنبؤات مؤكدة."].join("\n");
+ return ["Guide du zodiaque ASTRO 🌟","Votre signe : "+sign.name,"Période habituelle : "+sign.dates,"Planète maîtresse : "+ruler,"Élément : "+sign.element,"Dans l'astrologie occidentale, "+sign.name+" est souvent associé à "+sign.meaning+". Il s'agit d'interprétations culturelles, et non d'une évaluation scientifique ou de prédictions garanties."].join("\n");
+}
+function localizedReply(message, language) {
+ const text=message?.type==="text"?message.text?.body?.trim()||"":"";
+ const choice=text.toLowerCase();
+ const sign=zodiacFromText(text);
+ if(sign) return localizedZodiac(sign,language);
+ if (/^(language|lang|change language|change langue|canza harshe|تغيير اللغة)$/i.test(choice)) return languagePrompt();
+ if (/^(hi|hello|hey|start|menu|0)$/i.test(choice)) return localizedMenus[language]||localizedMenus.en;
+ if(language==="en") return replyFor(message);
+ const content=localizedContent[language]||localizedContent.fr;
+ if (/^(1|about)$/.test(choice)||choice.includes("about")) return content.about;
+ if (/^(2|moon|calendar)$/.test(choice)||choice.includes("moon")) return content.moon;
+ if (/^(3|letters|huruf)$/.test(choice)) return content.letters;
+ if (/^(4|quran|hadith)$/.test(choice)) return content.quran;
+ if (/^(5|daily|names)$/.test(choice)) return content.about;
+ if (/^(6|support|human)$/.test(choice)||choice.includes("support")) return content.support;
+ if (/^(7|zodiac)$/.test(choice)||/\b(zodiac|horoscope|star sign|sun sign|birthday|birth date)\b/i.test(text)) return content.zodiac;
+ return localizedMenus[language];
+}
+async function customerLanguageKey(phone) {
+ const digest=await crypto.subtle.digest("SHA-256",encoder.encode(phone));
+ return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function readCustomerLanguage(DB,phone) {
+ const key=await customerLanguageKey(phone);
+ const row=await DB.prepare("SELECT language FROM astro_whatsapp_preferences WHERE customer_key = ?").bind(key).first();
+ return LANGUAGE_LABELS[row?.language]?row.language:null;
+}
+async function writeCustomerLanguage(DB,phone,language) {
+ const key=await customerLanguageKey(phone);
+ await DB.prepare("INSERT INTO astro_whatsapp_preferences (customer_key, language, updated_at) VALUES (?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now')) ON CONFLICT(customer_key) DO UPDATE SET language=excluded.language, updated_at=excluded.updated_at").bind(key,language).run();
+}
+
 async function sendWhatsAppText(env, recipient, body) {
   const version = env.WHATSAPP_GRAPH_API_VERSION;
   const phoneNumberId = env.WHATSAPP_PHONE_NUMBER_ID;
@@ -221,7 +308,14 @@ export async function onRequestPost({ request, env }) {
       if (!inserted.meta?.changes) continue;
 
       try {
-        await sendWhatsAppText(env, message.from, replyFor(message));
+        const inboundText = message?.type === "text" ? message.text?.body?.trim() || "" : "";
+        const languageChoice = parseLanguage(inboundText);
+        if (languageChoice) await writeCustomerLanguage(env.DB, message.from, languageChoice);
+        const currentLanguage = languageChoice || await readCustomerLanguage(env.DB, message.from);
+        const answer = languageChoice
+          ? localizedContent[languageChoice]?.change || "Your language is now English.\n\n" + localizedMenus.en
+          : currentLanguage ? localizedReply(message, currentLanguage) : languagePrompt();
+        await sendWhatsAppText(env, message.from, languageChoice ? answer + "\n\n" + localizedMenus[languageChoice] : answer);
       } catch (error) {
         await env.DB.prepare("DELETE FROM astro_whatsapp_events WHERE message_id = ?").bind(message.id).run();
         throw error;
