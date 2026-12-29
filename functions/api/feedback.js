@@ -8,18 +8,26 @@ const json = (data, status = 200) => Response.json(data, {
 });
 
 const isString = value => typeof value === "string";
-const clean = (value, max) => isString(value) ? value.trim().slice(0, max) : "";
+const clean = (value, max) => isString(value) ? value.trim() : "";
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "Feedback storage is not configured yet." }, 503);
 
-  const contentType = request.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().includes("application/json")) {
+  const contentType = (request.headers.get("content-type") || "")
+    .split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
     return json({ error: "Submit feedback using the website form." }, 415);
   }
 
-  const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > 6000) return json({ error: "Message is too large." }, 413);
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength !== null) {
+    if (!/^\d+$/.test(declaredLength)) {
+      return json({ error: "Invalid request length." }, 400);
+    }
+    if (Number(declaredLength) > 6000) {
+      return json({ error: "Message is too large." }, 413);
+    }
+  }
 
   let raw;
   try {
@@ -42,15 +50,23 @@ export async function onRequestPost({ request, env }) {
   }
 
   const allowed = new Set(["suggestion", "correction", "accessibility", "other"]);
-  const category = clean(body.category, 24) || "other";
+  const category = body.category === undefined ? "other" : clean(body.category, 24);
   const name = clean(body.name, 80);
   const email = clean(body.email, 254).toLowerCase();
   const message = clean(body.message, 2000);
 
+  if ((body.category !== undefined && !isString(body.category)) ||
+      (body.name !== undefined && !isString(body.name)) ||
+      (body.email !== undefined && !isString(body.email)) ||
+      !isString(body.message)) {
+    return json({ error: "One or more feedback fields have an invalid type." }, 400);
+  }
+
   if (!allowed.has(category)) return json({ error: "Choose a valid feedback topic." }, 400);
-  if ((isString(body.name) && body.name.trim().length > 80) ||
+  if (name.length > 80 || email.length > 254 ||
+      (isString(body.name) && body.name.trim().length > 80) ||
       (isString(body.email) && body.email.trim().length > 254) ||
-      !isString(body.message) || message.length < 10 || body.message.trim().length > 2000) {
+      message.length < 10 || message.length > 2000) {
     return json({ error: "Check the name, email and message lengths. Message must be 10–2000 characters." }, 400);
   }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
