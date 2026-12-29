@@ -61,6 +61,22 @@ jobs:
             node --check "$file"
           done
 
+      - name: Verify strict frontend Content Security Policy assumptions
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -Eqi '<style|style[[:space:]]*=' index.html; then
+            echo "Inline CSS is not permitted by the configured CSP."
+            exit 1
+          fi
+          if grep -Eq '<script[^>]*>[^<]+' index.html; then
+            echo "Inline JavaScript is not permitted by the configured CSP."
+            exit 1
+          fi
+          grep -Fq "script-src 'self'" _headers
+          grep -Fq "style-src 'self'" _headers
+          echo "PASS: frontend assets are external and CSP disallows inline script/style."
+
       - name: Run API regression tests
         run: node --test tests/*.test.js
 
