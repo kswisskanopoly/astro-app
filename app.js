@@ -137,6 +137,7 @@ let planetaryPeriod="day";
 let planetaryWatchId=null;
 let planetaryTimer=null;
 let planetaryLastCalculation=null;
+let planetaryLastLocalDate=null;
 const planetaryById=id=>document.getElementById(id);
 function localDateForZone(date,zone){
  try{return new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).format(date);}
@@ -365,9 +366,13 @@ function initializePlanetaryClock(){
   const now=new Date();
   planetaryById("planetaryLocalTime").textContent=formatLocalTime(now,planetaryPosition.timeZone,true);
   const localDate=localDateForZone(now,planetaryPosition.timeZone);
-  if(planetaryById("planetaryDate").value===localDate||!planetaryById("planetaryDate").value){
+  if(planetaryById("planetaryDate").value===planetaryLastLocalDate||!planetaryById("planetaryDate").value){
    if(planetaryById("planetaryDate").value!==localDate)planetaryById("planetaryDate").value=localDate;
   }
+  if(planetaryById("choghadiyaDate").value===planetaryLastLocalDate||!planetaryById("choghadiyaDate").value){
+   if(planetaryById("choghadiyaDate").value!==localDate)planetaryById("choghadiyaDate").value=localDate;
+  }
+  planetaryLastLocalDate=localDate;
   renderPlanetaryHours();
   renderChoghadiya();
  },1000);
