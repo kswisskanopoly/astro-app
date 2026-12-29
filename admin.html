@@ -26,7 +26,7 @@
         <label for="adminToken">Administrator token
           <input id="adminToken" name="token" type="password" autocomplete="off" minlength="32" maxlength="512" required>
         </label>
-        <div class="row">
+        <div class="admin-toolbar">
           <button class="btn" type="submit" id="signInButton">Sign in</button>
           <button class="btn" type="button" id="signOutButton" hidden>Sign out</button>
         </div>
@@ -36,7 +36,7 @@
     <section class="section" id="dashboard" hidden aria-labelledby="dashboard-heading">
       <h2 id="dashboard-heading">Operational overview</h2>
       <div class="grid" id="summaryCards" aria-live="polite"></div>
-      <div class="row" style="margin-top:14px">
+      <div class="admin-toolbar">
         <h2>Pending approvals</h2>
         <button class="btn" type="button" id="refreshButton">Refresh</button>
       </div>
