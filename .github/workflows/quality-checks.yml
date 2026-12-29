@@ -13,6 +13,8 @@ on:
       - "styles.css"
       - "index.html"
       - "privacy.html"
+      - "README.md"
+      - "docs/**"
       - "_headers"
       - "wrangler.toml"
       - ".github/workflows/**"
