@@ -2,7 +2,7 @@
 
 Last reviewed: 29 December 2026
 
-This runbook records what the repository can verify, what depends on Cloudflare or Meta account settings, and the remaining controls needed before ASTRO is promoted as a production service. It is an engineering checklist, not a security certification or legal opinion.
+This runbook records what the repository can verify, what depends on Cloudflare or Meta account settings, and the remaining controls needed before ASTRO is promoted as a production service. The remote D1 migration workflow completed successfully on 29 December 2026 (run #2); the deployed Pages runtime and its D1 binding still require live verification. This is an engineering checklist, not a security certification or legal opinion.
 
 ## Assurance baseline
 
@@ -66,12 +66,12 @@ If a distinct Worker is intentionally required in future, it must have a real Wo
 
 ## D1 deployment and verification
 
-The GitHub Actions migration workflow is manual and requires the exact confirmation phrase `APPLY-ASTRO-MIGRATIONS` plus the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. This workflow has not been dispatched by this code change. After deployment:
+The GitHub Actions migration workflow is manual and requires the exact confirmation phrase `APPLY-ASTRO-MIGRATIONS` plus the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Remote migration workflow run #2 completed successfully on 29 December 2026. This confirms the migration command completed; it does not by itself prove that the production Pages Function is using the intended D1 binding. Complete these remaining checks:
 
 - Confirm the Pages project's D1 binding is named `DB` and points to the intended `astro-db`.
 - Cloudflare's Pages binding documentation notes that a binding change requires a redeployment to take effect.
 - Check `/api/health`; note that `database_configured: true` only confirms a binding is present, not that every migration exists.
-- Verify all eight expected tables and submit a controlled feedback test.
+- Verify all nine expected application tables through the deployed `/api/health` endpoint, then submit a controlled feedback test.
 - Confirm the admin endpoints remain unavailable until the secret is configured.
 - Never run destructive SQL or alter existing customer records as part of this checklist.
 
