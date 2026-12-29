@@ -68,7 +68,8 @@ test("WhatsApp webhook sends a menu reply for a signed inbound message", async (
             async run() {
               calls.push({ sql, values });
               return { meta: { changes: 1 } };
-            }
+            },
+            async first() { return null; }
           };
         }
       };
@@ -105,7 +106,7 @@ test("WhatsApp webhook sends a menu reply for a signed inbound message", async (
     assert.equal(calls.length, 1);
     assert.match(outbound.url, /graph\.facebook\.com\/v23\.0\/123456789\/messages$/);
     assert.equal(JSON.parse(outbound.options.body).to, "2348000000000");
-    assert.match(JSON.parse(outbound.options.body).text.body, /Welcome to ASTRO/);
+    assert.match(JSON.parse(outbound.options.body).text.body, /preferred language/i);
   } finally {
     globalThis.fetch = originalFetch;
   }
