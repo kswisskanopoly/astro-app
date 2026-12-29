@@ -12,7 +12,17 @@ const clean = (value, max) => {
 };
 
 export async function onRequestPost({ request, env }) {
+  if (env.ASTRO_LEADS_ENABLED !== "true" || env.ASTRO_LEADS_RATE_LIMIT_CONFIRMED !== "true") {
+    return json({ error: "Lead capture is disabled until server-side rate limiting is configured." }, 503);
+  }
   if (!env.DB) return json({ error: "Lead capture is temporarily unavailable." }, 503);
+
+  const origin = request.headers.get("origin");
+  if (request.headers.get("sec-fetch-site") === "cross-site") return json({ error: "Cross-site submissions are not accepted." }, 403);
+  if (origin) {
+    try { if (new URL(origin).origin !== new URL(request.url).origin) return json({ error: "Cross-origin submissions are not accepted." }, 403); }
+    catch { return json({ error: "Invalid request origin." }, 403); }
+  }
 
   const contentType = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   if (contentType !== "application/json") {
