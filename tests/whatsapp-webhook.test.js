@@ -22,9 +22,11 @@ async function signature(body) {
 function mockDb() {
   const seen = new Set();
   const calls = [];
+  const preferences = new Map();
   return {
     seen,
     calls,
+    preferences,
     prepare(sql) {
       return {
         bind(...values) {
@@ -40,7 +42,16 @@ function mockDb() {
                 seen.delete(values[0]);
                 return { meta: { changes: 1 } };
               }
+              if (sql.startsWith("INSERT INTO astro_whatsapp_preferences")) {
+                preferences.set(values[0], values[1]);
+                return { meta: { changes: 1 } };
+              }
               throw new Error("Unexpected SQL in webhook test.");
+            },
+            async first() {
+              calls.push({sql,values});
+              if (sql.startsWith("SELECT language FROM astro_whatsapp_preferences")) return {language:preferences.get(values[0])};
+              throw new Error("Unexpected SQL read in webhook test.");
             }
           };
         }
@@ -206,5 +217,42 @@ test("WhatsApp zodiac helper explains a named sign and classifies a birth date",
     assert.match(replies[1], /not scientific personality assessments/);
   } finally {
     globalThis.fetch = originalFetch;
+  }
+});
+
+test("WhatsApp customer chooses and retains a preferred language", async () => {
+  const DB = mockDb();
+  const originalFetch = globalThis.fetch;
+  const replies = [];
+  globalThis.fetch = async (_url, options) => {
+    replies.push(JSON.parse(options.body).text.body);
+    return new Response("{}", {status:200});
+  };
+  try {
+    const send = async (id, body) => {
+      const payload={object:"whatsapp_business_account",entry:[{changes:[{value:{messages:[{id,from:"2348012345678",type:"text",text:{body}}]}}]}]};
+      const response=await onRequestPost({request:await signedRequest(payload),env:env(DB)});
+      assert.equal(response.status,200);
+    };
+    await send("wamid.lang-first","hello");
+    assert.match(replies[0],/1 — English/);
+    assert.match(replies[0],/2 — Hausa/);
+    assert.match(replies[0],/3 — العربية/);
+    assert.match(replies[0],/4 — Français/);
+    await send("wamid.lang-hausa","2");
+    assert.match(replies[1],/An canza harshenku zuwa Hausa/);
+    await send("wamid.lang-menu","menu");
+    assert.match(replies[2],/Barka da zuwa ASTRO/);
+    await send("wamid.lang-change","LANGUAGE");
+    assert.match(replies[3],/Choose your ASTRO language/);
+    await send("wamid.lang-french","4");
+    assert.match(replies[4],/Votre langue est maintenant le français/);
+    await send("wamid.lang-french-menu","menu");
+    assert.match(replies[5],/Bienvenue sur ASTRO/);
+    assert.equal(DB.preferences.size,1);
+    assert.equal([...DB.preferences.values()][0],"fr");
+    assert.doesNotMatch(JSON.stringify(DB.calls),/2348012345678/);
+  } finally {
+    globalThis.fetch=originalFetch;
   }
 });
