@@ -10,6 +10,7 @@ on:
       - "app.js"
       - "styles.css"
       - "index.html"
+      - "privacy.html"
       - "_headers"
       - "wrangler.toml"
       - ".github/workflows/**"
@@ -65,14 +66,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if grep -Eqi '<style|style[[:space:]]*=' index.html; then
-            echo "Inline CSS is not permitted by the configured CSP."
-            exit 1
-          fi
-          if grep -Eq '<script[^>]*>[^<]+' index.html; then
-            echo "Inline JavaScript is not permitted by the configured CSP."
-            exit 1
-          fi
+          for page in index.html privacy.html; do
+            if grep -Eqi '<style|style[[:space:]]*=' "$page"; then
+              echo "Inline CSS is not permitted by the configured CSP: $page"
+              exit 1
+            fi
+            if grep -Eq '<script[^>]*>[^<]+' "$page"; then
+              echo "Inline JavaScript is not permitted by the configured CSP: $page"
+              exit 1
+            fi
+          done
           grep -Fq "script-src 'self'" _headers
           grep -Fq "style-src 'self'" _headers
           echo "PASS: frontend assets are external and CSP disallows inline script/style."
