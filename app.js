@@ -81,5 +81,73 @@ document.getElementById("feedbackForm")?.addEventListener("submit",async event=>
   }
 });
 
+
+const zodiacSigns=[
+{ id:"aries",name:"Aries",symbol:"♈",dates:"Mar 21 – Apr 19",start:[3,21],end:[4,19],planet:"Mars",modern:"Mars",element:"Fire",quality:"Cardinal",about:"Often associated in astrology with initiative, courage and direct action."},
+{ id:"taurus",name:"Taurus",symbol:"♉",dates:"Apr 20 – May 20",start:[4,20],end:[5,20],planet:"Venus",modern:"Venus",element:"Earth",quality:"Fixed",about:"Often associated with steadiness, patience, comfort and appreciation of beauty."},
+{ id:"gemini",name:"Gemini",symbol:"♊",dates:"May 21 – Jun 20",start:[5,21],end:[6,20],planet:"Mercury",modern:"Mercury",element:"Air",quality:"Mutable",about:"Often associated with curiosity, communication and adaptability."},
+{ id:"cancer",name:"Cancer",symbol:"♋",dates:"Jun 21 – Jul 22",start:[6,21],end:[7,22],planet:"Moon",modern:"Moon",element:"Water",quality:"Cardinal",about:"Often associated with care, memory, home and emotional sensitivity."},
+{ id:"leo",name:"Leo",symbol:"♌",dates:"Jul 23 – Aug 22",start:[7,23],end:[8,22],planet:"Sun",modern:"Sun",element:"Fire",quality:"Fixed",about:"Often associated with creative expression, warmth and confidence."},
+{ id:"virgo",name:"Virgo",symbol:"♍",dates:"Aug 23 – Sep 22",start:[8,23],end:[9,22],planet:"Mercury",modern:"Mercury",element:"Earth",quality:"Mutable",about:"Often associated with analysis, practical service and attention to detail."},
+{ id:"libra",name:"Libra",symbol:"♎",dates:"Sep 23 – Oct 22",start:[9,23],end:[10,22],planet:"Venus",modern:"Venus",element:"Air",quality:"Cardinal",about:"Often associated with balance, partnership, fairness and harmony."},
+{ id:"scorpio",name:"Scorpio",symbol:"♏",dates:"Oct 23 – Nov 21",start:[10,23],end:[11,21],planet:"Mars (traditional)",modern:"Pluto (modern co-ruler)",element:"Water",quality:"Fixed",about:"Often associated with intensity, determination, privacy and transformation."},
+{ id:"sagittarius",name:"Sagittarius",symbol:"♐",dates:"Nov 22 – Dec 21",start:[11,22],end:[12,21],planet:"Jupiter",modern:"Jupiter",element:"Fire",quality:"Mutable",about:"Often associated with exploration, learning, optimism and broad perspectives."},
+{ id:"capricorn",name:"Capricorn",symbol:"♑",dates:"Dec 22 – Jan 19",start:[12,22],end:[1,19],planet:"Saturn",modern:"Saturn",element:"Earth",quality:"Cardinal",about:"Often associated with discipline, responsibility, patience and long-term goals."},
+{ id:"aquarius",name:"Aquarius",symbol:"♒",dates:"Jan 20 – Feb 18",start:[1,20],end:[2,18],planet:"Saturn (traditional)",modern:"Uranus (modern co-ruler)",element:"Air",quality:"Fixed",about:"Often associated with originality, independence and community-minded ideas."},
+{ id:"pisces",name:"Pisces",symbol:"♓",dates:"Feb 19 – Mar 20",start:[2,19],end:[3,20],planet:"Jupiter (traditional)",modern:"Neptune (modern co-ruler)",element:"Water",quality:"Mutable",about:"Often associated with imagination, compassion and artistic sensitivity."}
+];
+function renderZodiacGuide(){
+ const grid=document.getElementById("zodiacGrid");
+ const select=document.getElementById("zodiacSign");
+ if(!grid||!select)return;
+ zodiacSigns.forEach(sign=>{
+  const card=document.createElement("article");card.className="card zodiac-card";
+  const art=document.createElement("div");art.className="zodiac-art";
+  const graphic=document.createElementNS("http://www.w3.org/2000/svg","svg");graphic.setAttribute("viewBox","0 0 120 120");graphic.setAttribute("role","img");graphic.setAttribute("aria-label",sign.name+" zodiac symbol");
+  const use=document.createElementNS("http://www.w3.org/2000/svg","use");use.setAttribute("href","/zodiac-art.svg#"+sign.id);graphic.appendChild(use);art.appendChild(graphic);
+  const heading=document.createElement("h3");heading.textContent=sign.symbol+" "+sign.name;
+  const date=document.createElement("p");date.textContent=sign.dates;
+  const ruler=document.createElement("p");ruler.className="zodiac-ruler";ruler.textContent="Ruling planet: "+sign.planet+(sign.modern!==sign.planet?" · "+sign.modern:"");
+  const traits=document.createElement("p");traits.textContent=sign.about;
+  const meta=document.createElement("small");meta.textContent=sign.element+" · "+sign.quality;
+  card.append(art,heading,date,ruler,traits,meta);grid.appendChild(card);
+  const option=document.createElement("option");option.value=sign.id;option.textContent=sign.name+" ("+sign.symbol+")";select.appendChild(option);
+ });
+}
+function identifyZodiac(dateValue){
+ if(!dateValue)return null;
+ const parsed=new Date(dateValue+"T12:00:00");
+ if(Number.isNaN(parsed.getTime()))return null;
+ const month=parsed.getMonth()+1,day=parsed.getDate(),key=month*100+day;
+ return zodiacSigns.find(sign=>{
+  const start=sign.start[0]*100+sign.start[1],end=sign.end[0]*100+sign.end[1];
+  return start<=end?key>=start&&key<=end:key>=start||key<=end;
+ })||null;
+}
+const zodiacDate=document.getElementById("zodiacBirthDate");
+const zodiacSelect=document.getElementById("zodiacSign");
+zodiacDate?.addEventListener("change",()=>{
+ const sign=identifyZodiac(zodiacDate.value);
+ if(sign&&zodiacSelect)zodiacSelect.value=sign.id;
+ const status=document.getElementById("zodiacStatus");
+ if(status)status.textContent=sign?"Your tropical sun-sign date range corresponds to "+sign.name+". Please note that exact boundary dates can vary by year and time zone.":"";
+});
+zodiacSelect?.addEventListener("change",()=>{
+ const status=document.getElementById("zodiacStatus");
+ if(status)status.textContent="";
+});
+document.getElementById("zodiacAskForm")?.addEventListener("submit",event=>{
+ event.preventDefault();
+ const sign=zodiacSigns.find(item=>item.id===zodiacSelect?.value)||identifyZodiac(zodiacDate?.value);
+ const question=document.getElementById("zodiacQuestion")?.value.trim();
+ const status=document.getElementById("zodiacStatus");
+ if(!sign){if(status)status.textContent="Please choose a zodiac sign or enter your birth date.";return;}
+ if(!question||question.length<5){if(status)status.textContent="Please enter a question of at least five characters.";return;}
+ const message="Hello ASTRO Customer Support. Please help me understand this zodiac sign.\nSign: "+sign.name+" "+sign.symbol+"\nDate range: "+sign.dates+"\nTraditional ruling planet: "+sign.planet+"\nQuestion: "+question+"\nPlease explain this as an astrological/cultural tradition, not a guaranteed prediction.";
+ if(status)status.textContent="Opening WhatsApp with your question. Review the message and send it to contact ASTRO.";
+ window.open("https://wa.me/2349033030292?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+});
+
+renderZodiacGuide();
 startWorldClock();
 applyLanguage(languageSelect?.value||"en");
