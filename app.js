@@ -23,7 +23,7 @@ function applyLanguage(language){
   if(label) label.textContent=dictionary.language;
   if(note) note.textContent=dictionary.languageNote;
   document.querySelectorAll(".nav").forEach(nav=>nav.setAttribute("aria-label",dictionary.mainNav));
-  updateWorldClocks(locale);
+  updateWorldClocks(locale);\n  if(typeof renderPlanetaryHours==="function") renderPlanetaryHours();
 }
 const languageSelect=document.getElementById("languageSelect");
 languageSelect?.addEventListener("change",()=>applyLanguage(languageSelect.value));
@@ -149,5 +149,169 @@ document.getElementById("zodiacAskForm")?.addEventListener("submit",event=>{
 });
 
 renderZodiacGuide();
-startWorldClock();
+initializePlanetaryClock();
 applyLanguage(languageSelect?.value||"en");
+
+
+// Location-aware planetary hours: all calculations run locally in the customer's browser.
+const CHALDEAN_PLANETS=["Saturn","Jupiter","Mars","Sun","Venus","Mercury","Moon"];
+const PLANET_DETAILS={
+ Saturn:{name:"Zohal",english:"Saturn",rating:"Unfavourable",key:"unfavourable",influence:"Traditionally classified as unfavourable."},
+ Jupiter:{name:"Mushtari",english:"Jupiter",rating:"Excellent",key:"excellent",influence:"Traditionally classified as excellent."},
+ Mars:{name:"Mirrikh",english:"Mars",rating:"Unfavourable",key:"unfavourable",influence:"Traditionally classified as unfavourable."},
+ Sun:{name:"Shams",english:"Sun",rating:"Good",key:"good",influence:"Traditionally classified as good."},
+ Venus:{name:"Zohra",english:"Venus",rating:"Excellent",key:"excellent",influence:"Traditionally classified as excellent."},
+ Mercury:{name:"Otarid",english:"Mercury",rating:"Normal",key:"normal",influence:"Traditionally classified as normal."},
+ Moon:{name:"Qamar",english:"Moon",rating:"Good",key:"good",influence:"Traditionally classified as good."}
+};
+const WEEKDAY_RULERS=["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn"];
+let planetaryPosition=null;
+let planetaryPeriod="day";
+let planetaryWatchId=null;
+let planetaryTimer=null;
+let planetaryLastCalculation=null;
+const planetaryById=id=>document.getElementById(id);
+function localDateForZone(date,zone){
+ try{return new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).format(date);}
+ catch{return date.toISOString().slice(0,10);}
+}
+function parseDateParts(value){const [year,month,day]=value.split("-").map(Number);return {year,month,day};}
+function dayOfYear(year,month,day){return Math.floor((Date.UTC(year,month-1,day)-Date.UTC(year,0,1))/86400000)+1;}
+function solarEvents(dateValue,latitude,longitude){
+ const {year,month,day}=parseDateParts(dateValue);
+ const n=dayOfYear(year,month,day);
+ const gamma=2*Math.PI/365*(n-1);
+ const equation=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+ const declination=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+ const lat=latitude*Math.PI/180;
+ const cosine=(Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(declination)))-Math.tan(lat)*Math.tan(declination);
+ if(!Number.isFinite(cosine)||cosine>1||cosine< -1)return null;
+ const hourAngle=Math.acos(cosine)*180/Math.PI;
+ const sunriseMinutes=720-4*(longitude+hourAngle)-equation;
+ const sunsetMinutes=720-4*(longitude-hourAngle)-equation;
+ const midnight=Date.UTC(year,month-1,day);
+ return {sunrise:new Date(midnight+sunriseMinutes*60000),sunset:new Date(midnight+sunsetMinutes*60000),solarNoon:new Date(midnight+(720-4*longitude-equation)*60000)};
+}
+function formatLocalTime(date,zone,withSeconds=false){
+ return new Intl.DateTimeFormat(document.documentElement.lang||"en",{timeZone:zone,hour:"2-digit",minute:"2-digit",...(withSeconds?{second:"2-digit"}:{}),hourCycle:"h23"}).format(date);
+}
+function planetaryHourRows(dateValue,period,position){
+ const {year,month,day}=parseDateParts(dateValue);
+ const today=solarEvents(dateValue,position.latitude,position.longitude);
+ const tomorrowDate=new Date(Date.UTC(year,month-1,day+1)).toISOString().slice(0,10);
+ const tomorrowParts=parseDateParts(tomorrowDate);
+ const tomorrow=solarEvents(tomorrowDate,position.latitude,position.longitude);
+ if(!today||!tomorrow)return {error:"Sunrise or sunset is unavailable for this date and location (for example, during polar day or night)."};
+ const start=period==="day"?today.sunrise:today.sunset;
+ const end=period==="day"?today.sunset:tomorrow.sunrise;
+ if(end<=start)return {error:"Solar interval could not be calculated for this date."};
+ const weekday=new Date(Date.UTC(year,month-1,day)).getUTCDay();
+ const firstPlanet=WEEKDAY_RULERS[weekday];
+ const firstIndex=CHALDEAN_PLANETS.indexOf(firstPlanet);
+ const duration=(end-start)/12;
+ const now=Date.now();
+ const rows=Array.from({length:12},(_,i)=>{
+  const rowStart=new Date(start.getTime()+duration*i);
+  const rowEnd=new Date(start.getTime()+duration*(i+1));
+  const planet=CHALDEAN_PLANETS[(firstIndex+(period==="day"?i:12+i))%7];
+  const details=PLANET_DETAILS[planet];
+  return {number:i+1,planet,details,start:rowStart,end:rowEnd,active:now>=rowStart.getTime()&&now<rowEnd.getTime()};
+ });
+ return {rows,sunrise:today.sunrise,sunset:today.sunset,solarNoon:today.solarNoon,start,end};
+}
+function renderPlanetaryHours(){
+ const list=planetaryById("planetaryHoursList");
+ if(!list||!planetaryPosition)return;
+ const dateInput=planetaryById("planetaryDate");
+ const dateValue=dateInput?.value;
+ if(!dateValue)return;
+ const result=planetaryHourRows(dateValue,planetaryPeriod,planetaryPosition);
+ const zone=planetaryPosition.timeZone;
+ planetaryById("planetaryDateLabel").textContent=new Intl.DateTimeFormat(document.documentElement.lang||"en",{dateStyle:"full",timeZone:zone}).format(new Date(dateValue+"T12:00:00Z"));
+ planetaryById("planetaryListTitle").textContent=planetaryPeriod==="day"?"Day planetary hours":"Night planetary hours";
+ if(result.error){list.innerHTML="";const p=document.createElement("p");p.className="planetary-empty";p.textContent=result.error;list.appendChild(p);planetaryById("planetaryCurrentName").textContent="No solar calculation";planetaryById("planetaryCurrentDetails").textContent=result.error;planetaryById("planetaryCountdown").textContent="";return;}
+ planetaryById("planetarySunrise").textContent=formatLocalTime(result.sunrise,zone);
+ planetaryById("planetarySunset").textContent=formatLocalTime(result.sunset,zone);
+ planetaryById("planetarySolarNoon").textContent="Solar noon: "+formatLocalTime(result.solarNoon,zone);
+ list.innerHTML="";
+ result.rows.forEach(row=>{
+  const item=document.createElement("article");item.className="planetary-hour rating-"+row.details.key+(row.active?" is-current":"");item.setAttribute("role","listitem");
+  const number=document.createElement("span");number.className="planetary-hour-number";number.textContent=String(row.number).padStart(2,"0");
+  const planet=document.createElement("div");planet.className="planetary-hour-planet";
+  const name=document.createElement("strong");name.textContent=row.details.name+" · "+row.details.english;
+  const rating=document.createElement("span");rating.className="planetary-rating";rating.textContent=row.details.rating;
+  planet.append(name,rating);
+  const range=document.createElement("time");range.className="planetary-hour-range";range.dateTime=row.start.toISOString();range.textContent=formatLocalTime(row.start,zone)+" – "+formatLocalTime(row.end,zone);
+  item.append(number,planet,range);
+  if(row.active){const active=document.createElement("span");active.className="planetary-active-label";active.textContent="NOW";item.appendChild(active);}
+  list.appendChild(item);
+ });
+ const current=result.rows.find(row=>row.active);
+ if(current){
+  planetaryById("planetaryCurrentName").textContent=current.details.name+" · "+current.details.english;
+  planetaryById("planetaryCurrentDetails").textContent=current.details.rating+" · "+formatLocalTime(current.start,zone)+" – "+formatLocalTime(current.end,zone)+". "+current.details.influence;
+  const remaining=Math.max(0,Math.ceil((current.end-Date.now())/1000));
+  planetaryById("planetaryCountdown").textContent="Time remaining: "+String(Math.floor(remaining/3600)).padStart(2,"0")+":"+String(Math.floor(remaining%3600/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+ }else{
+  planetaryById("planetaryCurrentName").textContent="Between calculated periods";
+  planetaryById("planetaryCurrentDetails").textContent="The current time is outside this selected date's "+planetaryPeriod+" interval. Select the other tab or today's local date.";
+  planetaryById("planetaryCountdown").textContent="";
+ }
+}
+function refreshPlanetaryLocation(position){
+ const coords=position.coords;
+ planetaryPosition={latitude:coords.latitude,longitude:coords.longitude,accuracy:coords.accuracy,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC"};
+ planetaryById("planetaryLocationTitle").textContent="Your detected location";
+ planetaryById("planetaryLocationStatus").textContent="Location acquired. ASTRO will refresh the calculation when your device reports a position change.";
+ planetaryById("planetaryCoordinates").textContent="Latitude "+coords.latitude.toFixed(6)+" · Longitude "+coords.longitude.toFixed(6)+" · GPS accuracy ±"+Math.round(coords.accuracy)+" m. Stored only in this page session.";
+ planetaryById("planetaryTimezone").textContent=planetaryPosition.timeZone;
+ const dateInput=planetaryById("planetaryDate");
+ if(dateInput&&!dateInput.value)dateInput.value=localDateForZone(new Date(),planetaryPosition.timeZone);
+ planetaryById("planetaryLocalDate").textContent=new Intl.DateTimeFormat(document.documentElement.lang||"en",{dateStyle:"full",timeZone:planetaryPosition.timeZone}).format(new Date());
+ planetaryById("planetaryLocalTime").textContent=formatLocalTime(new Date(),planetaryPosition.timeZone,true);
+ planetaryLastCalculation=Date.now();
+ renderPlanetaryHours();
+}
+function planetaryLocationError(error){
+ const status=planetaryById("planetaryLocationStatus");
+ if(!status)return;
+ const messages={1:"Location permission was denied. Enable location access for this site in your browser settings, then try again.",2:"Your device could not determine its location. Check GPS/location services and try again.",3:"The location request timed out. Please try again."};
+ status.textContent=messages[error?.code]||"Location is unavailable. You can try again or use your device's browser location settings.";
+}
+function requestPlanetaryLocation(){
+ const button=planetaryById("planetaryLocateButton");
+ if(!navigator.geolocation){planetaryLocationError({code:2});return;}
+ button.disabled=true;button.textContent="Detecting location…";
+ navigator.geolocation.getCurrentPosition(position=>{
+  refreshPlanetaryLocation(position);button.disabled=false;button.textContent="Refresh my location";
+  if(planetaryWatchId===null&&navigator.geolocation.watchPosition){
+   planetaryWatchId=navigator.geolocation.watchPosition(refreshPlanetaryLocation,()=>{}, {enableHighAccuracy:true,maximumAge:60000,timeout:20000});
+  }
+ },error=>{planetaryLocationError(error);button.disabled=false;button.textContent="Try location again";},{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+}
+function initializePlanetaryClock(){
+ const locate=planetaryById("planetaryLocateButton");
+ if(!locate)return;
+ locate.addEventListener("click",requestPlanetaryLocation);
+ planetaryById("planetaryDate")?.addEventListener("change",renderPlanetaryHours);
+ const day=planetaryById("planetaryDayTab"),night=planetaryById("planetaryNightTab");
+ day?.addEventListener("click",()=>{planetaryPeriod="day";day.classList.add("is-active");night?.classList.remove("is-active");day.setAttribute("aria-selected","true");night?.setAttribute("aria-selected","false");renderPlanetaryHours();});
+ night?.addEventListener("click",()=>{planetaryPeriod="night";night.classList.add("is-active");day?.classList.remove("is-active");night.setAttribute("aria-selected","true");day?.setAttribute("aria-selected","false");renderPlanetaryHours();});
+ if(planetaryTimer)clearInterval(planetaryTimer);
+ planetaryTimer=window.setInterval(()=>{
+  if(!planetaryPosition)return;
+  const now=new Date();
+  planetaryById("planetaryLocalTime").textContent=formatLocalTime(now,planetaryPosition.timeZone,true);
+  const localDate=localDateForZone(now,planetaryPosition.timeZone);
+  if(planetaryById("planetaryDate").value===localDate||!planetaryById("planetaryDate").value){
+   if(planetaryById("planetaryDate").value!==localDate)planetaryById("planetaryDate").value=localDate;
+  }
+  renderPlanetaryHours();
+ },1000);
+ // Try to use an already-authorized location silently; otherwise the customer can grant access with the button.
+ if(navigator.permissions?.query){
+  navigator.permissions.query({name:"geolocation"}).then(permission=>{
+   if(permission.state==="granted")requestPlanetaryLocation();
+  }).catch(()=>{});
+ }
+}
