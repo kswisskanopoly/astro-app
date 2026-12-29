@@ -134,3 +134,19 @@ test("feedback returns a generic error when D1 insert fails", async () => {
     error: "Feedback could not be saved. Please try again later."
   });
 });
+
+
+test("feedback honeypot accepts bot submissions without writing to D1", async () => {
+  const DB = mockDb();
+  const response = await onRequestPost({ request: makeRequest({ ...validFeedback, website: "filled-by-bot" }), env: { DB } });
+  assert.equal(response.status, 202);
+  assert.equal(DB.calls.length, 0);
+});
+
+test("feedback rejects cross-origin browser submissions", async () => {
+  const DB = mockDb();
+  const request = new Request("https://astro.test/api/feedback", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://attacker.test", "Sec-Fetch-Site": "cross-site" }, body: JSON.stringify(validFeedback) });
+  const response = await onRequestPost({ request, env: { DB } });
+  assert.equal(response.status, 403);
+  assert.equal(DB.calls.length, 0);
+});
