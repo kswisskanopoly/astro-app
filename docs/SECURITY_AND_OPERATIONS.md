@@ -19,7 +19,7 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 - Admin API uses a server-side secret, bearer authentication, no-store responses and no persistent browser token storage.
 - Admin dashboard renders untrusted database text through `textContent`, not HTML injection sinks.
 - WhatsApp webhook verifies HMAC-SHA256 against the raw request body before parsing; event IDs are deduplicated.
-- D1 schema migrations are tested against a disposable SQLite database in CI.
+- D1 schema migrations are tested against a disposable SQLite database in CI. `/api/health` checks for all nine expected application tables at runtime and reports `database_ready`; it does not expose database errors or replace a production smoke test.
 - Regression tests cover admin authentication, feedback, lead capture, WhatsApp signature verification/retries and static frontend security assumptions.
 
 ## Production blockers and risk register
