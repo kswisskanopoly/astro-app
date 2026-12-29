@@ -52,9 +52,9 @@ function replyFor(message) {
     return "ASTRO is planning a 365-day learning collection and a 5000 Names reference. Content will be added with review and source checks. Supplied Names of Allah are preserved as provided.\n\nReply MENU to see all topics.";
   }
   if (choice === "6" || choice.includes("support") || choice.includes("human")) {
-    return "Thank you for contacting ASTRO. Your message has reached this WhatsApp bot. Please describe the help you need; the ASTRO team can follow up through this chat.\n\nWebsite: https://kswisskanopoly.github.io/astro-app/";
+    return "Thank you for contacting ASTRO. Your message has reached this WhatsApp bot. Please describe the help you need; a human support inbox and staff notification are not yet connected. Please use the contact information on the ASTRO website.\n\nWebsite: https://kswisskanopoly.github.io/astro-app/";
   }
-  return "Thank you for messaging ASTRO. I can help you find information about our project and learning sections. Reply MENU to see the topics, or describe your question and the ASTRO team can follow up.";
+  return "Thank you for messaging ASTRO. I can help you find information about our project and learning sections. Reply MENU to see the topics, or visit the ASTRO website. A live human-support inbox is not yet connected.";
 }
 
 async function sendWhatsAppText(env, recipient, body) {
