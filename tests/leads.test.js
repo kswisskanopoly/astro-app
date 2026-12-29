@@ -35,6 +35,8 @@ function mockDb({ duplicate = false, fail = false } = {}) {
   };
 }
 
+const leadEnv = DB => ({ DB, ASTRO_LEADS_ENABLED: "true", ASTRO_LEADS_RATE_LIMIT_CONFIRMED: "true" });
+
 const validLead = {
   name: "Ada Learner",
   email: "ADA@example.com",
@@ -45,7 +47,7 @@ const validLead = {
 
 test("lead capture stores a valid contact-consented enquiry and audit event", async () => {
   const DB = mockDb();
-  const response = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: { DB } });
+  const response = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: leadEnv(DB) });
   assert.equal(response.status, 201);
   assert.deepEqual(await response.json(), { ok: true, message: "Thank you. Your enquiry has been received." });
   assert.equal(DB.calls.length, 3);
@@ -58,7 +60,7 @@ test("lead capture stores a valid contact-consented enquiry and audit event", as
 test("lead capture rejects submissions without affirmative contact consent", async () => {
   const response = await onRequestPost({
     request: makeRequest(JSON.stringify({ ...validLead, consent_to_contact: false })),
-    env: { DB: mockDb() }
+    env: leadEnv(mockDb())
   });
   assert.equal(response.status, 400);
 });
@@ -66,7 +68,7 @@ test("lead capture rejects submissions without affirmative contact consent", asy
 test("lead capture requires at least one valid contact method", async () => {
   const response = await onRequestPost({
     request: makeRequest(JSON.stringify({ name: "Ada", consent_to_contact: true })),
-    env: { DB: mockDb() }
+    env: leadEnv(mockDb())
   });
   assert.equal(response.status, 400);
 });
@@ -75,7 +77,7 @@ test("lead capture accepts a valid phone-only enquiry", async () => {
   const DB = mockDb();
   const response = await onRequestPost({
     request: makeRequest(JSON.stringify({ phone: "+234 801 234 5678", consent_to_contact: true })),
-    env: { DB }
+    env: leadEnv(DB)
   });
   assert.equal(response.status, 201);
   assert.equal(DB.calls[1].values[2], "+234 801 234 5678");
@@ -85,7 +87,7 @@ test("lead capture silently accepts the honeypot without writing to D1", async (
   const DB = mockDb();
   const response = await onRequestPost({
     request: makeRequest(JSON.stringify({ website: "bot-filled", ...validLead })),
-    env: { DB }
+    env: leadEnv(DB)
   });
   assert.equal(response.status, 202);
   assert.equal(DB.calls.length, 0);
@@ -93,10 +95,10 @@ test("lead capture silently accepts the honeypot without writing to D1", async (
 
 test("lead capture rejects invalid content types, lengths and malformed JSON", async () => {
   const DB = mockDb();
-  const wrongType = await onRequestPost({ request: makeRequest("{}", { "Content-Type": "text/plain" }), env: { DB } });
-  const badLength = await onRequestPost({ request: makeRequest("{}", { "Content-Length": "not-a-number" }), env: { DB } });
-  const oversized = await onRequestPost({ request: makeRequest("x".repeat(5001)), env: { DB } });
-  const malformed = await onRequestPost({ request: makeRequest("{"), env: { DB } });
+  const wrongType = await onRequestPost({ request: makeRequest("{}", { "Content-Type": "text/plain" }), env: leadEnv(DB) });
+  const badLength = await onRequestPost({ request: makeRequest("{}", { "Content-Length": "not-a-number" }), env: leadEnv(DB) });
+  const oversized = await onRequestPost({ request: makeRequest("x".repeat(5001)), env: leadEnv(DB) });
+  const malformed = await onRequestPost({ request: makeRequest("{"), env: leadEnv(DB) });
   assert.equal(wrongType.status, 415);
   assert.equal(badLength.status, 400);
   assert.equal(oversized.status, 413);
@@ -114,23 +116,33 @@ test("lead capture rejects invalid field types, lengths, plans and contact detai
     { ...validLead, email: [] }
   ];
   for (const body of invalid) {
-    const response = await onRequestPost({ request: makeRequest(JSON.stringify(body)), env: { DB: mockDb() } });
+    const response = await onRequestPost({ request: makeRequest(JSON.stringify(body)), env: leadEnv(mockDb()) });
     assert.equal(response.status, 400);
   }
 });
 
 test("lead capture acknowledges a recent duplicate without inserting another lead", async () => {
   const DB = mockDb({ duplicate: true });
-  const response = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: { DB } });
+  const response = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: leadEnv(DB) });
   assert.equal(response.status, 200);
   assert.equal(DB.calls.length, 1);
   assert.match(DB.calls[0].sql, /SELECT id FROM astro_leads/);
 });
 
 test("lead capture fails closed without D1 and returns a generic database error", async () => {
+  const disabled = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: { DB: mockDb() } });
   const unavailable = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: {} });
-  const failed = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: { DB: mockDb({ fail: true }) } });
+  const failed = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: leadEnv(mockDb({ fail: true })) });
+  assert.equal(disabled.status, 503);
   assert.equal(unavailable.status, 503);
   assert.equal(failed.status, 500);
   assert.deepEqual(await failed.json(), { error: "Your enquiry could not be saved. Please try again later." });
+});
+
+
+test("lead capture accepts a valid numeric Content-Length header", async () => {
+  const body = JSON.stringify(validLead);
+  const DB = mockDb();
+  const response = await onRequestPost({ request: makeRequest(body, { "Content-Length": String(new TextEncoder().encode(body).length) }), env: leadEnv(DB) });
+  assert.equal(response.status, 201);
 });
