@@ -134,7 +134,7 @@ test("WhatsApp webhook verifies raw-body HMAC, sends once and deduplicates retri
     assert.equal(second.status, 200);
     assert.deepEqual(await second.json(), { ok: true, handled: 0 });
     assert.equal(deliveries.length, 1);
-    assert.match(deliveries[0].url, /v26\\.0\\/123456789\\/messages$/);
+    assert.match(deliveries[0].url, /v26\.0\/123456789\/messages$/);
     const outbound = JSON.parse(deliveries[0].options.body);
     assert.equal(outbound.to, "2348012345678");
     assert.match(outbound.text.body, /Welcome to ASTRO/);
