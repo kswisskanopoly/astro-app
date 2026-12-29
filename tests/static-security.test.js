@@ -19,6 +19,8 @@ test("public pages keep scripts and styles external under the strict CSP", async
 
 test("admin dashboard avoids unsafe HTML sinks and persistent browser token storage", async () => {
   const admin = await read("admin.js");
+  const app = await read("app.js");
+  assert.doesNotMatch(app, /\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write/);
   assert.doesNotMatch(admin, /\.innerHTML\b/);
   assert.doesNotMatch(admin, /(?:localStorage|sessionStorage)\s*\./);
   assert.match(admin, /textContent/);
