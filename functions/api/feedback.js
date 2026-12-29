@@ -13,6 +13,13 @@ const clean = (value, max) => isString(value) ? value.trim() : "";
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "Feedback storage is not configured yet." }, 503);
 
+  if (request.headers.get("sec-fetch-site") === "cross-site") return json({ error: "Cross-site submissions are not accepted." }, 403);
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try { if (new URL(origin).origin !== new URL(request.url).origin) return json({ error: "Cross-origin submissions are not accepted." }, 403); }
+    catch { return json({ error: "Invalid request origin." }, 403); }
+  }
+
   const contentType = (request.headers.get("content-type") || "")
     .split(";")[0].trim().toLowerCase();
   if (contentType !== "application/json") {
@@ -48,6 +55,9 @@ export async function onRequestPost({ request, env }) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return json({ error: "Please submit a valid feedback object." }, 400);
   }
+
+  // Honeypot: acknowledge automated form fillers without storing their payload.
+  if (typeof body.website === "string" && body.website.trim()) return json({ ok: true }, 202);
 
   const allowed = new Set(["suggestion", "correction", "accessibility", "other"]);
   const category = body.category === undefined ? "other" : clean(body.category, 24);
