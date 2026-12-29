@@ -62,7 +62,7 @@ test("zodiac guide includes all twelve signs, ruling planets and a local date cl
   assert.match(app, /function identifyZodiac/);
   assert.match(app, /Ruling planet:/);
   assert.match(app, /wa\.me\/2349033030292/);
-  assert.match(html, /Automated AI zodiac bot is not connected yet/);
+  assert.match(html, /automated AI zodiac bot is not connected yet/i);
 });
 
 test("customer support is described accurately as WhatsApp support, not an active bot", async () => {
