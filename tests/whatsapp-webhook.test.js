@@ -184,3 +184,27 @@ test("WhatsApp webhook releases an event ID after failed delivery so Meta can re
     globalThis.fetch = originalFetch;
   }
 });
+
+test("WhatsApp zodiac helper explains a named sign and classifies a birth date", async () => {
+  const DB = mockDb();
+  const originalFetch = globalThis.fetch;
+  const replies = [];
+  globalThis.fetch = async (_url, options) => {
+    replies.push(JSON.parse(options.body).text.body);
+    return new Response("{}", { status: 200 });
+  };
+  try {
+    for (const [id, body] of [["wamid.zodiac-aries","Please explain Aries"],["wamid.zodiac-date","My birthday is 1995-02-14"]]) {
+      const payload = {object:"whatsapp_business_account",entry:[{changes:[{value:{messages:[{id,from:"2348012345678",type:"text",text:{body}}]}}]}]};
+      const response = await onRequestPost({request:await signedRequest(payload),env:env(DB)});
+      assert.equal(response.status,200);
+    }
+    assert.match(replies[0], /Your sign: Aries/);
+    assert.match(replies[0], /Ruling planet: Mars/);
+    assert.match(replies[1], /Your sign: Aquarius/);
+    assert.match(replies[1], /Uranus/);
+    assert.match(replies[1], /not scientific personality assessments/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
