@@ -27,7 +27,7 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 | Priority | Item | Current state | Required closure |
 |---|---|---|---|
 | Critical | Production D1 schema | Repository migrations pass local CI; live schema is unverified. | Apply the reviewed migrations to the existing `astro-db` through the manually confirmed workflow, then verify all expected tables on the deployed service. |
-| Critical | Public lead abuse prevention | The endpoint has a honeypot and short duplicate suppression only. These are not a true rate limit. | Configure the Cloudflare WAF rate-limit rule below where the API hostname is on a Cloudflare-managed zone, or integrate and configure Turnstile. Keep lead capture unpromoted until a server-enforced control is active. |
+| Critical | Public lead abuse prevention | Lead capture now fails closed unless both explicit activation flags are set. The honeypot and duplicate suppression are supplementary, not a true rate limit. | Configure and test the Cloudflare WAF rate-limit rule below or integrate Turnstile. Only then set `ASTRO_LEADS_ENABLED=true` and `ASTRO_LEADS_RATE_LIMIT_CONFIRMED=true` in the Pages environment. |
 | Critical | Privacy retention schedule | No fixed retention periods or automated deletion schedule are configured. | The data controller must approve specific retention periods for feedback, enquiries, operational events and webhook IDs; publish them in the notice and implement a reviewed deletion process. Do not invent a retention period in code. |
 | Critical | Rights-request contact channel | WhatsApp bot has no staffed inbox or staff notification. | Publish and test a human-monitored contact channel for access, correction, deletion, objection and consent-withdrawal requests before relying on WhatsApp for these requests. |
 | High | Admin credential and attribution | One shared `ASTRO_ADMIN_TOKEN`; reviewer attribution is explicitly recorded as a shared administrator. | Set a unique high-entropy secret in Cloudflare only. Limit who receives it, rotate it after suspected exposure, and consider an identity-aware access layer before adding more administrators. Never paste it into chat or Git. |
@@ -42,8 +42,8 @@ Cloudflare's current Free plan includes one rate-limiting rule. The Free plan ru
 
 1. Open the Cloudflare dashboard and select the zone that serves the deployed ASTRO API.
 2. Open **Security → Security rules → Create rule → Rate limiting rules**.
-3. Name it `ASTRO lead capture rate limit`.
-4. Match the path `/api/leads`. On the Free plan, use the available path field; do not rely on a method filter that the plan does not expose.
+3. Name it `ASTRO public form rate limit`.
+4. Match both `/api/leads` and `/api/feedback` paths if the rule expression builder supports an OR condition. If not, prioritize `/api/leads` and use Turnstile or a separate control for feedback. On the Free plan, do not rely on a method filter that the plan does not expose.
 5. Count by **IP**.
 6. Set the threshold to **5 requests in 10 seconds**.
 7. Choose **Block** as the action and save.
