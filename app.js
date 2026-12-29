@@ -35,8 +35,13 @@ addItems("letters",letters,s=>s+" ");
 document.getElementById("feedbackForm")?.addEventListener("submit",async event=>{
   event.preventDefault();
   const form=event.currentTarget;
+  if(form.dataset.submitting==="true")return;
   const status=document.getElementById("feedbackStatus");
+  const submitButton=form.querySelector('button[type="submit"]');
   const data=Object.fromEntries(new FormData(form).entries());
+  form.dataset.submitting="true";
+  if(submitButton)submitButton.disabled=true;
+  form.setAttribute("aria-busy","true");
   status.textContent="Sending…";
   try{
     const response=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
@@ -46,6 +51,10 @@ document.getElementById("feedbackForm")?.addEventListener("submit",async event=>
     form.reset();
   }catch(error){
     status.textContent=error.message==="Failed to fetch"?"Feedback service is not connected yet. Please try again later.":error.message;
+  }finally{
+    delete form.dataset.submitting;
+    form.removeAttribute("aria-busy");
+    if(submitButton)submitButton.disabled=false;
   }
 });
 
