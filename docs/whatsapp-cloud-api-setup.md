@@ -15,7 +15,7 @@ A `wa.me` link alone cannot run an automated bot. The webhook must be deployed o
 In Meta for Developers:
 
 1. Create or select a Meta app and add the WhatsApp product.
-2. Connect the WhatsApp Business phone number you intend to use for ASTRO.
+2. Confirm the number's eligibility and choose the correct onboarding route before connecting it. **Do not use ordinary Cloud API phone-number registration for a number that is currently active in the WhatsApp Business mobile app.**
 3. Obtain the WhatsApp Phone Number ID and a valid access token.
 4. Locate the app secret in the Meta app settings.
 5. Choose a private webhook verification token. Use a long random value and keep it secret.
@@ -60,7 +60,7 @@ The first inbound greeting or `MENU` returns a numbered menu:
 - 5 — Daily learning and the Names collection
 - 6 — Contact the ASTRO team
 
-The bot gives cautious educational information, does not issue religious rulings or personal-event predictions, and points people to the ASTRO website. A human can continue the conversation in the same WhatsApp chat.
+The bot gives cautious educational information, does not issue religious rulings or personal-event predictions, and points people to the ASTRO website. This is currently a rule-based automated information bot, not a generative AI assistant. A staffed human-support inbox, notifications and handoff workflow are not implemented; the bot must not promise a team follow-up.
 
 ## 5. Verification checklist
 
@@ -74,3 +74,13 @@ The bot gives cautious educational information, does not issue religious rulings
 - [ ] Confirm duplicate webhook deliveries do not send duplicate replies.
 
 Meta controls WhatsApp account eligibility, phone-number registration, token permissions, API version availability and any applicable messaging charges. Those account-side steps cannot be completed from the public `wa.me` link.
+
+## 6. Important: existing WhatsApp Business app numbers (Coexistence)
+
+If the ASTRO number is already active in the WhatsApp Business mobile app and you want to keep using that app, stop before any ordinary Cloud API phone-number registration or migration step. Do not delete the account, unregister the number, or request an SMS/voice registration code as part of the standard API onboarding flow.
+
+Keeping the same number in the WhatsApp Business app while also connecting it to the Cloud API requires Meta's WhatsApp Business app onboarding / Coexistence flow through an eligible Meta Solution Partner or Tech Provider. Eligibility is determined during Meta's supported Embedded Signup process; country availability alone does not guarantee that an individual number qualifies. Back up important chats before any approved onboarding and review the feature limitations and data-sharing prompts shown by Meta and the provider.
+
+**The current ASTRO webhook is not Coexistence-ready.** It handles standard inbound `messages` events only. It does not yet implement the additional Coexistence session-logging, history-sync or app-state events that may be required by the selected onboarding flow. Do not enable Coexistence or treat this bot as production-ready for an app-linked number until those event handlers, tests and provider requirements have been implemented and verified.
+
+The Meta account setup also cannot be completed by editing this repository. It requires the account owner to sign in, review the app and business details, and approve any account-level prompts. Never share passwords, one-time codes, access tokens or app secrets in chat or source control.
