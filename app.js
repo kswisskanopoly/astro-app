@@ -197,11 +197,11 @@ function renderPlanetaryHours(){
  const zone=planetaryPosition.timeZone;
  planetaryById("planetaryDateLabel").textContent=new Intl.DateTimeFormat(document.documentElement.lang||"en",{dateStyle:"full",timeZone:"UTC"}).format(new Date(dateValue+"T12:00:00Z"));
  planetaryById("planetaryListTitle").textContent=planetaryPeriod==="day"?"Day planetary hours":"Night planetary hours";
- if(result.error){list.innerHTML="";const p=document.createElement("p");p.className="planetary-empty";p.textContent=result.error;list.appendChild(p);planetaryById("planetaryCurrentName").textContent="No solar calculation";planetaryById("planetaryCurrentDetails").textContent=result.error;planetaryById("planetaryCountdown").textContent="";return;}
+ if(result.error){list.replaceChildren();const p=document.createElement("p");p.className="planetary-empty";p.textContent=result.error;list.appendChild(p);planetaryById("planetaryCurrentName").textContent="No solar calculation";planetaryById("planetaryCurrentDetails").textContent=result.error;planetaryById("planetaryCountdown").textContent="";return;}
  planetaryById("planetarySunrise").textContent=formatLocalTime(result.sunrise,zone);
  planetaryById("planetarySunset").textContent=formatLocalTime(result.sunset,zone);
  planetaryById("planetarySolarNoon").textContent="Solar noon: "+formatLocalTime(result.solarNoon,zone);
- list.innerHTML="";
+ list.replaceChildren();
  result.rows.forEach(row=>{
   const item=document.createElement("article");item.className="planetary-hour rating-"+row.details.key+(row.active?" is-current":"");item.setAttribute("role","listitem");
   const number=document.createElement("span");number.className="planetary-hour-number";number.textContent=String(row.number).padStart(2,"0");
