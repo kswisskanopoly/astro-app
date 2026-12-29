@@ -78,3 +78,13 @@ test("customer support is described accurately as WhatsApp support, not an activ
   assert.match(html, /Customer service and support/);
   assert.match(html, /Automated WhatsApp replies require the Cloud API webhook to be configured/);
 });
+
+test("feedback form prevents accidental duplicate submissions while a request is pending", async () => {
+  const app = await read("app.js");
+  assert.match(app, /form\.dataset\.submitting==="true"/);
+  assert.match(app, /submitButton\.disabled=true/);
+  assert.match(app, /form\.setAttribute\("aria-busy","true"\)/);
+  assert.match(app, /finally\{/);
+  assert.match(app, /delete form\.dataset\.submitting/);
+  assert.match(app, /submitButton\.disabled=false/);
+});
