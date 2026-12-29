@@ -2,77 +2,135 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { onRequestPost } from "../functions/api/leads.js";
 
-function context(payload, options = {}) {
+function makeRequest(body, headers = {}) {
+  return new Request("https://astro.test/api/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body
+  });
+}
+
+function mockDb({ duplicate = false, fail = false } = {}) {
   const calls = [];
-  const db = {
+  return {
+    calls,
     prepare(sql) {
       return {
         bind(...values) {
           return {
             async first() {
               calls.push({ sql, values, method: "first" });
-              return options.duplicate && sql.startsWith("SELECT") ? { id: 9 } : null;
+              if (fail) throw new Error("database unavailable");
+              return duplicate ? { id: 1 } : null;
             },
             async run() {
               calls.push({ sql, values, method: "run" });
-              return { meta: { last_row_id: 17 } };
+              if (fail) throw new Error("database unavailable");
+              return { success: true, meta: { last_row_id: 7, changes: 1 } };
             }
           };
         }
       };
     }
   };
-  const request = new Request("https://astro.test/api/leads", {
-    method: "POST",
-    headers: { "Content-Type": options.contentType || "application/json" },
-    body: JSON.stringify(payload)
-  });
-  return { context: { request, env: { DB: db } }, calls };
 }
 
 const validLead = {
-  name: "Test Learner",
-  email: "learner@example.com",
-  interest: "ASTRO learning resources",
+  name: "Ada Learner",
+  email: "ADA@example.com",
+  interest: "Learning resources",
   plan_interest: "general",
   consent_to_contact: true
 };
 
-test("rejects non-JSON content types", async () => {
-  const { context: ctx } = context(validLead, { contentType: "application/jsonp" });
-  const response = await onRequestPost(ctx);
-  assert.equal(response.status, 415);
-});
-
-test("rejects leads without contact consent", async () => {
-  const { context: ctx } = context({ ...validLead, consent_to_contact: false });
-  const response = await onRequestPost(ctx);
-  assert.equal(response.status, 400);
-});
-
-test("rejects oversized fields instead of silently truncating", async () => {
-  const { context: ctx } = context({ ...validLead, name: "x".repeat(81) });
-  const response = await onRequestPost(ctx);
-  assert.equal(response.status, 400);
-});
-
-test("silently accepts the honeypot without writing to the database", async () => {
-  const { context: ctx, calls } = context({ ...validLead, website: "bot-filled" });
-  const response = await onRequestPost(ctx);
-  assert.equal(response.status, 202);
-  assert.equal(calls.length, 0);
-});
-
-test("stores a valid lead and its operational event", async () => {
-  const { context: ctx, calls } = context(validLead);
-  const response = await onRequestPost(ctx);
+test("lead capture stores a valid contact-consented enquiry and audit event", async () => {
+  const DB = mockDb();
+  const response = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: { DB } });
   assert.equal(response.status, 201);
-  assert.equal(calls.filter(call => call.method === "run").length, 2);
+  assert.deepEqual(await response.json(), { ok: true, message: "Thank you. Your enquiry has been received." });
+  assert.equal(DB.calls.length, 3);
+  assert.match(DB.calls[1].sql, /INSERT INTO astro_leads/);
+  assert.deepEqual(DB.calls[1].values, ["Ada Learner", "ada@example.com", null, "Learning resources", "general"]);
+  assert.match(DB.calls[2].sql, /INSERT INTO astro_ops_events/);
+  assert.deepEqual(DB.calls[2].values, ["7"]);
 });
 
-test("deduplicates a recent matching lead", async () => {
-  const { context: ctx, calls } = context(validLead, { duplicate: true });
-  const response = await onRequestPost(ctx);
+test("lead capture rejects submissions without affirmative contact consent", async () => {
+  const response = await onRequestPost({
+    request: makeRequest(JSON.stringify({ ...validLead, consent_to_contact: false })),
+    env: { DB: mockDb() }
+  });
+  assert.equal(response.status, 400);
+});
+
+test("lead capture requires at least one valid contact method", async () => {
+  const response = await onRequestPost({
+    request: makeRequest(JSON.stringify({ name: "Ada", consent_to_contact: true })),
+    env: { DB: mockDb() }
+  });
+  assert.equal(response.status, 400);
+});
+
+test("lead capture accepts a valid phone-only enquiry", async () => {
+  const DB = mockDb();
+  const response = await onRequestPost({
+    request: makeRequest(JSON.stringify({ phone: "+234 801 234 5678", consent_to_contact: true })),
+    env: { DB }
+  });
+  assert.equal(response.status, 201);
+  assert.equal(DB.calls[1].values[2], "+234 801 234 5678");
+});
+
+test("lead capture silently accepts the honeypot without writing to D1", async () => {
+  const DB = mockDb();
+  const response = await onRequestPost({
+    request: makeRequest(JSON.stringify({ website: "bot-filled", ...validLead })),
+    env: { DB }
+  });
+  assert.equal(response.status, 202);
+  assert.equal(DB.calls.length, 0);
+});
+
+test("lead capture rejects invalid content types, lengths and malformed JSON", async () => {
+  const DB = mockDb();
+  const wrongType = await onRequestPost({ request: makeRequest("{}", { "Content-Type": "text/plain" }), env: { DB } });
+  const badLength = await onRequestPost({ request: makeRequest("{}", { "Content-Length": "not-a-number" }), env: { DB } });
+  const oversized = await onRequestPost({ request: makeRequest("x".repeat(5001)), env: { DB } });
+  const malformed = await onRequestPost({ request: makeRequest("{"), env: { DB } });
+  assert.equal(wrongType.status, 415);
+  assert.equal(badLength.status, 400);
+  assert.equal(oversized.status, 413);
+  assert.equal(malformed.status, 400);
+});
+
+test("lead capture rejects invalid field types, lengths, plans and contact details", async () => {
+  const invalid = [
+    { ...validLead, email: "invalid" },
+    { ...validLead, phone: "abc" },
+    { ...validLead, name: "x".repeat(81) },
+    { ...validLead, interest: "x".repeat(501) },
+    { ...validLead, plan_interest: "premium" + "x".repeat(30) },
+    { ...validLead, plan_interest: "unknown" },
+    { ...validLead, email: [] }
+  ];
+  for (const body of invalid) {
+    const response = await onRequestPost({ request: makeRequest(JSON.stringify(body)), env: { DB: mockDb() } });
+    assert.equal(response.status, 400);
+  }
+});
+
+test("lead capture acknowledges a recent duplicate without inserting another lead", async () => {
+  const DB = mockDb({ duplicate: true });
+  const response = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: { DB } });
   assert.equal(response.status, 200);
-  assert.equal(calls.filter(call => call.method === "run").length, 0);
+  assert.equal(DB.calls.length, 1);
+  assert.match(DB.calls[0].sql, /SELECT id FROM astro_leads/);
+});
+
+test("lead capture fails closed without D1 and returns a generic database error", async () => {
+  const unavailable = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: {} });
+  const failed = await onRequestPost({ request: makeRequest(JSON.stringify(validLead)), env: { DB: mockDb({ fail: true }) } });
+  assert.equal(unavailable.status, 503);
+  assert.equal(failed.status, 500);
+  assert.deepEqual(await failed.json(), { error: "Your enquiry could not be saved. Please try again later." });
 });
