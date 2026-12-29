@@ -40,6 +40,8 @@ test("location-aware planetary hours and separate Choghadiya calculators are pre
   assert.match(html, /id="planetaryLocationStatus"/);
   assert.match(html, /id="choghadiyaList"/);
   assert.match(app, /navigator\.geolocation/);
+  assert.match(app, /permission\.state==="granted"\)requestPlanetaryLocation\(\)/);
+  assert.doesNotMatch(app, /permission\.state==="prompt"\)requestPlanetaryLocation\(\)/);
   assert.match(app, /function renderChoghadiya/);
   assert.match(app, /CHOGHADIYA_DAY/);
   assert.match(app, /CHOGHADIYA_NIGHT/);
