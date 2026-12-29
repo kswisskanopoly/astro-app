@@ -36,13 +36,33 @@ export async function requireAdmin(request, env) {
 }
 
 export async function readJson(request, maxBytes = 4000) {
-  const declared = Number(request.headers.get("content-length") || 0);
-  if (declared > maxBytes) return { error: adminError("Request is too large.", 413) };
+  const contentType = (request.headers.get("content-type") || "")
+    .split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    return { error: adminError("A JSON request is required.", 415) };
+  }
 
-  const raw = await request.text();
+  const declared = request.headers.get("content-length");
+  if (declared !== null) {
+    const length = Number(declared);
+    if (!Number.isSafeInteger(length) || length < 0) {
+      return { error: adminError("Invalid request length.", 400) };
+    }
+    if (length > maxBytes) {
+      return { error: adminError("Request is too large.", 413) };
+    }
+  }
+
+  let raw;
+  try {
+    raw = await request.text();
+  } catch {
+    return { error: adminError("The request body could not be read.", 400) };
+  }
   if (new TextEncoder().encode(raw).byteLength > maxBytes) {
     return { error: adminError("Request is too large.", 413) };
   }
+
   try {
     const value = JSON.parse(raw);
     if (!value || typeof value !== "object" || Array.isArray(value)) {
