@@ -24,7 +24,7 @@ A feature is available only when implemented and verified. Planned sections are 
 - Four interface languages: English, Hausa, Arabic (right-to-left layout), and French. Some source names and specialist references remain in their original form.
 - Live world clock for Lagos, London, New York, Dubai, Tokyo and Johannesburg, using the browser's `Intl.DateTimeFormat` and IANA time-zone support.
 - Twelve-sign Western tropical zodiac reference with original SVG symbol artwork, date ranges, traditional/modern ruling-planet notes and short cultural descriptions. Birth-date sun-sign classification runs locally in the browser.
-- Customer support entry points and a structured zodiac question handoff to WhatsApp. This is a human-support handoff, not an active AI chatbot; no birth date is added to the message automatically.
+- Customer support entry points and a structured zodiac question handoff to WhatsApp. The website handoff opens WhatsApp; the webhook bot can provide predefined zodiac explanations when its Cloud API configuration is active. No birth date is added to the prefilled message automatically.
 - External same-origin styles: `styles.css`.
 - External same-origin interactions: `app.js`.
 - Restricted operations dashboard shell: `admin.html` with `admin.js`; API access still requires the configured administrator token.
@@ -50,7 +50,7 @@ The repository's CI workflow applies all migrations to a disposable SQLite datab
 ### Not yet activated
 - No live payment collection or verified Paystack transaction flow.
 - No subscription entitlement activation or expiry enforcement.
-- No AI-provider integration or automated zodiac chatbot; the current zodiac helper uses local date-range classification and static reference descriptions.
+- No AI-provider integration. A deterministic WhatsApp zodiac helper classifies a supplied sign or birth date and sends a predefined explanation; it requires the existing WhatsApp Cloud API webhook credentials and production configuration.
 - No automated content publishing.
 - No staffed WhatsApp support inbox or Coexistence support.
 - No public customer account system.
