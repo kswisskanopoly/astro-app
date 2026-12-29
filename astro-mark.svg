@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">ASTRO celestial mark</title><desc id="desc">A gold crescent moon and star inside an eight-point geometric compass.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".48" stop-color="#d6a94d"/><stop offset="1" stop-color="#8b5a1d"/></linearGradient></defs>
+<path d="M64 4 77 23 101 16 105 41 124 54 108 73 113 98 87 102 64 124 47 104 21 108 18 82 4 63 20 45 16 21 42 19Z" fill="#0b1730" stroke="url(#g)" stroke-width="3"/>
+<circle cx="64" cy="64" r="38" fill="none" stroke="url(#g)" stroke-opacity=".55" stroke-width="1.5"/>
+<path d="M73 29a36 36 0 1 0 27 58A31 31 0 0 1 73 29Z" fill="url(#g)"/>
+<path d="m88 27 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#fff0b0"/>
+<circle cx="40" cy="83" r="2.5" fill="#fff0b0"/><circle cx="51" cy="94" r="1.7" fill="#fff0b0"/>
+</svg>
