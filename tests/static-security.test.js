@@ -34,13 +34,13 @@ test("world clock and four-language interface are present", async () => {
   const html = await read("index.html");
   const app = await read("app.js");
   assert.match(html, /id="worldClockGrid"/);
-  assert.match(html, /data-zone="Africa\\/Lagos"/);
-  assert.match(html, /data-zone="Europe\\/London"/);
-  assert.match(html, /data-zone="America\\/New_York"/);
+  assert.match(html, /data-zone="Africa\/Lagos"/);
+  assert.match(html, /data-zone="Europe\/London"/);
+  assert.match(html, /data-zone="America\/New_York"/);
   assert.match(app, /ha:\{/);
   assert.match(app, /ar:\{/);
   assert.match(app, /fr:\{/);
-  assert.match(app, /Intl\\.DateTimeFormat/);
+  assert.match(app, /Intl\.DateTimeFormat/);
   assert.match(app, /timeZone:zone/);
 });
 
