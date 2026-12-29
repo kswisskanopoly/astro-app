@@ -48,3 +48,25 @@ test("lead capture endpoint remains documented as requiring abuse controls", asy
   const readme = await read("README.md");
   assert.match(readme, /edge-level rate limiting/i);
 });
+
+test("zodiac guide includes all twelve signs, ruling planets and a local date classifier", async () => {
+  const html = await read("index.html");
+  const app = await read("app.js");
+  const artwork = await read("zodiac-art.svg");
+  assert.match(html, /id="zodiacGrid"/);
+  assert.match(html, /id="zodiacAskForm"/);
+  assert.match(app, /const zodiacSigns=/);
+  for (const sign of ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"]) {
+    assert.match(artwork, new RegExp('<symbol id="' + sign + '"'));
+  }
+  assert.match(app, /function identifyZodiac/);
+  assert.match(app, /Ruling planet:/);
+  assert.match(app, /wa\.me\/2349033030292/);
+  assert.match(html, /Automated AI zodiac bot is not connected yet/);
+});
+
+test("customer support is described accurately as WhatsApp support, not an active bot", async () => {
+  const html = await read("index.html");
+  assert.match(html, /Customer service and support/);
+  assert.match(html, /Automated chatbot replies and a staffed service-level commitment are not yet activated/);
+});
