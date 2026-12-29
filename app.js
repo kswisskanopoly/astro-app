@@ -376,14 +376,18 @@ function initializePlanetaryClock(){
   renderPlanetaryHours();
   renderChoghadiya();
  },1000);
- // Try to use an already-authorized location silently; otherwise the customer can grant access with the button.
+ // Use an existing permission only. Never trigger a first-time location prompt automatically.
+ const locationStatus=planetaryById("planetaryLocationStatus");
  if(navigator.permissions?.query){
   navigator.permissions.query({name:"geolocation"}).then(permission=>{
-   if(permission.state==="granted"||permission.state==="prompt")requestPlanetaryLocation();
-   else planetaryLocationError({code:1});
-  }).catch(()=>requestPlanetaryLocation());
- }else{
-  requestPlanetaryLocation();
+   if(permission.state==="granted")requestPlanetaryLocation();
+   else if(permission.state==="denied")planetaryLocationError({code:1});
+   else if(locationStatus)locationStatus.textContent="Your location has not been requested. Select “Detect my location” when you are ready; your coordinates stay on this device.";
+  }).catch(()=>{
+   if(locationStatus)locationStatus.textContent="Select “Detect my location” to grant location access. Your coordinates stay on this device.";
+  });
+ }else if(locationStatus){
+  locationStatus.textContent="Select “Detect my location” to grant location access. Your coordinates stay on this device.";
  }
 }
 
