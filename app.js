@@ -149,7 +149,6 @@ document.getElementById("zodiacAskForm")?.addEventListener("submit",event=>{
 });
 
 renderZodiacGuide();
-initializePlanetaryClock();
 applyLanguage(languageSelect?.value||"en");
 
 
@@ -315,4 +314,5 @@ function initializePlanetaryClock(){
   }).catch(()=>{});
  }
 }
-\ninitializePlanetaryClock();\n
+
+initializePlanetaryClock();
