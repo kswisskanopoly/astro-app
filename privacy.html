@@ -33,7 +33,8 @@
       <ul>
         <li><strong>Feedback:</strong> the topic you select, your message, and your name or email if you choose to provide them.</li>
         <li><strong>Enquiries:</strong> name, email address or phone number, stated interests, selected plan interest, contact-consent status and submission time, when you voluntarily submit an enquiry.</li>
-        <li><strong>WhatsApp:</strong> messages are processed through Meta's WhatsApp service to generate a response. The current ASTRO webhook stores the provider message identifier and receipt time for duplicate protection; it does not store the message text or sender phone number in ASTRO's D1 database.</li>
+        <li><strong>WhatsApp:</strong> messages are processed through Meta's WhatsApp service to generate a response. The current ASTRO webhook stores the provider message identifier and receipt time for duplicate protection. If you choose a preferred bot language, ASTRO also stores that language against a one-way hash of your WhatsApp sender number; it does not store the raw sender number or message text in ASTRO's D1 database.</li>
+        <li><strong>Location:</strong> if you grant your browser location permission, the planetary-hours and Choghadiya calculators process your device coordinates locally in your browser. ASTRO does not transmit or store those coordinates. The displayed time zone comes from your device settings, not from GPS.</li>
         <li><strong>Technical information:</strong> hosting and security providers may process connection and diagnostic information needed to deliver and protect the website.</li>
       </ul>
       <p>Do not submit information about another person unless you are authorised to do so.</p>
