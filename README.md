@@ -87,6 +87,7 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 - [Privacy notice](privacy.html)
 - [Autonomous operations and approval policy](docs/AUTONOMOUS_OPERATIONS.md)
 - [WhatsApp Cloud API setup and Coexistence limitations](docs/whatsapp-cloud-api-setup.md)
+- [Security and operations assurance / production release gates](docs/SECURITY_AND_OPERATIONS.md)
 
 ## Source
 
