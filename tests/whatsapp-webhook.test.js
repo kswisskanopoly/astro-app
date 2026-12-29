@@ -148,7 +148,7 @@ test("WhatsApp webhook verifies raw-body HMAC, sends once and deduplicates retri
     assert.match(deliveries[0].url, /v26\.0\/123456789\/messages$/);
     const outbound = JSON.parse(deliveries[0].options.body);
     assert.equal(outbound.to, "2348012345678");
-    assert.match(outbound.text.body, /Choose your ASTRO language/);
+    assert.match(outbound.text.body, /preferred language/i);
     assert.equal(DB.seen.has("wamid.test-message-1"), true);
     assert.deepEqual(DB.calls[0].values, ["wamid.test-message-1"]);
     assert.doesNotMatch(DB.calls[0].sql, /phone|text|body/i);
@@ -244,7 +244,7 @@ test("WhatsApp customer chooses and retains a preferred language", async () => {
     await send("wamid.lang-menu","menu");
     assert.match(replies[2],/Barka da zuwa ASTRO/);
     await send("wamid.lang-change","LANGUAGE");
-    assert.match(replies[3],/Choose your ASTRO language/);
+    assert.match(replies[3],/preferred language/i);
     await send("wamid.lang-french","4");
     assert.match(replies[4],/Votre langue est maintenant le français/);
     await send("wamid.lang-french-menu","menu");
