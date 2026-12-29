@@ -43,7 +43,7 @@ A feature is available only when implemented and verified. Planned sections are 
 ### D1 migrations
 - `migrations/0001_initial.sql` — feedback.
 - `migrations/0002_operations.sql` — leads, content queue, tasks, approvals, subscription metadata and operational events.
-- `migrations/0003_whatsapp_events.sql` — privacy-minimal WhatsApp webhook deduplication.
+- `migrations/0003_whatsapp_events.sql and migrations/0004_whatsapp_language_preferences.sql` — privacy-minimal WhatsApp webhook deduplication.
 
 The repository's CI workflow applies all migrations to a disposable SQLite database and runs the API regression tests. This validates the committed schema and code; it does not migrate or verify the live Cloudflare D1 database.
 
