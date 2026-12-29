@@ -278,8 +278,11 @@ function initializePlanetaryClock(){
  // Try to use an already-authorized location silently; otherwise the customer can grant access with the button.
  if(navigator.permissions?.query){
   navigator.permissions.query({name:"geolocation"}).then(permission=>{
-   if(permission.state==="granted")requestPlanetaryLocation();
-  }).catch(()=>{});
+   if(permission.state==="granted"||permission.state==="prompt")requestPlanetaryLocation();
+   else planetaryLocationError({code:1});
+  }).catch(()=>requestPlanetaryLocation());
+ }else{
+  requestPlanetaryLocation();
  }
 }
 
