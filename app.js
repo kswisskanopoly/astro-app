@@ -23,7 +23,7 @@ function applyLanguage(language){
   if(label) label.textContent=dictionary.language;
   if(note) note.textContent=dictionary.languageNote;
   document.querySelectorAll(".nav").forEach(nav=>nav.setAttribute("aria-label",dictionary.mainNav));
-  updateWorldClocks(locale);\n  if(typeof renderPlanetaryHours==="function") renderPlanetaryHours();
+  updateWorldClocks(locale);
 }
 const languageSelect=document.getElementById("languageSelect");
 languageSelect?.addEventListener("change",()=>applyLanguage(languageSelect.value));
@@ -315,3 +315,4 @@ function initializePlanetaryClock(){
   }).catch(()=>{});
  }
 }
+\ninitializePlanetaryClock();\n
