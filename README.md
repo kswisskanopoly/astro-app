@@ -23,6 +23,7 @@ A feature is available only when implemented and verified. Planned sections are 
 - Responsive static website: `index.html`.
 - External same-origin styles: `styles.css`.
 - External same-origin interactions: `app.js`.
+- Restricted operations dashboard shell: `admin.html` with `admin.js`; API access still requires the configured administrator token.
 - Strict Content Security Policy: scripts and styles load from the same origin; no inline JavaScript or CSS is required.
 - No build command is required.
 
