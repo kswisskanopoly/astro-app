@@ -8,6 +8,8 @@ on:
       - "migrations/**"
       - "tests/**"
       - "app.js"
+      - "admin.js"
+      - "admin.html"
       - "styles.css"
       - "index.html"
       - "privacy.html"
@@ -52,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
-          files+=(app.js)
+          files+=(app.js admin.js)
           if [ "${#files[@]}" -eq 0 ]; then
             echo "No JavaScript files found."
             exit 1
@@ -66,7 +68,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for page in index.html privacy.html; do
+          for page in index.html privacy.html admin.html; do
             if grep -Eqi '<style|style[[:space:]]*=' "$page"; then
               echo "Inline CSS is not permitted by the configured CSP: $page"
               exit 1
