@@ -27,6 +27,7 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 | Priority | Item | Current state | Required closure |
 |---|---|---|---|
 | Critical | Production D1 schema | Repository migrations pass local CI; live schema is unverified. | Apply the reviewed migrations to the existing `astro-db` through the manually confirmed workflow, then verify all expected tables on the deployed service. |
+| High | Feedback form abuse prevention | A honeypot and cross-origin browser checks are present, but they are not a true rate limit. | Configure and test a Cloudflare edge rate-limit rule for `/api/feedback` or add Turnstile with server-side verification. |
 | Critical | Public lead abuse prevention | Lead capture now fails closed unless both explicit activation flags are set. The honeypot and duplicate suppression are supplementary, not a true rate limit. | Configure and test the Cloudflare WAF rate-limit rule below or integrate Turnstile. Only then set `ASTRO_LEADS_ENABLED=true` and `ASTRO_LEADS_RATE_LIMIT_CONFIRMED=true` in the Pages environment. |
 | Critical | Privacy retention schedule | No fixed retention periods or automated deletion schedule are configured. | The data controller must approve specific retention periods for feedback, enquiries, operational events and webhook IDs; publish them in the notice and implement a reviewed deletion process. Do not invent a retention period in code. |
 | Critical | Rights-request contact channel | WhatsApp bot has no staffed inbox or staff notification. | Publish and test a human-monitored contact channel for access, correction, deletion, objection and consent-withdrawal requests before relying on WhatsApp for these requests. |
@@ -54,6 +55,14 @@ This rule is an edge control, not an application-level identity system. Shared m
 ## Turnstile alternative
 
 Cloudflare Turnstile has a Free plan and can protect forms on sites that are not proxied through Cloudflare. It requires both a public site key in the browser and server-side Siteverify validation with a private secret. A client-only widget is not protection. Add it only after creating the widget for the exact production hostname, storing the secret in Cloudflare Pages secrets, adding server-side validation, and testing expired, replayed, missing and invalid tokens. Do not place the secret in the repository or frontend.
+
+## Deployment target and Cloudflare credentials
+
+This repository is configured as a **Cloudflare Pages** application: `wrangler.toml` declares `pages_build_output_dir`, the D1 Pages binding, and the site uses Pages Functions under `functions/`. The supported production deployment path is the existing Cloudflare Pages Git integration.
+
+Do not attach a separate **Workers Builds** pipeline to this repository and run `npx wrangler pages deploy . --project-name=astro-app` as though it were a Worker deployment. That command calls the Pages API; it does not deploy a Worker script. If no separate Worker runtime is intentionally required, disable/disconnect the duplicate Workers Builds integration for this repository and keep the Pages Git integration. Do not delete the Pages project, its D1 database, or its bindings.
+
+If a distinct Worker is intentionally required in future, it must have a real Worker entry point and use `wrangler deploy`. Cloudflare distinguishes Pages API permissions from Worker deployment permissions: Pages automation requires Pages Write, while deploying an existing Worker requires Workers Editor scoped to that Worker or the Workers product. The Workers Builds management API has its own user-token permissions and build-token flow. Never solve a Pages/Workers target mismatch by granting broad account-wide privileges.
 
 ## D1 deployment and verification
 
