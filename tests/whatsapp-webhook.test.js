@@ -148,7 +148,7 @@ test("WhatsApp webhook verifies raw-body HMAC, sends once and deduplicates retri
     assert.match(deliveries[0].url, /v26\.0\/123456789\/messages$/);
     const outbound = JSON.parse(deliveries[0].options.body);
     assert.equal(outbound.to, "2348012345678");
-    assert.match(outbound.text.body, /Welcome to ASTRO/);
+    assert.match(outbound.text.body, /Choose your ASTRO language/);
     assert.equal(DB.seen.has("wamid.test-message-1"), true);
     assert.deepEqual(DB.calls[0].values, ["wamid.test-message-1"]);
     assert.doesNotMatch(DB.calls[0].sql, /phone|text|body/i);
@@ -205,16 +205,16 @@ test("WhatsApp zodiac helper explains a named sign and classifies a birth date",
     return new Response("{}", { status: 200 });
   };
   try {
-    for (const [id, body] of [["wamid.zodiac-aries","Please explain Aries"],["wamid.zodiac-date","My birthday is 1995-02-14"]]) {
+    for (const [id, body] of [["wamid.zodiac-language","1"],["wamid.zodiac-aries","Please explain Aries"],["wamid.zodiac-date","My birthday is 1995-02-14"]]) {
       const payload = {object:"whatsapp_business_account",entry:[{changes:[{value:{messages:[{id,from:"2348012345678",type:"text",text:{body}}]}}]}]};
       const response = await onRequestPost({request:await signedRequest(payload),env:env(DB)});
       assert.equal(response.status,200);
     }
-    assert.match(replies[0], /Your sign: Aries/);
-    assert.match(replies[0], /Ruling planet: Mars/);
-    assert.match(replies[1], /Your sign: Aquarius/);
-    assert.match(replies[1], /Uranus/);
-    assert.match(replies[1], /not scientific personality assessments/);
+    assert.match(replies[1], /Your sign: Aries/);
+    assert.match(replies[1], /Ruling planet: Mars/);
+    assert.match(replies[2], /Your sign: Aquarius/);
+    assert.match(replies[2], /Uranus/);
+    assert.match(replies[2], /not scientific personality assessments/);
   } finally {
     globalThis.fetch = originalFetch;
   }
