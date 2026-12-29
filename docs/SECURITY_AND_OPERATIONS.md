@@ -2,7 +2,7 @@
 
 Last reviewed: 29 December 2026
 
-This runbook records what the repository can verify, what depends on Cloudflare or Meta account settings, and the remaining controls needed before ASTRO is promoted as a production service. The remote D1 migration workflow completed successfully on 29 December 2026 (run #2); the deployed Pages runtime and its D1 binding still require live verification. This is an engineering checklist, not a security certification or legal opinion.
+This runbook records what the repository can verify, what depends on Cloudflare or Meta account settings, and the remaining controls needed before ASTRO is promoted as a production service. The remote D1 migration workflow completed successfully on 29 December 2026 (run #2). The production Pages runtime was subsequently verified on 29 December 2026: `/api/health` returned `status: ok`, `database_configured: true` and `database_ready: true`, confirming all nine expected application tables are visible through the live Pages Function. This is a focused health check, not a complete production-readiness or security certification. This is an engineering checklist, not a security certification or legal opinion.
 
 ## Assurance baseline
 
@@ -26,7 +26,7 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 
 | Priority | Item | Current state | Required closure |
 |---|---|---|---|
-| Critical | Production D1 schema | Repository migrations pass local CI; live schema is unverified. | Apply the reviewed migrations to the existing `astro-db` through the manually confirmed workflow, then verify all expected tables on the deployed service. |
+| Verified | Production D1 schema | Production `/api/health` returned `status: ok`, `database_configured: true` and `database_ready: true` on 29 December 2026; all nine expected tables are visible to the Pages Function. | Preserve the existing binding and database. Repeat the health check after any binding or migration change; separately verify the binding target in Cloudflare and establish backup/restore readiness. |
 | High | Feedback form abuse prevention | A honeypot and cross-origin browser checks are present, but they are not a true rate limit. | Configure and test a Cloudflare edge rate-limit rule for `/api/feedback` or add Turnstile with server-side verification. |
 | Critical | Public lead abuse prevention | Lead capture now fails closed unless both explicit activation flags are set. The honeypot and duplicate suppression are supplementary, not a true rate limit. | Configure and test the Cloudflare WAF rate-limit rule below or integrate Turnstile. Only then set `ASTRO_LEADS_ENABLED=true` and `ASTRO_LEADS_RATE_LIMIT_CONFIRMED=true` in the Pages environment. |
 | Critical | Privacy retention schedule | No fixed retention periods or automated deletion schedule are configured. | The data controller must approve specific retention periods for feedback, enquiries, operational events and webhook IDs; publish them in the notice and implement a reviewed deletion process. Do not invent a retention period in code. |
@@ -66,12 +66,12 @@ If a distinct Worker is intentionally required in future, it must have a real Wo
 
 ## D1 deployment and verification
 
-The GitHub Actions migration workflow is manual and requires the exact confirmation phrase `APPLY-ASTRO-MIGRATIONS` plus the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Remote migration workflow run #2 completed successfully on 29 December 2026. This confirms the migration command completed; it does not by itself prove that the production Pages Function is using the intended D1 binding. Complete these remaining checks:
+The GitHub Actions migration workflow is manual and requires the exact confirmation phrase `APPLY-ASTRO-MIGRATIONS` plus the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Remote migration workflow run #2 completed successfully on 29 December 2026. The production `/api/health` endpoint was then checked and returned `status: ok`, `database_configured: true` and `database_ready: true`. The health function checks that all nine expected application tables are visible to the Pages Function; it does not disclose the database ID or verify backups, data integrity or every application workflow. Maintain these controls:
 
-- Confirm the Pages project's D1 binding is named `DB` and points to the intended `astro-db`.
-- Cloudflare's Pages binding documentation notes that a binding change requires a redeployment to take effect.
-- Check `/api/health`; note that `database_configured: true` only confirms a binding is present, not that every migration exists.
-- Verify all nine expected application tables through the deployed `/api/health` endpoint, then submit a controlled feedback test.
+- Keep the Pages D1 binding named `DB` and verify in Cloudflare that it points to `astro-db`; the health response alone does not reveal the target database identity.
+- A Pages binding change requires a redeployment to take effect.
+- Repeat `/api/health` after future binding or migration changes and confirm all three values remain healthy.
+- Complete a controlled feedback write/read smoke test using synthetic data only.
 - Confirm the admin endpoints remain unavailable until the secret is configured.
 - Never run destructive SQL or alter existing customer records as part of this checklist.
 
