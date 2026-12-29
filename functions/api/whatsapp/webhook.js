@@ -30,9 +30,51 @@ async function verifySignature(rawBody, signatureHeader, appSecret) {
   return equalConstantTime(expected, signatureHeader);
 }
 
+
+const zodiacBotSigns = [
+  {name:"Aries",dates:"Mar 21–Apr 19",start:[3,21],end:[4,19],planet:"Mars",modern:"Mars",element:"Fire",quality:"Cardinal",meaning:"initiative, courage and direct action"},
+  {name:"Taurus",dates:"Apr 20–May 20",start:[4,20],end:[5,20],planet:"Venus",modern:"Venus",element:"Earth",quality:"Fixed",meaning:"steadiness, patience, comfort and beauty"},
+  {name:"Gemini",dates:"May 21–Jun 20",start:[5,21],end:[6,20],planet:"Mercury",modern:"Mercury",element:"Air",quality:"Mutable",meaning:"curiosity, communication and adaptability"},
+  {name:"Cancer",dates:"Jun 21–Jul 22",start:[6,21],end:[7,22],planet:"Moon",modern:"Moon",element:"Water",quality:"Cardinal",meaning:"care, memory, home and emotional sensitivity"},
+  {name:"Leo",dates:"Jul 23–Aug 22",start:[7,23],end:[8,22],planet:"Sun",modern:"Sun",element:"Fire",quality:"Fixed",meaning:"creative expression, warmth and confidence"},
+  {name:"Virgo",dates:"Aug 23–Sep 22",start:[8,23],end:[9,22],planet:"Mercury",modern:"Mercury",element:"Earth",quality:"Mutable",meaning:"analysis, practical service and attention to detail"},
+  {name:"Libra",dates:"Sep 23–Oct 22",start:[9,23],end:[10,22],planet:"Venus",modern:"Venus",element:"Air",quality:"Cardinal",meaning:"balance, partnership, fairness and harmony"},
+  {name:"Scorpio",dates:"Oct 23–Nov 21",start:[10,23],end:[11,21],planet:"Mars (traditional)",modern:"Pluto (modern co-ruler)",element:"Water",quality:"Fixed",meaning:"intensity, determination, privacy and transformation"},
+  {name:"Sagittarius",dates:"Nov 22–Dec 21",start:[11,22],end:[12,21],planet:"Jupiter",modern:"Jupiter",element:"Fire",quality:"Mutable",meaning:"exploration, learning, optimism and broad perspectives"},
+  {name:"Capricorn",dates:"Dec 22–Jan 19",start:[12,22],end:[1,19],planet:"Saturn",modern:"Saturn",element:"Earth",quality:"Cardinal",meaning:"discipline, responsibility, patience and long-term goals"},
+  {name:"Aquarius",dates:"Jan 20–Feb 18",start:[1,20],end:[2,18],planet:"Saturn (traditional)",modern:"Uranus (modern co-ruler)",element:"Air",quality:"Fixed",meaning:"originality, independence and community-minded ideas"},
+  {name:"Pisces",dates:"Feb 19–Mar 20",start:[2,19],end:[3,20],planet:"Jupiter (traditional)",modern:"Neptune (modern co-ruler)",element:"Water",quality:"Mutable",meaning:"imagination, compassion and artistic sensitivity"}
+];
+function zodiacFromText(text) {
+  const signName = zodiacBotSigns.find(sign => new RegExp("\\b" + sign.name + "\\b", "i").test(text));
+  if (signName) return signName;
+  let month = 0, day = 0;
+  let match = text.match(/\\b(?:19|20)\\d{2}[-/.](0?[1-9]|1[0-2])[-/.](0?[1-9]|[12]\\d|3[01])\\b/);
+  if (match) { month = Number(match[1]); day = Number(match[2]); }
+  if (!month) {
+    match = text.match(/\\b(0?[1-9]|[12]\\d|3[01])[-/.](0?[1-9]|1[0-2])[-/.](?:19|20)\\d{2}\\b/);
+    if (match) { day = Number(match[1]); month = Number(match[2]); }
+  }
+  if (!month) return null;
+  const check = new Date(Date.UTC(2024, month - 1, day));
+  if (check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return null;
+  const key = month * 100 + day;
+  return zodiacBotSigns.find(sign => {
+    const start = sign.start[0] * 100 + sign.start[1], end = sign.end[0] * 100 + sign.end[1];
+    return start <= end ? key >= start && key <= end : key >= start || key <= end;
+  }) || null;
+}
+function zodiacReply(sign) {
+  const ruler = sign.modern === sign.planet ? sign.planet : sign.planet + "; " + sign.modern;
+  return "ASTRO Zodiac Guide 🌟\\n\\nYour sign: " + sign.name + "\\nTypical date range: " + sign.dates + "\\nRuling planet: " + ruler + "\\nElement: " + sign.element + "\\nQuality: " + sign.quality + "\\n\\nIn common Western astrology, " + sign.name + " is traditionally associated with " + sign.meaning + ". These are cultural/astrological interpretations, not scientific personality assessments or guaranteed predictions. Exact sign boundaries can vary by year, birth time and time zone.\\n\\nYou can ask another question or type MENU for support options.";
+}
+
 function replyFor(message) {
   const text = message?.type === "text" ? message.text?.body?.trim() || "" : "";
   const choice = text.toLowerCase();
+  const zodiac = zodiacFromText(text);
+  if (zodiac) return zodiacReply(zodiac);
+  if (/\\b(zodiac|horoscope|star sign|sun sign)\\b/i.test(text)) return "I can identify a Western tropical sun sign. Please send your sign name (for example, Leo) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. I will reply with its traditional ruling planet and a short explanation. This is cultural astrology information, not a prediction.";
   if (/^(hi|hello|hey|start|menu|0)$/i.test(choice)) {
     return "Welcome to ASTRO 🌙\nExplore Islamic calendar knowledge, Arabic letters, astronomy and learning resources.\n\nReply with a number:\n1 — About ASTRO\n2 — Moon stations and Hijri calendar\n3 — Arabic 28 Huruf\n4 — Quran and Hadith references\n5 — Daily learning and the Names collection\n6 — Contact the ASTRO team\n\nYou can type MENU at any time.";
   }
@@ -51,6 +93,7 @@ function replyFor(message) {
   if (choice === "5" || choice.includes("daily") || choice.includes("names")) {
     return "ASTRO is planning a 365-day learning collection and a 5000 Names reference. Content will be added with review and source checks. Supplied Names of Allah are preserved as provided.\n\nReply MENU to see all topics.";
   }
+  if (choice === "7") return "Send your zodiac sign name (for example, Aries) or your birth date in YYYY-MM-DD or DD/MM/YYYY format. ASTRO will identify the tropical sun sign and explain its traditional ruling planet, element and common astrological associations.\\n\\nThis is cultural astrology information, not scientific assessment or guaranteed prediction.";
   if (choice === "6" || choice.includes("support") || choice.includes("human")) {
     return "Thank you for contacting ASTRO. Your message has reached this WhatsApp bot. Please describe the help you need; a human support inbox and staff notification are not yet connected. Please use the contact information on the ASTRO website.\n\nWebsite: https://kswisskanopoly.github.io/astro-app/";
   }
