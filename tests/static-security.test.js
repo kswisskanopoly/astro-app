@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+test("public pages keep scripts and styles external under the strict CSP", async () => {
+  for (const page of ["index.html", "privacy.html", "admin.html"]) {
+    const html = await read(page);
+    assert.doesNotMatch(html, /<style\\b/i, page + " must not contain inline style blocks");
+    assert.doesNotMatch(html, /\\sstyle\\s*=/i, page + " must not contain inline style attributes");
+    assert.doesNotMatch(html, /<script\\b[^>]*>[^<]+/i, page + " must not contain inline scripts");
+  }
+  const headers = await read("_headers");
+  assert.match(headers, /script-src 'self'/);
+  assert.match(headers, /style-src 'self'/);
+  assert.match(headers, /frame-ancestors 'none'/);
+});
+
+test("admin dashboard avoids unsafe HTML sinks and persistent browser token storage", async () => {
+  const admin = await read("admin.js");
+  assert.doesNotMatch(admin, /\\.innerHTML\\b/);
+  assert.doesNotMatch(admin, /(?:localStorage|sessionStorage)\\s*\\./);
+  assert.match(admin, /textContent/);
+  assert.match(admin, /cache:\\s*"no-store"/);
+});
+
+test("Arabic letter reference declares its language and direction", async () => {
+  const html = await read("index.html");
+  assert.match(html, /id="letters"[^>]*lang="ar"[^>]*dir="rtl"/);
+});
+
+test("lead capture endpoint remains documented as requiring abuse controls", async () => {
+  const readme = await read("README.md");
+  assert.match(readme, /edge-level rate limiting/i);
+});
