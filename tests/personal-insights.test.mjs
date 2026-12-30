@@ -70,7 +70,7 @@ test("birth profile includes date and name numbers", () => {
 });
 
 test("personal year, month and day cycle fixture", () => {
-  const result = calculatePersonalCycles("1990-01-01");
+  const result = calculatePersonalCycles("1990-01-01", "2026-01-01");
   assert.equal(result.personalYear, 3);
   assert.equal(result.personalMonth, 4);
   assert.equal(result.personalDay, 5);
