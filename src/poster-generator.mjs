@@ -1,7 +1,7 @@
 import {SIGNS} from "./data/signs.mjs";
 import {horoscopeForMoon} from "./data/horoscope.mjs";
 import {MEDICAL,medicalBodyTemplate,MEDICAL_NOTE} from "./data/medical.mjs";
-import {MANAZIL,MANAZIL_NOTE} from "./data/manazil.mjs";
+import {MANAZIL} from "./data/manazil.mjs";
 import {DUA} from "./data/dua.mjs";
 import {calculateMoon} from "./lib/moon.mjs";
 import {formatArabicDate, todayIsoInLagos} from "./lib/dateAr.mjs";
@@ -57,9 +57,10 @@ function horoscope(d){
 function medical(d){
  const {canvas:c,ctx:x}=baseCanvas("medical",d),m=MEDICAL[d.moon.signIndex];
  text(x,`القمر في برج ${d.moon.sign.name}`,800,380,38,GOLD);
+ text(x,"ارتباطات فلكية تاريخية لا تحدد سلامة العلاج",800,420,24,GOLD);
  const cards=[["الحالة الجسدية",medicalBodyTemplate(m.body)],["الغذاء",m.food],["الطب والعلاج والتجميل",m.treatment],["النشاط البدني",m.activity],["نقطة الضغط",m.point]];
  cards.forEach(([title,body],i)=>{const y=455+i*174;roundRect(x,130,y,1340,148,"rgba(9,34,75,.9)");text(x,title,800,y+35,32,GOLD,"center","bold");wrapped(x,body,800,y+91,1250,27,38,WHITE,2);});
- text(x,MEDICAL_NOTE,800,1370,20,GOLD);
+ wrapped(x,MEDICAL_NOTE,800,1350,1380,19,25,GOLD,2);
  return c;
 }
 function manzila(d){
