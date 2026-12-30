@@ -25,10 +25,10 @@ A feature is available only when implemented and verified. Planned sections are 
 - Location-aware planetary-hours clock: requests device geolocation with customer permission, calculates local sunrise/sunset and 12 unequal planetary hours by day and night, displays the supplied traditional planet classifications, and updates the current-hour countdown. Coordinates remain in the browser session and are not sent to the server. No world-clock city list is included.
 - Twelve-sign Western tropical zodiac reference with original SVG symbol artwork, date ranges, traditional/modern ruling-planet notes and short cultural descriptions. Birth-date sun-sign classification runs locally in the browser.
 - Customer support entry points and a structured zodiac question handoff to WhatsApp. The website handoff opens WhatsApp; the webhook bot can provide predefined zodiac explanations when its Cloud API configuration is active. No birth date is added to the prefilled message automatically.
-- External same-origin styles: `styles.css`.
+- External same-origin styles: `styles.css` for the main site and `covers.css` for the Zodiac gallery. The gallery loads the Amiri typeface from Google Fonts.
 - External same-origin interactions: `app.js`.
 - Restricted operations dashboard shell: `admin.html` with `admin.js`; API access still requires the configured administrator token.
-- Strict Content Security Policy: scripts and styles load from the same origin; no inline JavaScript or CSS is required. Geolocation is permitted for this origin only.
+- Strict Content Security Policy: scripts and application styles load from the same origin; the Zodiac gallery additionally permits only the required Google Fonts stylesheet and font origins. No inline JavaScript or CSS is required. Geolocation is permitted for this origin only.
 - No build command is required.
 
 ### Pages Functions
