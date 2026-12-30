@@ -1,20 +1,28 @@
-# Daily lunar mansion poster studio
+# Daily Lunar Mansion Poster Studio
 
-The poster studio is part of the existing static ASTRO Pages application.
+## Current method
 
-## Operation
-- Select any ISO date in the date picker.
-- Lunar coordinates are calculated at 12:00 Africa/Lagos (WAT) with the repository's vendored Astronomy Engine.
-- The page previews five square posters in order: cover, daily horoscope, wellness/medical-reference notes, lunar mansion, and dua.
-- Each preview can be downloaded as a 1600 × 1600 PNG. “Download all” triggers five individual PNG downloads.
+- Date input is an ISO calendar date.
+- Observation instant is 12:00 Africa/Lagos (WAT, UTC+1), represented as 11:00 UTC.
+- The vendored Astronomy Engine function `EclipticGeoMoon` supplies the Moon's geocentric ecliptic longitude and latitude of date.
+- Zodiac sign index is `floor(longitude / 30)`, using the tropical/equinox-of-date convention.
+- The Studio's mansion index is `floor(longitude * 28 / 360)`. This is an explicit equal-arc sector convention. The 28 Arabic labels are traditional manazil names, but these equal sectors are not measured stellar-asterism boundaries and should not be presented as a direct sidereal-star observation.
 
-## Data and interpretation
-- Zodiac order, the 12 supplied horoscope descriptions, and the 12 sign wellness descriptions are stored in src/data/.
-- Mansion activity lists are historical/editorial summaries, not verified predictions. Their expanded generic entries are editorial prompts, not quotations from classical texts.
-- The dua collection contains original personal supplications. They are not Qur'an verses or Hadith quotations. Names of Allah are used as invocations; the collection should receive owner review before publication.
-- Medical-reference content is traditional and informational only. It is not diagnosis, treatment, or a substitute for qualified medical care.
+## Posters and exports
 
-## Astronomy reference check
-For 2027-01-01 at 12:00 WAT (11:00 UTC), independent ephemeris tables place the Moon near 0° Scorpio (about 210.4° ecliptic longitude). This means the equal-arc calculation in this app gives sign index 7 (العقرب) and mansion index 16 (المنزلة 17، الإكليل), not the requested example of 218.6° / القلب. The app must show the value computed by Astronomy Engine rather than force the example result.
+The page creates five square 1600 × 1600 PNG canvases: cover, daily horoscope, traditional wellness notes, equal-arc mansion reference, and original dua. Individual posters download as PNG; Download all creates one ZIP archive containing all five PNG files. The default date is derived using the Africa/Lagos timezone.
 
-Astronomy Engine's EclipticGeoMoon returns geocentric ecliptic coordinates of date. See the API description at https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md and the January 2027 Swiss Ephemeris table at https://swissephemeris.com/ephemeris/2027/january.
+## Content boundaries
+
+- Horoscope and mansion suitability material is historical/editorial/entertainment content, not scientifically validated prediction or guaranteed outcomes.
+- Traditional body/sign associations are cultural history, not anatomy, diagnosis, medical advice, or a basis for delaying care. Never postpone or change a prescribed treatment or procedure based on a sign or mansion.
+- Dua entries are original personal supplications. They are not Qur'an verses or Hadith quotations. The Names of Allah are invocations; owner review is required before publication.
+- Editorial activity lists are not quotations from classical sources. Keep provenance and editorial status visible.
+
+## Astronomy cross-check
+
+For 2027-01-01 at 12:00 WAT (11:00 UTC), independent ephemeris tables place the Moon near 210.4° geocentric tropical ecliptic longitude. Under the project's explicit equal-arc formula this is Scorpio (العقرب), equal-arc sector 17 (الإكليل), not 218.6° / sector 18 (القلب). The app must always show its computed ephemeris result rather than hard-code the illustrative number.
+
+## Verification
+
+Run the repository quality workflow. Poster regression tests cover longitude normalization and boundaries, all twelve tropical sign boundaries, strict calendar dates and Lagos-noon conversion, sample ephemeris injection, horoscope rotation, all 28 data records, and dua structure. Manual visual QA should confirm Arabic glyph shaping, all five previews, each PNG's dimensions, and the generated ZIP archive in a real mobile browser.
