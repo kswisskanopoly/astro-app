@@ -69,8 +69,8 @@ function manzila(d){
  text(x,`القمر في برج ${d.moon.sign.name}`,800,435,32,WHITE);
  roundRect(x,90,500,690,790,"rgba(9,34,75,.92)",GREEN);roundRect(x,820,500,690,790,"rgba(9,34,75,.92)",RED);
  text(x,"مناسب · في الموروث",435,550,34,GREEN,"center","bold");text(x,"غير موفقة · في الموروث",1165,550,34,"#f28a8a","center","bold");
- m.suitable.forEach((v,i)=>{text(x,"✓  "+v,435,635+i*98,25,WHITE);});
- m.unsuitable.forEach((v,i)=>{text(x,"✕  "+v,1165,635+i*98,25,WHITE);});
+ m.suitable.forEach((v,i)=>{wrapped(x,"✓  "+v,435,635+i*98,570,25,32,WHITE,2);});
+ m.unsuitable.forEach((v,i)=>{wrapped(x,"✕  "+v,1165,635+i*98,570,25,32,WHITE,2);});
  wrapped(x,"تقسيم زاوي متساوٍ لطول القمر الكسوفي؛ أسماء المنازل تراثية ولا تمثل حدود النجوم المرصودة.",800,1350,1380,22,30,GOLD,2);
  return c;
 }
