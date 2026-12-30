@@ -4,7 +4,8 @@ import { dateAtLagosNoon } from "./dateAr.mjs";
 export function normalizeLongitude(value) {
   const longitude = Number(value);
   if (!Number.isFinite(longitude)) throw new TypeError("Longitude must be a finite number.");
-  return ((longitude % 360) + 360) % 360;
+  const remainder = longitude % 360;
+  return remainder < 0 ? remainder + 360 : remainder;
 }
 
 /**
