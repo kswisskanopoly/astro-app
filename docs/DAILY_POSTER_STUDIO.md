@@ -6,7 +6,7 @@
 - Observation instant is 12:00 Africa/Lagos (WAT, UTC+1), represented as 11:00 UTC.
 - The vendored Astronomy Engine function `EclipticGeoMoon` supplies the Moon's geocentric ecliptic longitude and latitude of date. The API documents this as an Earth-centred position in the true ecliptic-of-date frame; the engine is a small, dependency-free browser library with documented comparisons against NOVAS and JPL Horizons.
 - Zodiac sign index is `floor(longitude / 30)`, using the tropical/equinox-of-date convention.
-- The Studio's mansion index is `floor(longitude * 28 / 360)`. This is an explicit equal-arc sector convention. The 28 Arabic labels are traditional manazil names, but these equal sectors are not measured stellar-asterism boundaries and should not be presented as a direct sidereal-star observation.
+- The Studio's mansion index is `floor(longitude / (360 / 28))` (with a machine-precision guard at exact boundaries). This is an explicit equal-arc sector convention. The 28 Arabic labels are traditional manazil names, but these equal sectors are not measured stellar-asterism boundaries and should not be presented as a direct sidereal-star observation.
 
 ## Posters and exports
 
