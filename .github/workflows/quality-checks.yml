@@ -17,6 +17,10 @@ on:
       - "covers.html"
       - "covers.css"
       - "privacy.html"
+      - "js/personal-insights.mjs"
+      - "js/personal-insights-page.mjs"
+      - "personal-insights.css"
+      - "numerology.html"
       - "README.md"
       - "docs/**"
       - "_headers"
@@ -69,6 +73,8 @@ jobs:
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
           files+=(app.js admin.js)
+          mapfile -t insights_files < <(find js -maxdepth 1 -type f -name "*.mjs" -print | sort)
+          files+=("${insights_files[@]}")
           mapfile -t module_files < <(find src -type f -name "*.mjs" -print | sort)
           files+=("${module_files[@]}")
           if [ "${#files[@]}" -eq 0 ]; then
@@ -97,6 +103,9 @@ jobs:
           grep -Fq "script-src 'self'" _headers
           grep -Fq "style-src 'self'" _headers
           echo "PASS: frontend assets are external and CSP disallows inline script/style."
+
+      - name: Run Personal Insights calculation regression tests
+        run: node --test tests/personal-insights.test.mjs
 
       - name: Run API regression tests
         run: node --test tests/*.test.js
