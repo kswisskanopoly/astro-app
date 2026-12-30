@@ -7,7 +7,7 @@ Budget policy: ₦0 incremental infrastructure spend unless the owner explicitly
 
 ## 1. Current-state truth
 
-The repository currently contains a static reference/learning frontend, a health endpoint, a validated feedback endpoint, and the initial feedback table. The source does not yet contain a complete CRM, publishing engine, subscription entitlement service, payment verification flow, scheduler, or AI-provider integration. Do not represent any of those as live until implemented and tested.
+The repository currently contains a static reference/learning frontend; a Pages Functions API for health checks, feedback, contact-consented lead intake (disabled by default unless both activation flags are set), protected operations summaries, human approval/rejection records, and a signed WhatsApp webhook; plus D1 tables for feedback, leads, content queue, operations tasks, approvals, subscription metadata, operational events, WhatsApp deduplication/preferences and feedback rate limits. This is a partial operations foundation, not a complete CRM or autonomous publishing system. Payment verification, subscription entitlement activation/expiry, scheduled jobs and AI-provider integration are not implemented. Do not represent any feature as live until its production configuration and end-to-end behaviour have been verified.
 
 Commercial plan values previously established by the owner:
 - Premium: ₦10,000 for 30 days (1,000,000 kobo).
