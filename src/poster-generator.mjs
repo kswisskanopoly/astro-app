@@ -50,7 +50,7 @@ function horoscope(d){
  const {canvas:c,ctx:x}=baseCanvas("horoscope",d);
  text(x,`القمر في برج ${d.moon.sign.name}`,800,380,38,GOLD);
  const rows=horoscopeForMoon(d.moon.signIndex,SIGNS);
- rows.forEach((r,i)=>{const y=445+i*77;roundRect(x,105,y-30,1390,68,"rgba(9,34,75,.88)");text(x,`${r.symbol}  ${r.name}: ${r.text}`,800,y+3,27,WHITE);});
+ rows.forEach((r,i)=>{const y=445+i*77;roundRect(x,105,y-30,1390,68,"rgba(9,34,75,.88)");text(x,`${r.symbol}  ${r.name} · البيت ${r.house}: ${r.text}`,800,y+3,26,WHITE);});
  text(x,"الأبراج الاستوائية · محتوى تراثي/ترفيهي لا يثبت التنبؤ بالأحداث",800,1390,21,GOLD);
  return c;
 }
@@ -91,7 +91,7 @@ function renderAll(d){return [cover(d),horoscope(d),medical(d),manzila(d),dua(d)
 function drawPreviews(d){
  canvases=renderAll(d);const grid=$("posterGrid");grid.replaceChildren();
  const labels=["الغلاف","التوقعات اليومية","العافية التراثية","المنزلة الحسابية","الدعاء"];
- canvases.forEach((canvas,i)=>{const card=document.createElement("article");card.className="poster-card";const h=document.createElement("h3");h.textContent=`${i} · ${labels[i]}`;const preview=document.createElement("div");preview.className="poster-preview";canvas.className="poster-rendered";canvas.setAttribute("aria-label",labels[i]);preview.append(canvas);const button=document.createElement("button");button.className="btn poster-download";button.type="button";button.dataset.poster=String(i);button.textContent="تنزيل PNG 1600×1600";card.append(h,preview,button);grid.append(card);});
+ canvases.forEach((canvas,i)=>{const card=document.createElement("article");card.className="poster-card";const h=document.createElement("h3");h.textContent=`${i} · ${labels[i]}`;const preview=document.createElement("div");preview.className="poster-preview";canvas.className="poster-rendered";canvas.setAttribute("role","img");canvas.setAttribute("aria-label",labels[i]+" · "+d.iso);preview.append(canvas);const button=document.createElement("button");button.className="btn poster-download";button.type="button";button.dataset.poster=String(i);button.textContent="تنزيل PNG 1600×1600";card.append(h,preview,button);grid.append(card);});
  $("posterAll").disabled=false;
 }
 async function canvasBlob(canvas){const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء صورة PNG.");return blob;}
@@ -111,4 +111,5 @@ function generate(){try{const iso=$("posterDate").value;const moon=calculateMoon
 $("posterGenerate").addEventListener("click",generate);
 $("posterGrid").addEventListener("click",event=>{const b=event.target.closest("[data-poster]");if(b)download(Number(b.dataset.poster)).catch(e=>$("posterStatus").textContent=e.message);});
 $("posterAll").addEventListener("click",()=>{if(current)downloadAll().catch(e=>$("posterStatus").textContent=e.message);});
-$("posterDate").value=todayIsoInLagos();generate();
+function initializePosterStudio(){$("posterDate").value=todayIsoInLagos();generate();}
+if(document.readyState==="complete")initializePosterStudio();else window.addEventListener("load",initializePosterStudio,{once:true});
