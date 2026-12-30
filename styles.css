@@ -169,3 +169,31 @@ footer a:hover{text-decoration:underline}
 .poster-download{width:100%;margin-top:10px}@media(max-width:560px){.astro-poster-section{padding:22px 12px}.poster-controls>*{width:100%}.poster-card{padding:9px}}
 
 .poster-preview canvas.poster-rendered{display:block;width:100%;height:100%;object-fit:contain}.poster-preview{background:#071633}
+
+
+/* Poster studio: resilient RTL layout and small-screen controls */
+#daily-posters{scroll-margin-top:84px;min-width:0;overflow:hidden}
+.astro-poster-section{min-width:0;isolation:isolate}
+.poster-controls{min-width:0}
+.poster-controls label{flex:1 1 210px;min-width:min(210px,100%)}
+.poster-controls .btn{min-height:44px}
+#posterStatus{direction:rtl;text-align:right;overflow-wrap:anywhere}
+.poster-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;min-width:0}
+.poster-card{display:flex;flex-direction:column;min-width:0}
+.poster-preview{position:relative;display:block;width:100%;aspect-ratio:1;min-width:0}
+.poster-preview canvas.poster-rendered{width:100%;height:100%;max-width:100%;object-fit:contain}
+.poster-download{min-height:44px;margin-top:auto}
+.poster-controls :focus-visible,.poster-download:focus-visible{outline:3px solid #fff0b3;outline-offset:3px}
+@media(max-width:640px){
+ .astro-poster-section{padding:22px 12px;border-radius:14px}
+ .poster-controls{align-items:stretch;gap:10px;padding:14px}
+ .poster-controls>*{width:100%;min-width:0}
+ .poster-controls label{min-width:0}
+ .poster-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .poster-card{padding:10px}
+ .poster-card h3{font-size:1rem}
+ .poster-preview{border-radius:7px}
+}
+@media(min-width:641px) and (max-width:980px){
+ .poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
