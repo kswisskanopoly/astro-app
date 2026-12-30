@@ -34,7 +34,7 @@ A feature is available only when implemented and verified. Planned sections are 
 ### Pages Functions
 - `GET /api/health` — reports application status, whether the D1 binding exists, and whether all ten expected application tables are present. `database_ready: true` confirms the expected tables are visible to the Pages Function; it does not replace a backup, data-integrity or production smoke-test review.
 - `POST /api/feedback` — validates and stores website feedback, with a D1-backed limit of five submissions per IP hash per 15-minute window.
-- `POST /api/leads` — accepts contact-consented enquiries; this endpoint still needs edge-level rate limiting before public promotion.
+- `POST /api/leads` — accepts contact-consented enquiries; this endpoint remains disabled unless its explicit activation flags are enabled after a genuine edge-level rate limit is configured and tested.
 - `GET /api/admin/ops/summary` — protected operational summary.
 - `GET /api/admin/approvals` — protected approvals inbox.
 - `PATCH /api/admin/approvals/:id` — records one human approval/rejection decision; it does not execute the approved action.
@@ -43,9 +43,10 @@ A feature is available only when implemented and verified. Planned sections are 
 ### D1 migrations
 - `migrations/0001_initial.sql` — feedback.
 - `migrations/0002_operations.sql` — leads, content queue, tasks, approvals, subscription metadata and operational events.
-- `migrations/0003_whatsapp_events.sql` and `migrations/0004_whatsapp_language_preferences.sql` — privacy-minimal WhatsApp webhook deduplication and language preferences.\n- `migrations/0005_feedback_rate_limits.sql` — D1-backed feedback rate limiting; stores a one-way IP hash rather than a raw visitor IP.
+- `migrations/0003_whatsapp_events.sql` and `migrations/0004_whatsapp_language_preferences.sql` — privacy-minimal WhatsApp webhook deduplication and language preferences.
+- `migrations/0005_feedback_rate_limits.sql` — D1-backed feedback rate limiting; stores a one-way IP hash rather than a raw visitor IP.
 
-The repository's CI workflow applies all migrations to a disposable SQLite database and runs the API regression tests. Live production verification was also completed on 29 December 2026: `https://astro-app-agy.pages.dev/api/health` returned `status: ok`, `database_configured: true` and `database_ready: true`. The Pages Function can therefore see all ten expected application tables. This does not verify backup/restore readiness, data integrity, every feature, or the exact database identity shown in the Cloudflare binding settings.
+The repository's CI workflow applies all migrations to a disposable SQLite database and runs the API regression tests. The remote D1 migration workflow run #3 completed successfully on 30 December 2026. A production health check documented on 29 December 2026 returned `status: ok`, `database_configured: true` and `database_ready: true`. These checks establish schema visibility at that time; they do not verify backup/restore readiness, data integrity, every feature, or the exact database identity shown in Cloudflare's binding settings.
 
 ### Not yet activated
 - No live payment collection or verified Paystack transaction flow.
@@ -62,8 +63,8 @@ The project is designed for Cloudflare Pages and Cloudflare D1 free tiers. Free-
 1. Connect this repository to the existing Cloudflare Pages project.
 2. Use the repository root and `.` as the build output directory. No build command is required.
 3. Confirm the existing D1 binding name is `DB` and it points to `astro-db`.
-4. The **Apply ASTRO D1 migrations** workflow was manually dispatched on 29 December 2026; run #3 completed successfully. Future migrations still require the configured Cloudflare GitHub Actions secrets and the exact confirmation phrase shown in the workflow.
-5. **Completed 29 December 2026:** the production `/api/health` endpoint returned `status: ok`, `database_configured: true` and `database_ready: true`, confirming that all ten expected application tables are visible to the Pages Function. After any future binding or migration change, repeat this check and confirm the Cloudflare binding still points to `astro-db`.
+4. The **Apply ASTRO D1 migrations** workflow is manual and requires the exact confirmation phrase shown in the workflow. The latest documented remote migration run #3 completed successfully on 30 December 2026.
+5. Repeat `/api/health` after any future binding or migration change and confirm all three health values remain healthy; also verify the binding target in Cloudflare.
 6. A controlled feedback write/read smoke test remains outstanding. When performed, use synthetic test data only and verify the record in D1; do not use real customer personal information.
 7. Configure the admin token and WhatsApp secrets only through Cloudflare's secret manager, after reviewing the relevant setup guides.
 
@@ -107,6 +108,7 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 - [Autonomous operations and approval policy](docs/AUTONOMOUS_OPERATIONS.md)
 - [WhatsApp Cloud API setup and Coexistence limitations](docs/whatsapp-cloud-api-setup.md)
 - [Security and operations assurance / production release gates](docs/SECURITY_AND_OPERATIONS.md)
+- [D1 backup and recovery runbook](docs/D1_BACKUP_RECOVERY.md)
 
 ## Source
 
