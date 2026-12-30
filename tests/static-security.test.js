@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 test("public pages keep scripts and styles external under the strict CSP", async () => {
-  for (const page of ["index.html", "privacy.html", "admin.html", "covers.html"]) {
+  for (const page of ["index.html", "privacy.html", "admin.html", "covers.html", "numerology.html"]) {
     const html = await read(page);
     assert.doesNotMatch(html, /<style\b/i, page + " must not contain inline style blocks");
     assert.doesNotMatch(html, /\sstyle\s*=/i, page + " must not contain inline style attributes");
@@ -93,4 +93,16 @@ test("feedback form prevents accidental duplicate submissions while a request is
   assert.match(app, /finally\{/);
   assert.match(app, /delete form\.dataset\.submitting/);
   assert.match(app, /submitButton\.disabled=false/);
+});
+
+
+test("Personal Insights uses external assets compatible with the strict CSP", async () => {
+  const html = await read("numerology.html");
+  assert.match(html, /href="\\/personal-insights\\.css"/);
+  assert.match(html, /src="\\/js\\/personal-insights-page\\.mjs"/);
+  assert.doesNotMatch(html, /<style\\b|\\sstyle\\s*=/i);
+  assert.doesNotMatch(html, /<script\\b[^>]*>[^<]+/i);
+  const pageScript = await read("js/personal-insights-page.mjs");
+  assert.match(pageScript, /No vowel letters/);
+  assert.match(pageScript, /No consonant letters/);
 });
