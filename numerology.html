@@ -204,7 +204,7 @@ function renderProfile(date, name) {
   const profile = calculateBirthProfile(date, name);
   activeBirthDate = date;
   $("dashboard").hidden = false;
-  const today = calculatePersonalCycles(localISODate());
+  const today = calculatePersonalCycles(date, localISODate());
   $("cycleSummary").replaceChildren(
     statCard("Personal Year · current year", today.personalYear, today.themes.year),
     statCard("Personal Month · current month", today.personalMonth, today.themes.month),
@@ -242,7 +242,7 @@ function renderCalendar() {
   if (!match) { status("calendarStatus", "Choose a valid calendar month."); return; }
   const year = Number(match[1]), month = Number(match[2]);
   const calendar = buildPersonalCalendar(activeBirthDate, year, month);
-  const cycles = calculatePersonalCycles(activeBirthDate);
+  const cycles = calculatePersonalCycles(activeBirthDate, raw + "-01");
   const personalYear = calendar.personalYear;
   const current = calendar.days.find(day => day.day === selectedCalendarDay) || calendar.days[0];
   $("calendarCycles").replaceChildren(
