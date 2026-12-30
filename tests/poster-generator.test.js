@@ -5,6 +5,7 @@ test("longitude normalization and 28 equal-arc boundaries", async () => {
   const { classifyLongitude, normalizeLongitude } = await import("../src/lib/moon.mjs");
   assert.equal(normalizeLongitude(360), 0);
   assert.equal(normalizeLongitude(-1), 359);
+  assert.equal(normalizeLongitude(360 / 28), 360 / 28);
   assert.equal(classifyLongitude(0).manzila, "الشرطين");
   assert.equal(classifyLongitude(359.999999).manzila, "بطن الحوت");
   for (let i = 0; i < 28; i++) assert.equal(classifyLongitude(i * (360 / 28)).manzilaIndex, i, `boundary ${i}`);
