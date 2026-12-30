@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - "js/personal-insights.mjs"
+      - "js/personal-insights-page.mjs"
+      - "personal-insights.css"
+      - "numerology.html"
       - "tests/personal-insights.test.mjs"
       - ".github/workflows/personal-insights-tests.yml"
   pull_request:
