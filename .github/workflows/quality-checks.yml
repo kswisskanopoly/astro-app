@@ -122,6 +122,7 @@ jobs:
               "astro_ops_events",
               "astro_whatsapp_events",
               "astro_whatsapp_preferences",
+              "astro_feedback_rate_limits",
           }
           actual = {
               row[0]

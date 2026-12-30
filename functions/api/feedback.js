@@ -1,14 +1,42 @@
-const json = (data, status = 200) => Response.json(data, {
+const json = (data, status = 200, extraHeaders = {}) => Response.json(data, {
   status,
   headers: {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
-    "Pragma": "no-cache"
+    "Pragma": "no-cache",
+    ...extraHeaders
   }
 });
 
 const isString = value => typeof value === "string";
-const clean = (value, max) => isString(value) ? value.trim() : "";
+const clean = value => isString(value) ? value.trim() : "";
+
+async function consumeFeedbackRateLimit(DB, request) {
+  // Cloudflare supplies this edge-authenticated header; do not trust forwarded client headers.
+  const ip = (request.headers.get("cf-connecting-ip") || "").trim();
+  if (!ip || ip.length > 64) throw new Error("Trusted visitor address is unavailable.");
+
+  // Store only a one-way, domain-separated hash; never persist the raw visitor IP.
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode("ASTRO_FEEDBACK_RATE_LIMIT_V1:" + ip)
+  );
+  const ipHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  const bucket = Math.floor(Date.now() / 900000); // 15-minute fixed window.
+
+  await DB.prepare(
+    "DELETE FROM astro_feedback_rate_limits WHERE bucket_start < ?"
+  ).bind(bucket - 96).run();
+
+  const accepted = await DB.prepare(
+    "INSERT INTO astro_feedback_rate_limits (ip_hash, bucket_start, request_count) " +
+    "VALUES (?, ?, 1) " +
+    "ON CONFLICT(ip_hash, bucket_start) DO UPDATE SET request_count = request_count + 1 " +
+    "WHERE request_count < ? RETURNING request_count"
+  ).bind(ipHash, bucket, 5).first();
+
+  return Boolean(accepted);
+}
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: "Feedback storage is not configured yet." }, 503);
@@ -60,10 +88,10 @@ export async function onRequestPost({ request, env }) {
   if (typeof body.website === "string" && body.website.trim()) return json({ ok: true }, 202);
 
   const allowed = new Set(["suggestion", "correction", "accessibility", "other"]);
-  const category = body.category === undefined ? "other" : clean(body.category, 24);
-  const name = clean(body.name, 80);
-  const email = clean(body.email, 254).toLowerCase();
-  const message = clean(body.message, 2000);
+  const category = body.category === undefined ? "other" : clean(body.category);
+  const name = clean(body.name);
+  const email = clean(body.email).toLowerCase();
+  const message = clean(body.message);
 
   if ((body.category !== undefined && !isString(body.category)) ||
       (body.name !== undefined && !isString(body.name)) ||
@@ -84,11 +112,21 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
+    const withinLimit = await consumeFeedbackRateLimit(env.DB, request);
+    if (!withinLimit) {
+      return json(
+        { error: "Too many feedback submissions. Please try again in 15 minutes." },
+        429,
+        { "Retry-After": "900" }
+      );
+    }
+
     await env.DB.prepare(
       "INSERT INTO feedback (category, name, email, message) VALUES (?, ?, ?, ?)"
     ).bind(category, name || null, email || null, message).run();
     return json({ ok: true }, 201);
   } catch {
-    return json({ error: "Feedback could not be saved. Please try again later." }, 500);
+    // Fail closed if the rate-limit table or trusted Cloudflare IP is unavailable.
+    return json({ error: "Feedback is temporarily unavailable. Please try again later." }, 503);
   }
 }
