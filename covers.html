@@ -17,6 +17,9 @@ body{margin:0;padding:clamp(16px,3vw,42px);background:radial-gradient(ellipse at
 .page-header{max-width:1400px;margin:0 auto 28px;text-align:center}
 .page-header h1{margin:0;color:var(--gold);font:700 clamp(1.8rem,4vw,3rem) Georgia,serif;letter-spacing:.08em}
 .page-header p{margin:8px 0 0;color:#c4cde0}
+.back-link{display:inline-flex;align-items:center;justify-content:center;margin:0 auto 18px;padding:9px 14px;border:1px solid rgba(212,175,55,.55);border-radius:999px;color:var(--gold);font-size:.92rem;font-weight:700;text-decoration:none;transition:background .18s ease,border-color .18s ease}
+.back-link:hover{background:rgba(212,175,55,.1);border-color:var(--gold)}
+.back-link:focus-visible{outline:3px solid #fff0b3;outline-offset:3px}
 .covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);max-width:1400px;margin:0 auto}
 .cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1;min-width:0;overflow:hidden;padding:clamp(10px,2vw,22px);border:3px solid var(--gold);outline:1px solid rgba(212,175,55,.38);outline-offset:4px;background:radial-gradient(ellipse at 50% 38%,#0B2A5B 0%,#091f47 46%,#071633 100%);box-shadow:0 16px 40px rgba(0,0,0,.36),inset 0 0 35px rgba(212,175,55,.08)}
 .cover:before{content:"";position:absolute;inset:9px;border:1px solid rgba(212,175,55,.45);pointer-events:none}
@@ -34,6 +37,7 @@ body{margin:0;padding:clamp(16px,3vw,42px);background:radial-gradient(ellipse at
 </head>
 <body>
 <header class="page-header">
+  <a class="back-link" href="/#zodiac">← Back to Zodiac guide</a>
   <h1>THE TWELVE ZODIAC COVERS</h1>
   <p>ASTRO · A unified visual collection of the Western tropical zodiac</p>
 </header>
