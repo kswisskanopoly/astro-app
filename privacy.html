@@ -19,7 +19,7 @@
   </header>
   <main class="wrap">
     <section class="section">
-      <p><strong>Last updated:</strong> 29 December 2026</p>
+      <p><strong>Last updated:</strong> 30 December 2026</p>
       <div class="notice"><strong>In short:</strong> ASTRO asks for only limited information needed to receive feedback or respond to an enquiry. Do not send passwords, one-time codes, card details, bank credentials, health information or other sensitive personal information.</div>
     </section>
 
@@ -35,7 +35,7 @@
         <li><strong>Enquiries:</strong> name, email address or phone number, stated interests, selected plan interest, contact-consent status and submission time, when you voluntarily submit an enquiry.</li>
         <li><strong>WhatsApp:</strong> messages are processed through Meta's WhatsApp service to generate a response. The current ASTRO webhook stores the provider message identifier and receipt time for duplicate protection. If you choose a preferred bot language, ASTRO also stores that language against a one-way hash of your WhatsApp sender number; it does not store the raw sender number or message text in ASTRO's D1 database.</li>
         <li><strong>Location:</strong> if you grant your browser location permission, the planetary-hours and Choghadiya calculators process your device coordinates locally in your browser. ASTRO does not transmit or store those coordinates. The displayed time zone comes from your device settings, not from GPS.</li>
-        <li><strong>Technical information:</strong> hosting and security providers may process connection and diagnostic information needed to deliver and protect the website.</li>
+        <li><strong>Technical information:</strong> hosting and security providers may process connection and diagnostic information needed to deliver and protect the website. The feedback rate limiter temporarily stores a one-way hash derived from the visitor IP address to enforce its 15-minute limit; ASTRO does not store the raw visitor IP in that rate-limit table.</li>
       </ul>
       <p>Do not submit information about another person unless you are authorised to do so.</p>
     </section>
@@ -65,7 +65,7 @@
 
     <section class="section">
       <h2>6. Retention and security</h2>
-      <p>We keep information only for as long as it is reasonably needed for the purpose for which it was collected, to resolve an enquiry, maintain necessary operational records or meet legal obligations. No fixed retention periods have yet been approved for feedback, enquiry and operational records, and there is not yet an automated retention-deletion schedule. This is an outstanding data-governance task, not a claim that a defined retention schedule is already in place. Records are subject to manual review and deletion requests.</p>
+      <p>We keep information only for as long as it is reasonably needed for the purpose for which it was collected, to resolve an enquiry, maintain necessary operational records or meet legal obligations. No fixed retention periods have yet been approved for feedback, enquiry and operational records, and there is not yet an automated retention-deletion schedule. This is an outstanding data-governance task, not a claim that a defined retention schedule is already in place. A request is not treated as received or completed until a human representative confirms it. No automatic deletion schedule is currently active.</p>
       <p>ASTRO uses server-side validation, restricted administrative endpoints and security headers. No internet service can guarantee absolute security. Please do not send secrets or sensitive information through the website.</p>
     </section>
 
