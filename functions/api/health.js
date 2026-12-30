@@ -7,7 +7,8 @@ const REQUIRED_TABLES = [
   "astro_subscriptions",
   "astro_ops_events",
   "astro_whatsapp_events",
-  "astro_whatsapp_preferences"
+  "astro_whatsapp_preferences",
+  "astro_feedback_rate_limits"
 ];
 
 export async function onRequestGet({ env }) {
