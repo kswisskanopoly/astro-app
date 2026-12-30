@@ -37,7 +37,9 @@ export function parseISODate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const [year, month, day] = value.split("-").map(Number);
   if (year < 1 || month < 1 || month > 12 || day < 1) return null;
-  const date = new Date(Date.UTC(year, month - 1, day));
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
   if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
   return Object.freeze({ year, month, day, iso: value });
 }
@@ -82,13 +84,14 @@ export function calculateBirthProfile(isoDate, fullName = "") {
   });
 }
 
-export function calculatePersonalCycles(isoDate) {
-  const date = parseISODate(isoDate);
-  if (!date) throw new RangeError("Enter a valid date.");
-  const universalYear = sumDigits(String(date.year));
-  const personalYear = reduceNumber(date.month + date.day + universalYear);
-  const personalMonth = reduceNumber(personalYear + date.month);
-  const personalDay = reduceNumber(personalMonth + date.day);
+export function calculatePersonalCycles(birthISO, targetISO) {
+  const birth = parseISODate(birthISO);
+  const target = parseISODate(targetISO);
+  if (!birth || !target) throw new RangeError("Enter valid birth and target dates.");
+  const universalYear = sumDigits(String(target.year));
+  const personalYear = reduceNumber(birth.month + birth.day + universalYear);
+  const personalMonth = reduceNumber(personalYear + target.month);
+  const personalDay = reduceNumber(personalMonth + target.day);
   return Object.freeze({
     personalYear, personalMonth, personalDay,
     universalYear: reduceNumber(universalYear),
@@ -100,20 +103,27 @@ export function calculatePersonalCycles(isoDate) {
   });
 }
 
+function utcDate(year, monthIndex, day) {
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, monthIndex, day);
+  return date;
+}
+
 export function buildPersonalCalendar(birthISO, year, month) {
   const birth = parseISODate(birthISO);
   if (!birth) throw new RangeError("Enter a valid birth date first.");
   if (!Number.isInteger(year) || year < 1 || year > 9999 || !Number.isInteger(month) || month < 1 || month > 12) {
     throw new RangeError("Choose a valid calendar month.");
   }
-  const first = new Date(Date.UTC(year, month - 1, 1));
-  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const first = utcDate(year, month - 1, 1);
+  const daysInMonth = utcDate(year, month, 0).getUTCDate();
   const personalYear = reduceNumber(birth.month + birth.day + sumDigits(String(year)));
   const days = Array.from({ length: daysInMonth }, (_, index) => {
     const day = index + 1;
     const personalMonth = reduceNumber(personalYear + month);
     const personalDay = reduceNumber(personalMonth + day);
-    return Object.freeze({ day, weekday: new Date(Date.UTC(year, month - 1, day)).getUTCDay(), personalDay, theme: NUMBER_THEMES[personalDay] });
+    return Object.freeze({ day, weekday: utcDate(year, month - 1, day).getUTCDay(), personalDay, theme: NUMBER_THEMES[personalDay] });
   });
   return Object.freeze({ year, month, offset: first.getUTCDay(), daysInMonth, personalYear, personalMonth: reduceNumber(personalYear + month), days });
 }
