@@ -43,7 +43,10 @@ test("Moon calculation uses 12:00 WAT and rejects invalid ephemeris results", as
   });
   assert.equal(seen.toISOString(), "2027-01-01T11:00:00.000Z");
   assert.equal(result.sign.name, "العقرب");
+  assert.equal(result.manzilaNumber, 17);
   assert.equal(result.manzila, "الإكليل");
+  // The next equal-arc sector starts at 218.5714°, where station 18 is القلب.
+  assert.equal(calculateMoon("2027-01-01", { EclipticGeoMoon: () => ({ lon: 218.6, lat: 0 }) }).manzila, "القلب");
   assert.equal(result.divisionMethod, "equal-arc tropical ecliptic longitude");
   assert.throws(() => calculateMoon("2027-01-01", { EclipticGeoMoon: () => ({ lon: NaN, lat: 0 }) }));
   assert.throws(() => calculateMoon("2027-01-01", {}));
