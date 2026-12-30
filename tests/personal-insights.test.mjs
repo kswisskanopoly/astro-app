@@ -4,7 +4,7 @@ import {
   reduceNumber, parseISODate, pythagoreanNameNumbers,
   calculateBirthProfile, calculatePersonalCycles,
   buildPersonalCalendar, compareBirthProfiles
-} from "../js/personal-insights.js";
+} from "../js/personal-insights.mjs";
 
 // Independent test oracle: iterative arithmetic digit summing, intentionally
 // implemented separately from the production string-based reducer.
