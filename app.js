@@ -87,7 +87,8 @@ function renderZodiacGuide(){
   const ruler=document.createElement("p");ruler.className="zodiac-ruler";ruler.textContent="Ruling planet: "+sign.planet+(sign.modern!==sign.planet?" · "+sign.modern:"");
   const traits=document.createElement("p");traits.textContent=sign.about;
   const meta=document.createElement("small");meta.textContent=sign.element+" · "+sign.quality;
-  card.append(art,heading,date,ruler,traits,meta);grid.appendChild(card);
+  const coverLink=document.createElement("a");coverLink.className="zodiac-cover-link";coverLink.href="/covers.html#"+sign.id;coverLink.textContent="View matching zodiac cover ↗";coverLink.setAttribute("aria-label","View the "+sign.name+" zodiac cover");
+  card.append(art,heading,date,ruler,traits,meta,coverLink);grid.appendChild(card);
   const option=document.createElement("option");option.value=sign.id;option.textContent=sign.name+" ("+sign.symbol+")";select.appendChild(option);
  });
 }
