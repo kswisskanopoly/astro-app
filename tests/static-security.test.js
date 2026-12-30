@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 test("public pages keep scripts and styles external under the strict CSP", async () => {
-  for (const page of ["index.html", "privacy.html", "admin.html"]) {
+  for (const page of ["index.html", "privacy.html", "admin.html", "covers.html"]) {
     const html = await read(page);
     assert.doesNotMatch(html, /<style\b/i, page + " must not contain inline style blocks");
     assert.doesNotMatch(html, /\sstyle\s*=/i, page + " must not contain inline style attributes");
@@ -15,6 +15,12 @@ test("public pages keep scripts and styles external under the strict CSP", async
   assert.match(headers, /script-src 'self'/);
   assert.match(headers, /style-src 'self'/);
   assert.match(headers, /frame-ancestors 'none'/);
+  assert.match(headers, /font-src 'self' data: https:\/\/fonts\.gstatic\.com/);
+  const covers = await read("covers.html");
+  assert.match(covers, /href="\/covers\.css"/);
+  assert.doesNotMatch(covers, /<style\b/i);
+  const coversCss = await read("covers.css");
+  assert.doesNotMatch(coversCss, /\\n@media/, "stylesheet must contain real line breaks");
 });
 
 test("admin dashboard avoids unsafe HTML sinks and persistent browser token storage", async () => {
