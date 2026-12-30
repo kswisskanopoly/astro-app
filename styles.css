@@ -111,3 +111,59 @@ footer a:hover{text-decoration:underline}
 
 /* Off-screen feedback honeypot: invisible to people, available to simple form bots. */
 .form-honey{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* Daily Arabic lunar poster studio */
+.astro-poster-section{margin-top:18px;padding:30px 20px;border:1px solid #294c70;border-radius:22px;background:radial-gradient(circle at 85% 0%,#173c62,transparent 45%),linear-gradient(145deg,#07152c,#102b49)}
+.poster-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;background:#102b49;border-color:#426184}
+.poster-controls label{display:grid;gap:6px;min-width:210px;color:#f1d27a;font-weight:700}
+.poster-all{background:#d7b85d}.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.poster-card{min-width:0;background:#0b1d35;border:1px solid #355579;border-radius:15px;padding:12px;overflow:hidden}
+.poster-card h3{margin:0 0 10px;color:#f1d27a}
+.poster-preview{width:100%;aspect-ratio:1;overflow:hidden;border-radius:9px;background:#07152c}
+.astro-poster{width:100%;height:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 28%,#173d62,#07152c 65%);color:#f5f5f0;padding:2.3%;font-family:Tahoma,Arial,sans-serif;text-align:center;overflow:hidden}
+.poster-border{height:100%;border:3px double #e5c46b;padding:3%;position:relative;display:flex;flex-direction:column;align-items:center;gap:2%;overflow:hidden}
+.poster-top{display:flex;width:100%;justify-content:space-between;color:#f1d27a;font-size:clamp(7px,1.2vw,13px)}
+.poster-date{background:#94283b;color:white;padding:1.5% 4%;border-radius:5px;font-size:clamp(8px,1.5vw,16px);width:100%}
+.astro-poster h2{font-size:clamp(13px,2.5vw,25px);color:#f1d27a;margin:1% 0}
+.poster-cover-art{display:grid;place-items:center;position:relative;width:40%;aspect-ratio:1;border:2px solid #d9b85c;border-radius:50%;background:radial-gradient(circle,#173d62,#08162d)}
+.zodiac-wheel{position:absolute;inset:8%;border:1px dashed #d9b85c;border-radius:50%;color:#e7c76c;font-size:clamp(12px,2vw,22px);padding-top:5%}
+.sign-symbol{font-size:clamp(40px,8vw,88px);color:#f1d27a;z-index:1}
+.poster-kicker,.poster-subtitle{font-size:clamp(7px,1.2vw,12px);color:#c4d4e4;margin:0}
+.poster-highlight{display:flex;flex-direction:column;gap:2px;background:#17446b99;border:1px solid #426184;border-radius:8px;padding:2% 5%;width:90%}
+.poster-highlight b{font-size:clamp(7px,1.2vw,12px);color:#d5e4f2}.poster-highlight strong{font-size:clamp(12px,2.1vw,21px);color:#f1d27a}
+.poster-longitude{font-size:clamp(7px,1.1vw,12px);margin:0;color:#d5e4f2}
+.poster-lines{width:100%;display:grid;gap:1%;overflow:hidden}
+.poster-line{text-align:right;background:#123451cc;border:1px solid #34597a;border-radius:5px;padding:1.3% 2%;font-size:clamp(6px,1vw,10px);line-height:1.4}
+.poster-line b{display:block;color:#f1d27a}.poster-line span{display:block;color:#f5f5f0}
+.poster-medical-grid{display:grid;grid-template-columns:1fr 1fr;gap:1%;width:100%;overflow:hidden}
+.poster-medical-grid article,.poster-two article{background:#123451cc;border:1px solid #34597a;border-radius:5px;padding:2%;text-align:right;font-size:clamp(6px,.95vw,10px);line-height:1.35}
+.poster-medical-grid b,.poster-two h3{color:#f1d27a}.poster-medical-grid p{margin:1% 0;color:#f5f5f0}
+.poster-two{display:grid;grid-template-columns:1fr 1fr;gap:3%;width:100%;text-align:right}.poster-two h3{font-size:clamp(9px,1.5vw,15px);margin:0}.poster-two ul{padding-right:14px;margin:3px 0;font-size:clamp(7px,1.2vw,12px)}
+.poster-note,.poster-card small{font-size:clamp(7px,1vw,11px);color:#c4d4e4}
+.poster-dua{margin:auto 0;background:#123451cc;border:1px solid #d9b85c;border-radius:12px;padding:7%;font-size:clamp(10px,1.8vw,18px);line-height:1.9}
+.poster-footer{margin-top:auto;background:#e7c76c;color:#07152c;border-radius:5px;padding:2% 4%;width:100%;font-weight:800;font-size:clamp(9px,1.7vw,17px)}
+.poster-download{width:100%;margin-top:10px}
+@media(max-width:560px){.astro-poster-section{padding:22px 12px}.poster-controls>*{width:100%}.poster-card{padding:9px}}
+
+/* Faith-conscious, non-predictive astronomy poster studio */
+.astro-poster-section{margin-top:18px;padding:30px 20px;border:1px solid #294c70;border-radius:22px;background:radial-gradient(circle at 85% 0%,#173c62,transparent 45%),linear-gradient(145deg,#07152c,#102b49)}
+.poster-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;background:#102b49;border-color:#426184}
+.poster-controls label{display:grid;gap:6px;min-width:210px;color:#f1d27a;font-weight:700}.poster-all{background:#d7b85d}
+.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}
+.poster-card{min-width:0;background:#0b1d35;border:1px solid #355579;border-radius:15px;padding:12px;overflow:hidden}.poster-card h3{margin:0 0 10px;color:#f1d27a}
+.poster-preview{width:100%;aspect-ratio:1;overflow:hidden;border-radius:9px;background:#07152c}
+.astro-poster{width:100%;height:100%;background:radial-gradient(circle at 50% 28%,#173d62,#07152c 65%);color:#f5f5f0;padding:2.3%;font-family:Tahoma,Arial,sans-serif;text-align:center;overflow:hidden}
+.poster-border{height:100%;border:3px double #e5c46b;padding:3%;position:relative;display:flex;flex-direction:column;align-items:center;gap:2%;overflow:hidden}
+.poster-top{display:flex;width:100%;justify-content:space-between;color:#f1d27a;font-size:clamp(7px,1.2vw,13px)}
+.poster-date{background:#94283b;color:white;padding:1.5% 4%;border-radius:5px;font-size:clamp(8px,1.5vw,16px);width:100%}
+.astro-poster h2{font-size:clamp(13px,2.5vw,25px);color:#f1d27a;margin:1% 0}.poster-moon-art{display:grid;place-items:center;position:relative;width:38%;aspect-ratio:1;border:2px solid #d9b85c;border-radius:50%;background:radial-gradient(circle,#173d62,#08162d)}
+.poster-moon-art span{font-size:clamp(50px,9vw,100px);color:#f1d27a}.poster-moon-art i{position:absolute;inset:8%;border:1px dashed #d9b85c;border-radius:50%;color:#e7c76c;font-style:normal;padding-top:6%}
+.poster-kicker,.poster-subtitle{font-size:clamp(7px,1.2vw,12px);color:#c4d4e4;margin:0}
+.poster-highlight,.poster-fact-grid article{display:flex;flex-direction:column;gap:2px;background:#17446b99;border:1px solid #426184;border-radius:8px;padding:2% 5%;width:90%}
+.poster-highlight b,.poster-fact-grid b{font-size:clamp(7px,1.2vw,12px);color:#d5e4f2}.poster-highlight strong,.poster-fact-grid strong{font-size:clamp(12px,2.1vw,21px);color:#f1d27a}
+.poster-fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.poster-note,.poster-card small{font-size:clamp(7px,1vw,11px);color:#c4d4e4;line-height:1.5}
+.poster-wellness-list{display:grid;gap:7px;width:100%}.poster-wellness-list article{display:flex;gap:8px;align-items:center;text-align:right;background:#123451cc;border:1px solid #34597a;border-radius:6px;padding:2%;font-size:clamp(7px,1.2vw,12px)}
+.poster-wellness-list b,.poster-manazil-grid b{color:#f1d27a}.poster-manazil-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}.poster-manazil-grid span{background:#123451cc;border:1px solid #34597a;border-radius:5px;padding:5px;font-size:clamp(7px,1.1vw,11px);display:flex;gap:5px;align-items:center}
+.poster-dua{margin:auto 0;background:#123451cc;border:1px solid #d9b85c;border-radius:12px;padding:7%;font-size:clamp(10px,1.8vw,18px);line-height:2}.poster-dua strong{color:#f1d27a}
+.poster-footer{margin-top:auto;background:#e7c76c;color:#07152c;border-radius:5px;padding:2% 4%;width:100%;font-weight:800;font-size:clamp(9px,1.7vw,17px)}
+.poster-download{width:100%;margin-top:10px}@media(max-width:560px){.astro-poster-section{padding:22px 12px}.poster-controls>*{width:100%}.poster-card{padding:9px}}

@@ -8,6 +8,8 @@ on:
       - "migrations/**"
       - "tests/**"
       - "app.js"
+      - "src/**"
+      - "vendor/**"
       - "admin.js"
       - "admin.html"
       - "styles.css"
@@ -60,6 +62,8 @@ jobs:
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
           files+=(app.js admin.js)
+          mapfile -t module_files < <(find src -type f -name "*.mjs" -print | sort)
+          files+=("${module_files[@]}")
           if [ "${#files[@]}" -eq 0 ]; then
             echo "No JavaScript files found."
             exit 1

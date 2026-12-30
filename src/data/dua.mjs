@@ -1,0 +1,2 @@
+// Qur'anic supplication: Al-Baqarah 2:201. Kept as a single attributed quotation.
+export const QURANIC_DUA={text:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",source:"سورة البقرة، الآية ٢٠١",note:"دعاء قرآني؛ لا يُربط بتاريخ أو منزلة قمرية أو أثر فلكي."};

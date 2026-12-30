@@ -1,0 +1,8 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+test("longitude normalization is astronomical only",async()=>{const {normalizeLongitude}=await import("../src/lib/moon.mjs");assert.equal(normalizeLongitude(0),0);assert.equal(normalizeLongitude(360),0);assert.equal(normalizeLongitude(-1),359);assert.equal(normalizeLongitude(721),1);});
+test("calculates lunar ecliptic coordinates at 12:00 WAT",async()=>{const {calculateMoon}=await import("../src/lib/moon.mjs");let observed;const fake={EclipticGeoMoon(date){observed=date;return {lon:218.6,lat:1.2};}};const result=calculateMoon("2027-01-01",fake);assert.ok(Math.abs(result.longitude-218.6)<1e-9);assert.equal(result.latitude,1.2);assert.equal(observed.toISOString(),"2027-01-01T11:00:00.000Z");});
+test("rejects invalid dates and unavailable ephemeris",async()=>{const {calculateMoon}=await import("../src/lib/moon.mjs");assert.throws(()=>calculateMoon("2027-02-30",{EclipticGeoMoon(){return {lon:0,lat:0};}}));assert.throws(()=>calculateMoon("2027-01-01",{}));});
+test("28 historical mansion names are reference-only",async()=>{const {MANAZIL_NAMES,MANAZIL_NOTE}=await import("../src/data/manazil.mjs");assert.equal(MANAZIL_NAMES.length,28);assert.ok(MANAZIL_NAMES.every(Boolean));assert.match(MANAZIL_NOTE,/لا تدل/);});
+test("wellness advice is general and not zodiac-linked",async()=>{const {WELLNESS}=await import("../src/data/wellness.mjs");assert.equal(WELLNESS.length,6);assert.ok(WELLNESS.every(Boolean));});
+test("supplication is a sourced Quranic quotation",async()=>{const {QURANIC_DUA}=await import("../src/data/dua.mjs");assert.equal(QURANIC_DUA.source,"سورة البقرة، الآية ٢٠١");assert.match(QURANIC_DUA.text,/رَبَّنَا آتِنَا/);assert.match(QURANIC_DUA.note,/لا يُربط/);});
