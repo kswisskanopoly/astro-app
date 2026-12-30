@@ -5,12 +5,12 @@ import { onRequestPost } from "../functions/api/feedback.js";
 function makeRequest(body, headers = {}) {
   return new Request("https://astro.test/api/feedback", {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...headers },
+    headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
     body
   });
 }
 
-function mockDb({ fail = false } = {}) {
+function mockDb({ fail = false, limitExceeded = false } = {}) {
   const calls = [];
   return {
     calls,
@@ -18,10 +18,18 @@ function mockDb({ fail = false } = {}) {
       return {
         bind(...values) {
           return {
+            async first() {
+              calls.push({ sql, values, method: "first" });
+              if (sql.includes("INSERT INTO astro_feedback_rate_limits")) {
+                if (fail) throw new Error("database unavailable");
+                return limitExceeded ? null : { request_count: 1 };
+              }
+              throw new Error("Unexpected D1 read.");
+            },
             async run() {
-              calls.push({ sql, values });
-              if (fail) throw new Error("database unavailable");
-              return { success: true };
+              calls.push({ sql, values, method: "run" });
+              if (fail && sql.startsWith("INSERT INTO feedback")) throw new Error("database unavailable");
+              return { success: true, meta: { changes: 1 } };
             }
           };
         }
@@ -30,7 +38,9 @@ function mockDb({ fail = false } = {}) {
   };
 }
 
-test("feedback accepts a valid submission and stores normalized values", async () => {
+const feedbackInsert = DB => DB.calls.find(call => call.sql.startsWith("INSERT INTO feedback"));
+
+test("feedback accepts a valid submission, rate limits it and stores normalized values", async () => {
   const DB = mockDb();
   const response = await onRequestPost({
     request: makeRequest(JSON.stringify({
@@ -43,9 +53,14 @@ test("feedback accepts a valid submission and stores normalized values", async (
   });
   assert.equal(response.status, 201);
   assert.deepEqual(await response.json(), { ok: true });
-  assert.deepEqual(DB.calls[0].values, [
+  assert.deepEqual(feedbackInsert(DB).values, [
     "suggestion", "A User", "person@example.com", "Please add more learning resources."
   ]);
+  const limiter = DB.calls.find(call => call.sql.includes("INSERT INTO astro_feedback_rate_limits"));
+  assert.ok(limiter);
+  assert.equal(limiter.values[0].length, 64);
+  assert.notEqual(limiter.values[0], "203.0.113.10");
+  assert.match(limiter.sql, /RETURNING request_count/);
 });
 
 test("feedback defaults an omitted category to other", async () => {
@@ -55,7 +70,7 @@ test("feedback defaults an omitted category to other", async () => {
     env: { DB }
   });
   assert.equal(response.status, 201);
-  assert.equal(DB.calls[0].values[0], "other");
+  assert.equal(feedbackInsert(DB).values[0], "other");
 });
 
 test("feedback rejects a non-JSON content type", async () => {
@@ -129,24 +144,56 @@ test("feedback returns a generic error when D1 insert fails", async () => {
     request: makeRequest(JSON.stringify({ message: "This is a long enough message." })),
     env: { DB: mockDb({ fail: true }) }
   });
-  assert.equal(response.status, 500);
+  assert.equal(response.status, 503);
   assert.deepEqual(await response.json(), {
-    error: "Feedback could not be saved. Please try again later."
+    error: "Feedback is temporarily unavailable. Please try again later."
   });
 });
 
-
 test("feedback honeypot accepts bot submissions without writing to D1", async () => {
   const DB = mockDb();
-  const response = await onRequestPost({ request: makeRequest(JSON.stringify({ message: "This is a long enough message.", website: "filled-by-bot" })), env: { DB } });
+  const response = await onRequestPost({
+    request: makeRequest(JSON.stringify({ message: "This is a long enough message.", website: "filled-by-bot" })),
+    env: { DB }
+  });
   assert.equal(response.status, 202);
   assert.equal(DB.calls.length, 0);
 });
 
 test("feedback rejects cross-origin browser submissions", async () => {
   const DB = mockDb();
-  const request = new Request("https://astro.test/api/feedback", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://attacker.test", "Sec-Fetch-Site": "cross-site" }, body: JSON.stringify({ message: "This is a long enough message." }) });
+  const request = new Request("https://astro.test/api/feedback", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "CF-Connecting-IP": "203.0.113.10",
+      Origin: "https://attacker.test",
+      "Sec-Fetch-Site": "cross-site"
+    },
+    body: JSON.stringify({ message: "This is a long enough message." })
+  });
   const response = await onRequestPost({ request, env: { DB } });
   assert.equal(response.status, 403);
   assert.equal(DB.calls.length, 0);
+});
+
+test("feedback enforces a maximum of five submissions per visitor per 15-minute bucket", async () => {
+  const DB = mockDb({ limitExceeded: true });
+  const response = await onRequestPost({
+    request: makeRequest(JSON.stringify({ message: "This is a long enough message." })),
+    env: { DB }
+  });
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "900");
+  assert.equal(feedbackInsert(DB), undefined);
+});
+
+test("feedback fails closed when Cloudflare's trusted visitor address is missing", async () => {
+  const DB = mockDb();
+  const response = await onRequestPost({
+    request: makeRequest(JSON.stringify({ message: "This is a long enough message." }), { "CF-Connecting-IP": "" }),
+    env: { DB }
+  });
+  assert.equal(response.status, 503);
+  assert.equal(feedbackInsert(DB), undefined);
 });
