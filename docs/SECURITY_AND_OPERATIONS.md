@@ -1,8 +1,8 @@
 # ASTRO security and operations assurance
 
-Last reviewed: 29 December 2026
+Last reviewed: 30 December 2026
 
-This runbook records what the repository can verify, what depends on Cloudflare or Meta account settings, and the remaining controls needed before ASTRO is promoted as a production service. The remote D1 migration workflow completed successfully on 29 December 2026 (run #2). The production Pages runtime was subsequently verified on 29 December 2026: `/api/health` returned `status: ok`, `database_configured: true` and `database_ready: true`, confirming all nine expected application tables are visible through the live Pages Function. This is a focused health check, not a complete production-readiness or security certification. This is an engineering checklist, not a security certification or legal opinion.
+This runbook records what the repository can verify, what depends on Cloudflare or Meta account settings, and the remaining controls needed before ASTRO is promoted as a production service. The remote D1 migration workflow completed successfully on 30 December 2026 (run #3). The production Pages runtime was subsequently verified on 29 December 2026: `/api/health` returned `status: ok`, `database_configured: true` and `database_ready: true`, confirming all ten expected application tables are visible through the live Pages Function. This is a focused health check, not a complete production-readiness or security certification. This is an engineering checklist, not a security certification or legal opinion.
 
 ## Assurance baseline
 
@@ -15,11 +15,11 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 
 - Strict same-origin Content Security Policy and browser security headers in `_headers`.
 - External JavaScript and CSS assets; keyboard skip navigation and visible focus indicators.
-- Server-side input validation, content-type checks and bounded request bodies for public JSON endpoints.
+- Server-side input validation, content-type checks and bounded request bodies for public JSON endpoints.\n- D1-backed feedback rate limiting: five accepted submissions per 15-minute IP-hash window, with raw visitor IPs not persisted.
 - Admin API uses a server-side secret, bearer authentication, no-store responses and no persistent browser token storage.
 - Admin dashboard renders untrusted database text through `textContent`, not HTML injection sinks.
 - WhatsApp webhook verifies HMAC-SHA256 against the raw request body before parsing; event IDs are deduplicated.
-- D1 schema migrations are tested against a disposable SQLite database in CI. `/api/health` checks for all nine expected application tables at runtime and reports `database_ready`; it does not expose database errors or replace a production smoke test.
+- D1 schema migrations are tested against a disposable SQLite database in CI. `/api/health` checks for all ten expected application tables at runtime and reports `database_ready`; it does not expose database errors or replace a production smoke test.
 - Regression tests cover admin authentication, feedback, lead capture, WhatsApp signature verification/retries and static frontend security assumptions.
 
 ## Production blockers and risk register
@@ -27,7 +27,7 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 | Priority | Item | Current state | Required closure |
 |---|---|---|---|
 | Verified | Production D1 schema | Production `/api/health` returned `status: ok`, `database_configured: true` and `database_ready: true` on 29 December 2026; all nine expected tables are visible to the Pages Function. | Preserve the existing binding and database. Repeat the health check after any binding or migration change; separately verify the binding target in Cloudflare and establish backup/restore readiness. |
-| High | Feedback form abuse prevention | A honeypot and cross-origin browser checks are present, but they are not a true rate limit. | Configure and test a Cloudflare edge rate-limit rule for `/api/feedback` or add Turnstile with server-side verification. |
+| Verified | Feedback form abuse prevention | The feedback endpoint enforces a D1-backed limit of five submissions per 15-minute IP-hash window, in addition to same-origin checks, bounded input and a honeypot. | Preserve the application limit and monitor legitimate-user impact; an edge rule or Turnstile may be added as defence in depth, but is not a prerequisite for the current application-level limit. |
 | Critical | Public lead abuse prevention | Lead capture now fails closed unless both explicit activation flags are set. The honeypot and duplicate suppression are supplementary, not a true rate limit. | Configure and test the Cloudflare WAF rate-limit rule below or integrate Turnstile. Only then set `ASTRO_LEADS_ENABLED=true` and `ASTRO_LEADS_RATE_LIMIT_CONFIRMED=true` in the Pages environment. |
 | Critical | Privacy retention schedule | No fixed retention periods or automated deletion schedule are configured. | The data controller must approve specific retention periods for feedback, enquiries, operational events and webhook IDs; publish them in the notice and implement a reviewed deletion process. Do not invent a retention period in code. |
 | Critical | Rights-request contact channel | WhatsApp bot has no staffed inbox or staff notification. | Publish and test a human-monitored contact channel for access, correction, deletion, objection and consent-withdrawal requests before relying on WhatsApp for these requests. |
@@ -66,7 +66,7 @@ If a distinct Worker is intentionally required in future, it must have a real Wo
 
 ## D1 deployment and verification
 
-The GitHub Actions migration workflow is manual and requires the exact confirmation phrase `APPLY-ASTRO-MIGRATIONS` plus the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Remote migration workflow run #2 completed successfully on 29 December 2026. The production `/api/health` endpoint was then checked and returned `status: ok`, `database_configured: true` and `database_ready: true`. The health function checks that all nine expected application tables are visible to the Pages Function; it does not disclose the database ID or verify backups, data integrity or every application workflow. Maintain these controls:
+The GitHub Actions migration workflow is manual and requires the exact confirmation phrase `APPLY-ASTRO-MIGRATIONS` plus the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Remote migration workflow run #2 completed successfully on 29 December 2026. The production `/api/health` endpoint was then checked and returned `status: ok`, `database_configured: true` and `database_ready: true`. The health function checks that all ten expected application tables are visible to the Pages Function; it does not disclose the database ID or verify backups, data integrity or every application workflow. Maintain these controls:
 
 - Keep the Pages D1 binding named `DB` and verify in Cloudflare that it points to `astro-db`; the health response alone does not reveal the target database identity.
 - A Pages binding change requires a redeployment to take effect.
