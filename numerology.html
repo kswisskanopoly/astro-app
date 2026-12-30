@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1b">
+<meta name="description" content="Explore a traditional numerology Life Path calculation and personal number chart in ASTRO. Calculations run locally in your browser.">
+<title>ASTRO · Personal Numerology</title>
+<link rel="icon" type="image/svg+xml" href="/astro-mark.svg">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.num-hero{padding:42px 0 30px;background:radial-gradient(ellipse at 85% 0%,#34466b 0,transparent 48%),linear-gradient(140deg,#080f20,#17243a);border-bottom:1px solid var(--line)}
+.num-hero h1{font:500 clamp(2.2rem,6vw,3.8rem)/1.1 var(--serif);margin:12px 0;color:var(--ink)}
+.num-hero p{max-width:760px;color:var(--muted);line-height:1.8}
+.num-wrap{width:min(900px,92%);margin:auto}
+.num-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.num-form label{display:grid;gap:6px;color:var(--muted);font-weight:650}
+.num-form input{min-width:0}
+.num-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.num-results{margin-top:22px}
+.num-results[hidden]{display:none}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.num-card{text-align:center;min-width:0}
+.num-card .num-value{display:block;font:500 2.7rem/1.2 var(--serif);color:var(--gold);margin:8px 0}
+.num-card h3{margin:0;color:var(--ink)}
+.num-card p{font-size:.9rem}
+.num-interpretation{margin-top:16px}
+.num-note{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:rgba(228,193,123,.06);color:var(--muted);line-height:1.7}
+.num-status{min-height:1.5em;color:#ffb4a8}
+.num-status[data-state="success"]{color:var(--green)}
+.num-toplink{display:inline-block;margin:18px 0;color:var(--gold)}
+.num-table{width:100%;border-collapse:collapse;margin-top:12px}
+.num-table th,.num-table td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}
+.num-table th{color:var(--gold)}
+@media(max-width:520px){.num-table{font-size:.88rem}.num-table th,.num-table td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="num-hero"><div class="num-wrap">
+<a class="brand-lockup" href="/" style="margin:0 0 20px"><img src="/astro-mark.svg" alt="" width="46" height="46"><span><strong>ASTRO</strong><small>CELESTIAL KNOWLEDGE · HUMAN CURIOSITY</small></span></a>
+<div class="eyebrow">Optional exploration module</div>
+<h1>Personal Numerology</h1>
+<p>Explore a traditional Life Path calculation and a personal number chart. Enter a birth date, and optionally a full birth name, to calculate the numbers using a clearly stated Pythagorean method.</p>
+<a class="num-toplink" href="/">← Return to ASTRO home</a>
+</div></header>
+<main class="num-wrap" id="main-content">
+<section class="section" aria-labelledby="calc-title">
+<h2 id="calc-title">Your personal number chart</h2>
+<p class="lead">A birth date is required for the Life Path and date-based numbers. A full birth name is optional and is used only for the name-based numbers.</p>
+<div class="card">
+<form id="numerologyForm" novalidate>
+<div class="num-form">
+<label for="birthDate">Date of birth
+<input id="birthDate" name="birthDate" type="date" required autocomplete="bday" max="9999-12-31">
+</label>
+<label for="fullName">Full birth name <span>(optional)</span>
+<input id="fullName" name="fullName" type="text" maxlength="120" autocomplete="name" placeholder="Enter name using Latin letters">
+</label>
+</div>
+<div class="num-actions"><button class="btn" type="submit">Calculate my chart</button><button class="btn" type="reset" style="background:transparent;color:var(--gold);border:1px solid var(--line)">Clear entries</button></div>
+<p class="num-status" id="formStatus" role="status" aria-live="polite"></p>
+</form>
+</div>
+<div class="num-results" id="results" hidden aria-live="polite">
+<div class="num-grid" id="numberGrid"></div>
+<div class="card num-interpretation" id="interpretation"></div>
+</div>
+</section>
+<section class="section">
+<h2>How the calculations work</h2>
+<div class="card">
+<h3>Life Path number</h3>
+<p>All digits in the birth date are added together, then reduced to one digit. The master numbers 11, 22 and 33 are retained when reached during reduction.</p>
+<h3>Birth Day and Attitude numbers</h3>
+<p>The day of birth is reduced for the Birth Day number. The month and day are added and reduced for the Attitude number.</p>
+<h3>Name-based numbers</h3>
+<p>The optional full name uses the Pythagorean letter sequence A=1 through I=9, then repeats (J=1 through R=9, S=1 through Z=8). All letters produce the Expression number; vowels A, E, I, O and U produce the Soul Urge number; consonants produce the Personality number. The Maturity number combines Life Path and Expression.</p>
+<p><small>For transparent results, this version uses Latin A–Z letters and treats Y as a consonant. Accents are normalized where the browser supports it. Non-Latin names are not transliterated automatically.</small></p>
+</div>
+</section>
+<section class="section">
+<div class="num-note"><strong>Important context:</strong> Numerology is a cultural and spiritual belief system, not a scientifically validated method for measuring personality or predicting events. Number descriptions are traditional prompts for reflection, not facts, guarantees, diagnoses, financial guidance or religious rulings. ASTRO does not endorse any particular belief through this optional tool.</div>
+</section>
+</main>
+<footer><div class="num-wrap"><strong>ASTRO: YAHAYA ABDULLAHI</strong><p>Calculations are performed in this browser. Birth details are not transmitted to ASTRO, stored by this page, or added to analytics.</p><p><a href="/">ASTRO home</a> · <a href="/privacy.html">Privacy</a> · <a href="https://github.com/kswisskanopoly/astro-app">Source repository</a></p></div></footer>
+<script>
+"use strict";
+const masterNumbers = new Set([11,22,33]);
+const descriptions = {
+  1:"Traditionally linked with independence, initiative and self-direction.",
+  2:"Traditionally linked with cooperation, patience and partnership.",
+  3:"Traditionally linked with communication, creativity and expression.",
+  4:"Traditionally linked with structure, reliability and practical effort.",
+  5:"Traditionally linked with change, curiosity and adaptability.",
+  6:"Traditionally linked with care, responsibility and community.",
+  7:"Traditionally linked with reflection, study and inner inquiry.",
+  8:"Traditionally linked with organisation, ambition and stewardship.",
+  9:"Traditionally linked with compassion, completion and broad perspective.",
+  11:"A master number traditionally associated with intuition and inspiration.",
+  22:"A master number traditionally associated with practical vision and building.",
+  33:"A master number traditionally associated with service and compassionate teaching."
+};
+function reduceNumber(value, preserveMaster=true){
+  let number=Math.abs(Number(value));
+  if(!Number.isFinite(number)) return null;
+  while(number>9 && !(preserveMaster && masterNumbers.has(number))){
+    number=String(number).split("").reduce((sum,digit)=>sum+Number(digit),0);
+  }
+  return number;
+}
+function dateDigits(value){
+  const parts=value.split("-").map(Number);
+  if(parts.length!==3 || parts.some(n=>!Number.isInteger(n)||n<1)) return null;
+  const [year,month,day]=parts;
+  const check=new Date(Date.UTC(year,month-1,day));
+  if(check.getUTCFullYear()!==year||check.getUTCMonth()!==month-1||check.getUTCDate()!==day) return null;
+  return {year,month,day,total:value.replace(/-/g,"").split("").reduce((sum,digit)=>sum+Number(digit),0)};
+}
+function letterValue(letter){return ((letter.charCodeAt(0)-65)%9)+1;}
+function nameNumbers(raw){
+  const normalized=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+  const letters=normalized.match(/[A-Z]/g)||[];
+  if(!letters.length) return null;
+  const vowels=new Set(["A","E","I","O","U"]);
+  let total=0,soul=0,personality=0;
+  for(const letter of letters){
+    const value=letterValue(letter);total+=value;
+    if(vowels.has(letter)) soul+=value; else personality+=value;
+  }
+  return {expression:reduceNumber(total),soul:reduceNumber(soul),personality:reduceNumber(personality)};
+}
+function addResultCard(label,value,detail){
+  const article=document.createElement("article");article.className="card num-card";
+  const heading=document.createElement("h3");heading.textContent=label;
+  const number=document.createElement("strong");number.className="num-value";number.textContent=String(value);
+  const text=document.createElement("p");text.textContent=detail;
+  article.append(heading,number,text);return article;
+}
+const form=document.getElementById("numerologyForm");
+const results=document.getElementById("results");
+const status=document.getElementById("formStatus");
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  const date=dateDigits(document.getElementById("birthDate").value);
+  if(!date){status.textContent="Enter a valid date of birth.";status.dataset.state="error";results.hidden=true;return;}
+  const name=document.getElementById("fullName").value.trim();
+  const named=name?nameNumbers(name):null;
+  if(name&&!named){status.textContent="For name-based calculations, enter a name containing Latin letters A–Z.";status.dataset.state="error";results.hidden=true;return;}
+  const lifePath=reduceNumber(date.total);
+  const birthDay=reduceNumber(date.day);
+  const attitude=reduceNumber(date.month+date.day);
+  const grid=document.getElementById("numberGrid");grid.replaceChildren();
+  grid.append(
+    addResultCard("Life Path",lifePath,descriptions[lifePath]),
+    addResultCard("Birth Day",birthDay,descriptions[birthDay]),
+    addResultCard("Attitude",attitude,descriptions[attitude])
+  );
+  if(named){
+    const maturity=reduceNumber(lifePath+named.expression);
+    grid.append(
+      addResultCard("Expression",named.expression,descriptions[named.expression]),
+      addResultCard("Soul Urge",named.soul,descriptions[named.soul]||"No vowel total was available to reduce."),
+      addResultCard("Personality",named.personality,descriptions[named.personality]||"No consonant total was available to reduce."),
+      addResultCard("Maturity",maturity,descriptions[maturity])
+    );
+  }
+  const summary=document.getElementById("interpretation");summary.replaceChildren();
+  const title=document.createElement("h3");title.textContent="Reading your chart";
+  const p=document.createElement("p");p.textContent="Your Life Path number is "+lifePath+". In traditional numerology, this number is used as a reflective theme rather than a fixed description of who you are.";
+  const note=document.createElement("small");note.textContent="Calculation method: Pythagorean numerology · master numbers 11, 22 and 33 retained · date interpreted as entered.";
+  summary.append(title,p,note);
+  results.hidden=false;status.textContent="Your calculation is ready. Nothing has been sent or saved.";status.dataset.state="success";
+  results.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+});
+form.addEventListener("reset",()=>{
+  results.hidden=true;status.textContent="";delete status.dataset.state;
+});
+</script>
+</body>
+</html>
