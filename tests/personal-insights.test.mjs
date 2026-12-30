@@ -59,6 +59,8 @@ test("Pythagorean name calculation fixture", () => {
   assert.equal(result.expression, 4);
   assert.equal(result.soulUrge, 8);
   assert.equal(result.personality, 5);
+  assert.equal(pythagoreanNameNumbers("BCDF").soulUrge, 0);
+  assert.equal(pythagoreanNameNumbers("AEIOU").personality, 0);
 });
 
 test("birth profile includes date and name numbers", () => {
