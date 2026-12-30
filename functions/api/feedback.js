@@ -56,7 +56,7 @@ export async function onRequestPost({ request, env }) {
 
   const declaredLength = request.headers.get("content-length");
   if (declaredLength !== null) {
-    if (!/^\\d+$/.test(declaredLength)) {
+    if (!/^\d+$/.test(declaredLength)) {
       return json({ error: "Invalid request length." }, 400);
     }
     if (Number(declaredLength) > 6000) {
@@ -107,7 +107,7 @@ export async function onRequestPost({ request, env }) {
       message.length < 10 || message.length > 2000) {
     return json({ error: "Check the name, email and message lengths. Message must be 10–2000 characters." }, 400);
   }
-  if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: "Enter a valid email address or leave it blank." }, 400);
   }
 
