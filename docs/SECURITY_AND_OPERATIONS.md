@@ -15,7 +15,8 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 
 - Strict same-origin Content Security Policy and browser security headers in `_headers`.
 - External JavaScript and CSS assets; keyboard skip navigation and visible focus indicators.
-- Server-side input validation, content-type checks and bounded request bodies for public JSON endpoints.\n- D1-backed feedback rate limiting: five accepted submissions per 15-minute IP-hash window, with raw visitor IPs not persisted.
+- Server-side input validation, content-type checks and bounded request bodies for public JSON endpoints.
+- D1-backed feedback rate limiting: five accepted submissions per 15-minute IP-hash window, with raw visitor IPs not persisted.
 - Admin API uses a server-side secret, bearer authentication, no-store responses and no persistent browser token storage.
 - Admin dashboard renders untrusted database text through `textContent`, not HTML injection sinks.
 - WhatsApp webhook verifies HMAC-SHA256 against the raw request body before parsing; event IDs are deduplicated.
