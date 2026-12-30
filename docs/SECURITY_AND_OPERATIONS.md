@@ -13,7 +13,7 @@ This runbook records what the repository can verify, what depends on Cloudflare 
 
 ## Controls implemented in the repository
 
-- Strict same-origin Content Security Policy and browser security headers in `_headers`.
+- Strict Content Security Policy and browser security headers in `_headers` and the Pages middleware: scripts and application assets remain same-origin; the Zodiac gallery is allowed to load only the required Google Fonts stylesheet and font origins.
 - External JavaScript and CSS assets; keyboard skip navigation and visible focus indicators.
 - Server-side input validation, content-type checks and bounded request bodies for public JSON endpoints.
 - D1-backed feedback rate limiting: five accepted submissions per 15-minute IP-hash window, with raw visitor IPs not persisted.
