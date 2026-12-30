@@ -34,7 +34,7 @@ A feature is available only when implemented and verified. Planned sections are 
 ### Pages Functions
 - `GET /api/health` — reports application status, whether the D1 binding exists, and whether all ten expected application tables are present. `database_ready: true` confirms the expected tables are visible to the Pages Function; it does not replace a backup, data-integrity or production smoke-test review.
 - `POST /api/feedback` — validates and stores website feedback, with a D1-backed limit of five submissions per IP hash per 15-minute window.
-- `POST /api/leads` — accepts contact-consented enquiries; this endpoint remains disabled unless its explicit activation flags are enabled after a genuine edge-level rate limit is configured and tested.
+- `POST /api/leads` — accepts contact-consented enquiries; this endpoint remains disabled unless its explicit activation flags are enabled after genuine edge-level rate limiting is configured and tested.
 - `GET /api/admin/ops/summary` — protected operational summary.
 - `GET /api/admin/approvals` — protected approvals inbox.
 - `PATCH /api/admin/approvals/:id` — records one human approval/rejection decision; it does not execute the approved action.
