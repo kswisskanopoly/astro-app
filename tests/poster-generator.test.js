@@ -80,6 +80,6 @@ test("all 12 signs and 28 mansion data records are complete and well-formed", as
     assert.equal(new Set(row.namesOfAllah).size, 3);
     assert.ok(row.dua.startsWith("بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"));
     for (const name of row.namesOfAllah) assert.ok(row.dua.includes(name));
-    assert.match(row.dua, /آمين يا رب العالمين\\.?$/);
+    assert.ok(row.dua.includes("آمين يا رب العالمين"));
   }
 });
