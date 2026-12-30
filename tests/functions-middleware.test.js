@@ -21,7 +21,8 @@ test("Pages middleware applies the strict application CSP to HTML responses", as
   });
   const csp = response.headers.get("content-security-policy");
   assert.match(csp, /script-src 'self'/);
-  assert.match(csp, /style-src 'self'/);
+  assert.match(csp, /style-src 'self' https:\/\/fonts\.googleapis\.com/);
+  assert.match(csp, /font-src 'self' data: https:\/\/fonts\.gstatic\.com/);
   assert.match(csp, /frame-ancestors 'none'/);
   assert.match(csp, /object-src 'none'/);
 });
