@@ -7,7 +7,7 @@ import {calculateMoon} from "./lib/moon.mjs";
 import {formatArabicDate, todayIsoInLagos} from "./lib/dateAr.mjs";
 const $=id=>document.getElementById(id);
 const TYPES=["cover","horoscope","medical","manzila","dua"];
-const TITLES=["المنزلة القمرية","التوقعات اليومية حسب موقع القمر في الأبراج","النصائح الطبية","المنزلة القمرية","دعاء المنزلة"];
+const TITLES=["المنزلة القمرية","التوقعات اليومية حسب موقع القمر في الأبراج","ارتباطات العافية التراثية","المنزلة الحسابية","دعاء المنزلة"];
 let current=null, canvases=[];
 const GOLD="#D4AF37",WHITE="#fffdf5",RED="#8e2434",GREEN="#4d9a73";
 function roundRect(ctx,x,y,w,h,r,fill,stroke=GOLD){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke();}
@@ -90,7 +90,7 @@ function dua(d){
 function renderAll(d){return [cover(d),horoscope(d),medical(d),manzila(d),dua(d)];}
 function drawPreviews(d){
  canvases=renderAll(d);const grid=$("posterGrid");grid.replaceChildren();
- const labels=["الغلاف","التوقعات اليومية","النصائح الطبية","المنزلة","الدعاء"];
+ const labels=["الغلاف","التوقعات اليومية","العافية التراثية","المنزلة الحسابية","الدعاء"];
  canvases.forEach((canvas,i)=>{const card=document.createElement("article");card.className="poster-card";const h=document.createElement("h3");h.textContent=`${i} · ${labels[i]}`;const preview=document.createElement("div");preview.className="poster-preview";canvas.className="poster-rendered";canvas.setAttribute("aria-label",labels[i]);preview.append(canvas);const button=document.createElement("button");button.className="btn poster-download";button.type="button";button.dataset.poster=String(i);button.textContent="تنزيل PNG 1600×1600";card.append(h,preview,button);grid.append(card);});
  $("posterAll").disabled=false;
 }
