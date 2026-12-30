@@ -1,43 +1,100 @@
-import {MANAZIL_NAMES,MANAZIL_NOTE} from "./data/manazil.mjs";
-import {QURANIC_DUA} from "./data/dua.mjs";
-import {WELLNESS} from "./data/wellness.mjs";
+import {SIGNS} from "./data/signs.mjs";
+import {horoscopeForMoon} from "./data/horoscope.mjs";
+import {MEDICAL,medicalBodyTemplate,MEDICAL_NOTE} from "./data/medical.mjs";
+import {MANAZIL,MANAZIL_NOTE} from "./data/manazil.mjs";
+import {DUA} from "./data/dua.mjs";
 import {calculateMoon} from "./lib/moon.mjs";
 import {formatArabicDate} from "./lib/dateAr.mjs";
 const $=id=>document.getElementById(id);
-const TYPES=[["cover","الغلاف"],["facts","بيانات القمر الفلكية"],["wellness","إرشادات عافية عامة"],["manazil","منازل القمر في التراث الفلكي"],["dua","دعاء قرآني"]];
-let current=null;
-const esc=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function posterMarkup(type,d){
- const date=esc(formatArabicDate(d.iso));let body="";
- if(type==="cover")body=`<div class="poster-moon-art"><span>☾</span><i>✦　✧　✦</i></div><h2>رصد القمر ومعرفة السماء</h2><p class="poster-kicker">معلومات فلكية محسوبة وليست تنبؤات</p><div class="poster-highlight"><b>خط الطول الكسوفي</b><strong>${d.longitude.toFixed(4)}°</strong></div><div class="poster-highlight"><b>خط العرض الكسوفي</b><strong>${d.latitude.toFixed(4)}°</strong></div>`;
- if(type==="facts")body=`<h2>بيانات القمر الفلكية</h2><div class="poster-fact-grid"><article><b>خط الطول الكسوفي</b><strong>${d.longitude.toFixed(4)}°</strong></article><article><b>خط العرض الكسوفي</b><strong>${d.latitude.toFixed(4)}°</strong></article><article><b>وقت الحساب</b><strong>12:00 ظهراً</strong></article><article><b>المنطقة الزمنية</b><strong>Africa/Lagos · WAT</strong></article></div><p class="poster-note">إحداثيات فلكية لموضع القمر كما يحسبها Astronomy Engine. لا تستنتج منها صفات الأشخاص أو الحظ أو الأحداث المستقبلية.</p><small>المرجع: إحداثيات جيو-مركزية على مسار الشمس.</small>`;
- if(type==="wellness")body=`<h2>إرشادات عافية عامة</h2><p class="poster-subtitle">نصائح عامة لا ترتبط بالأبراج أو مواقع الأجرام السماوية</p><div class="poster-wellness-list">${WELLNESS.map((v,i)=>`<article><b>${i+1}</b><span>${esc(v)}</span></article>`).join("")}</div><p class="poster-note">هذه تذكيرات عامة وليست تشخيصاً أو خطة علاج. استشر مختصاً صحياً بشأن حالتك.</p>`;
- if(type==="manazil")body=`<h2>منازل القمر في التراث الفلكي</h2><p class="poster-subtitle">أسماء تاريخية للتعريف والدراسة</p><div class="poster-manazil-grid">${MANAZIL_NAMES.map((n,i)=>`<span><b>${i+1}</b>${esc(n)}</span>`).join("")}</div><p class="poster-note">${esc(MANAZIL_NOTE)} لا يُعيّن هذا الملصق منزلة يومية؛ فذلك يتطلب مرجعاً نجمياً موثقاً ورصداً أو حساباً مناسباً.</p>`;
- if(type==="dua")body=`<h2>دعاء من القرآن الكريم</h2><div class="poster-dua"><p>${esc(QURANIC_DUA.text)}</p><strong>${esc(QURANIC_DUA.source)}</strong></div><p class="poster-note">${esc(QURANIC_DUA.note)}</p>`;
- return `<div class="astro-poster" lang="ar" dir="rtl"><div class="poster-border"><div class="poster-top"><span>ASTRO · رصد فلكي</span><span>✦ ☾ ✦</span></div><div class="poster-date">${date}</div>${body}<div class="poster-footer">عالم الفلك يحيى عبدالله</div></div></div>`;
+const TYPES=["cover","horoscope","medical","manzila","dua"];
+const TITLES=["المنزلة القمرية","التوقعات اليومية حسب موقع القمر في الأبراج","النصائح الطبية","المنزلة القمرية","دعاء المنزلة"];
+let current=null, canvases=[];
+const GOLD="#D4AF37",WHITE="#fffdf5",RED="#8e2434",GREEN="#4d9a73";
+function roundRect(ctx,x,y,w,h,r,fill,stroke=GOLD){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke();}
+function text(ctx,value,x,y,size=34,color=WHITE,align="center",weight="normal"){
+ ctx.save();ctx.direction="rtl";ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillStyle=color;ctx.font=`${weight} ${size}px Amiri, Cairo, "Noto Naskh Arabic", serif`;ctx.fillText(String(value),x,y,1400);ctx.restore();
 }
-function drawPreviews(d){$("posterGrid").innerHTML=TYPES.map(([type,label])=>`<article class="poster-card"><h3>${label}</h3><div class="poster-preview">${posterMarkup(type,d)}</div><button class="btn poster-download" data-poster="${type}" type="button">تنزيل PNG</button></article>`).join("");$("posterAll").disabled=false;}
-function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
-function wrap(ctx,text,x,y,max,lineHeight,maxLines=12){let row="",n=0;for(const word of String(text).split(/\s+/)){const trial=row?row+" "+word:word;if(ctx.measureText(trial).width>max&&row){ctx.fillText(row,x,y);y+=lineHeight;row=word;if(++n>=maxLines)return y;}else row=trial;}if(row)ctx.fillText(row,x,y);return y+lineHeight;}
-function renderCanvas(type,d){
- const c=document.createElement("canvas");c.width=1600;c.height=1600;const ctx=c.getContext("2d");
- const bg=ctx.createLinearGradient(0,0,1600,1600);bg.addColorStop(0,"#07152c");bg.addColorStop(1,"#153957");ctx.fillStyle=bg;ctx.fillRect(0,0,1600,1600);
- for(let i=0;i<150;i++){ctx.globalAlpha=.25+(i%4)*.12;ctx.fillStyle=i%6?"#dce9f4":"#e7c76c";ctx.beginPath();ctx.arc((i*197)%1550+25,(i*317)%1550+25,i%8===0?3:1.4,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
- ctx.strokeStyle="#dfc16d";ctx.lineWidth=8;ctx.strokeRect(38,38,1524,1524);ctx.lineWidth=2;ctx.strokeRect(55,55,1490,1490);
- ctx.direction="rtl";ctx.textAlign="center";ctx.fillStyle="#f1d27a";ctx.font="bold 32px Tahoma,Arial";ctx.fillText("ASTRO · رصد فلكي",800,105);
- ctx.fillStyle="#94283b";rounded(ctx,120,140,1360,75,18);ctx.fillStyle="#fff";ctx.font="bold 32px Tahoma,Arial";ctx.fillText(formatArabicDate(d.iso),800,190);
- const gold="#f1d27a",white="#f5f5f0";const title=TYPES.find(x=>x[0]===type)[1];ctx.fillStyle=gold;ctx.font="bold 58px Tahoma,Arial";ctx.fillText(title,800,295);let y=385;
- const line=(t,size=34,color=white,max=1320)=>{ctx.fillStyle=color;ctx.font=` ${size}px Tahoma,Arial`;y=wrap(ctx,t,800,y,max,54,14);};
- if(type==="cover"){ctx.fillStyle=gold;ctx.font="260px Arial";ctx.fillText("☾",800,650);line("رصد القمر ومعرفة السماء",48,gold);line("خط الطول الكسوفي: "+d.longitude.toFixed(4)+"°",40);line("خط العرض الكسوفي: "+d.latitude.toFixed(4)+"°",40);line("الحساب عند 12:00 ظهراً · Africa/Lagos (WAT)",30);}
- if(type==="facts"){line("بيانات القمر الفلكية",42,gold);line("خط الطول الكسوفي: "+d.longitude.toFixed(4)+"°",40);line("خط العرض الكسوفي: "+d.latitude.toFixed(4)+"°",40);line("وقت الحساب: 12:00 ظهراً بتوقيت نيجيريا (WAT)",34);line("إحداثيات جيو-مركزية على مسار الشمس.",30);line("لا تستنتج منها صفات الأشخاص أو الحظ أو الأحداث المستقبلية.",30,gold);}
- if(type==="wellness"){line("إرشادات عافية عامة لا ترتبط بالأبراج أو مواقع الأجرام.",28,gold);WELLNESS.forEach((v,i)=>line((i+1)+". "+v,31));line("ليست تشخيصاً أو خطة علاج. استشر مختصاً صحياً بشأن حالتك.",27,gold);}
- if(type==="manazil"){line("أسماء تاريخية للتعريف والدراسة فقط",28,gold);ctx.textAlign="right";ctx.font="26px Tahoma,Arial";MANAZIL_NAMES.forEach((v,i)=>{const col=i%4,row=Math.floor(i/4);ctx.fillStyle=white;ctx.fillText((i+1)+". "+v,1480-col*340,470+row*100,300);});ctx.textAlign="center";y=1240;line("لا تدل هذه الأسماء على سعد أو نحس ولا تحدد نتائج الأعمال.",25,gold);}
- if(type==="dua"){line(QURANIC_DUA.text,54,gold,1260);line(QURANIC_DUA.source,34);line("دعاء قرآني · لا يرتبط بتاريخ أو منزلة قمرية أو أثر فلكي.",28,white);}
- ctx.fillStyle="#e7c76c";rounded(ctx,145,1450,1310,75,12);ctx.fillStyle="#07152c";ctx.font="bold 36px Tahoma,Arial";ctx.fillText("عالم الفلك يحيى عبدالله",800,1500);return c;
+function wrapped(ctx,value,x,y,maxWidth,size=30,lineHeight=42,color=WHITE,maxLines=3){
+ ctx.save();ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=color;ctx.font=`bold ${size}px Amiri, Cairo, "Noto Naskh Arabic", serif`;
+ const words=String(value).split(/\s+/);let line="",lines=[];
+ for(const word of words){const trial=line?line+" "+word:word;if(ctx.measureText(trial).width>maxWidth&&line){lines.push(line);line=word;}else line=trial;}
+ if(line)lines.push(line);lines.slice(0,maxLines).forEach((v,i)=>ctx.fillText(v,x,y+i*lineHeight,maxWidth));ctx.restore();return y+Math.min(lines.length,maxLines)*lineHeight;
 }
-async function download(type){const blob=await new Promise(resolve=>renderCanvas(type,current).toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء PNG.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`ASTRO-${type}-${current.iso}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
-function generate(){try{const iso=$("posterDate").value;const moon=calculateMoon(iso);current={...moon,iso};$("posterStatus").textContent=`حساب فلكي عند 12:00 ظهراً بتوقيت نيجيريا (WAT). خط الطول: ${moon.longitude.toFixed(4)}°، خط العرض: ${moon.latitude.toFixed(4)}°. لا توجد توقعات أو دلالات للحظ.`;drawPreviews(current);}catch(error){current=null;$("posterAll").disabled=true;$("posterStatus").textContent=error.message;$("posterGrid").innerHTML="";}}
+function baseCanvas(type,d){
+ const c=document.createElement("canvas");c.width=1600;c.height=1600;const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,1600,1600);g.addColorStop(0,"#071633");g.addColorStop(1,"#0B2A5B");x.fillStyle=g;x.fillRect(0,0,1600,1600);
+ for(let i=0;i<210;i++){x.globalAlpha=.25+(i%5)*.12;x.fillStyle=i%7===0?GOLD:"#e9f0ff";x.beginPath();x.arc((i*193)%1550+25,(i*317)%1540+20,i%9===0?3:1.5,0,Math.PI*2);x.fill();}x.globalAlpha=1;
+ x.strokeStyle=GOLD;x.lineWidth=8;x.strokeRect(35,35,1530,1530);x.lineWidth=2;x.strokeRect(52,52,1496,1496);
+ x.save();x.strokeStyle="rgba(212,175,55,.48)";x.lineWidth=5;x.beginPath();x.arc(800,420,330,0,Math.PI*2);x.stroke();x.lineWidth=2;x.beginPath();x.arc(800,420,300,0,Math.PI*2);x.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6-Math.PI/2;x.beginPath();x.moveTo(800+Math.cos(a)*300,420+Math.sin(a)*300);x.lineTo(800+Math.cos(a)*330,420+Math.sin(a)*330);x.stroke();}x.restore();
+ // Crescent in upper corner.
+ x.save();x.fillStyle=GOLD;x.beginPath();x.arc(1370,180,72,0,Math.PI*2);x.fill();x.globalCompositeOperation="destination-out";x.beginPath();x.arc(1405,150,68,0,Math.PI*2);x.fill();x.restore();
+ text(x,"عالم الفلك يحيى عبدالله",800,1480,40,"#071633");
+ roundRect(x,140,1425,1320,100,GOLD,GOLD);
+ text(x,"عالم الفلك يحيى عبدالله",800,1475,42,"#071633","center","bold");
+ roundRect(x,140,150,1320,86,RED,RED);text(x,formatArabicDate(d.iso),800,194,38,WHITE,"center","bold");
+ text(x,TITLES[TYPES.indexOf(type)],800,300,54,GOLD,"center","bold");
+ return {canvas:c,ctx:x};
+}
+function cover(d){
+ const {canvas:c,ctx:x}=baseCanvas("cover",d),s=d.moon.sign;
+ text(x,"المنزلة القمرية",800,390,54,GOLD,"center","bold");
+ text(x,`منزلة ${d.moon.manzilaNumber} · ${d.moon.manzila}`,800,520,48,WHITE,"center","bold");
+ text(x,`القمر في برج ${s.name}`,800,600,44,GOLD);
+ text(x,s.symbol,800,870,250,GOLD,"center","bold");
+ text(x,`رمز البرج: ${s.art}`,800,1030,32,WHITE);
+ text(x,"حساب فلكي عند الساعة 12:00 بتوقيت Africa/Lagos",800,1130,28,WHITE);
+ text(x,`خط الطول الكسوفي: ${d.moon.longitude.toFixed(4)}°`,800,1200,30,GOLD);
+ return c;
+}
+function horoscope(d){
+ const {canvas:c,ctx:x}=baseCanvas("horoscope",d);
+ text(x,`القمر في برج ${d.moon.sign.name}`,800,380,38,GOLD);
+ const rows=horoscopeForMoon(d.moon.signIndex,SIGNS);
+ rows.forEach((r,i)=>{const y=445+i*77;roundRect(x,105,y-30,1390,68,"rgba(9,34,75,.88)");text(x,`${r.symbol}  ${r.name}: ${r.text}`,800,y+3,27,WHITE);});
+ text(x,"محتوى تراثي/ترفيهي وليس تنبؤاً علمياً أو أساساً لاتخاذ القرار",800,1390,22,GOLD);
+ return c;
+}
+function medical(d){
+ const {canvas:c,ctx:x}=baseCanvas("medical",d),m=MEDICAL[d.moon.signIndex];
+ text(x,`القمر في برج ${d.moon.sign.name}`,800,380,38,GOLD);
+ const cards=[["الحالة الجسدية",medicalBodyTemplate(m.body)],["الغذاء",m.food],["الطب والعلاج والتجميل",m.treatment],["النشاط البدني",m.activity],["نقطة الضغط",m.point]];
+ cards.forEach(([title,body],i)=>{const y=455+i*174;roundRect(x,130,y,1340,148,"rgba(9,34,75,.9)");text(x,title,800,y+35,32,GOLD,"center","bold");wrapped(x,body,800,y+91,1250,27,38,WHITE,2);});
+ text(x,MEDICAL_NOTE,800,1370,20,GOLD);
+ return c;
+}
+function manzila(d){
+ const {canvas:c,ctx:x}=baseCanvas("manzila",d),m=MANAZIL[d.moon.manzilaIndex];
+ text(x,`منزلة ${m.number} · ${m.name}`,800,385,46,GOLD);
+ text(x,`القمر في برج ${d.moon.sign.name}`,800,435,32,WHITE);
+ roundRect(x,90,500,690,790,"rgba(9,34,75,.92)",GREEN);roundRect(x,820,500,690,790,"rgba(9,34,75,.92)",RED);
+ text(x,"مناسب · في الموروث",435,550,34,GREEN,"center","bold");text(x,"غير موفقة · في الموروث",1165,550,34,"#f28a8a","center","bold");
+ m.suitable.forEach((v,i)=>{text(x,"✓  "+v,435,635+i*98,25,WHITE);});
+ m.unsuitable.forEach((v,i)=>{text(x,"✕  "+v,1165,635+i*98,25,WHITE);});
+ text(x,MANAZIL_NOTE,800,1350,21,GOLD);
+ return c;
+}
+function dua(d){
+ const {canvas:c,ctx:x}=baseCanvas("dua",d),item=DUA[d.moon.manzilaIndex];
+ x.save();x.strokeStyle=GOLD;x.lineWidth=8;x.beginPath();x.moveTo(310,1350);x.lineTo(310,640);x.quadraticCurveTo(310,460,800,460);x.quadraticCurveTo(1290,460,1290,640);x.lineTo(1290,1350);x.stroke();x.restore();
+ text(x,`دعاء منزلة ${item.manzila}`,800,390,44,GOLD);
+ text(x,`القمر في برج ${d.moon.sign.name}`,800,475,30,WHITE);
+ text(x,"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",800,625,36,GOLD);
+ text(x,item.dua.split("\n")[1],800,735,34,WHITE);
+ wrapped(x,item.dua.split("\n")[2],800,840,1040,37,66,WHITE,6);
+ text(x,"آمين يا رب العالمين",800,1260,38,GOLD);
+ text(x,"دعاء إنشائي للمراجعة؛ ليس آية أو حديثاً منقولاً",800,1360,22,GOLD);
+ return c;
+}
+function renderAll(d){return [cover(d),horoscope(d),medical(d),manzila(d),dua(d)];}
+function drawPreviews(d){
+ canvases=renderAll(d);const grid=$("posterGrid");grid.replaceChildren();
+ const labels=["الغلاف","التوقعات اليومية","النصائح الطبية","المنزلة","الدعاء"];
+ canvases.forEach((canvas,i)=>{const card=document.createElement("article");card.className="poster-card";const h=document.createElement("h3");h.textContent=`${i} · ${labels[i]}`;const preview=document.createElement("div");preview.className="poster-preview";canvas.className="poster-rendered";canvas.setAttribute("aria-label",labels[i]);preview.append(canvas);const button=document.createElement("button");button.className="btn poster-download";button.type="button";button.dataset.poster=String(i);button.textContent="تنزيل PNG 1600×1600";card.append(h,preview,button);grid.append(card);});
+ $("posterAll").disabled=false;
+}
+async function download(index){const blob=await new Promise(resolve=>canvases[index].toBlob(resolve,"image/png"));if(!blob)throw new Error("تعذر إنشاء صورة PNG.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`ASTRO-lunar-poster-${index}-${current.iso}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function generate(){try{const iso=$("posterDate").value;const moon=calculateMoon(iso);current={iso,moon};$("posterStatus").textContent=`خط الطول الكسوفي المحسوب: ${moon.longitude.toFixed(4)}° · البرج: ${moon.sign.name} · المنزلة: ${moon.manzilaNumber} ${moon.manzila}. الساعة 12:00 Africa/Lagos (WAT).`;drawPreviews(current);}catch(error){current=null;canvases=[];$("posterAll").disabled=true;$("posterStatus").textContent=error.message;$("posterGrid").replaceChildren();}}
 $("posterGenerate").addEventListener("click",generate);
-$("posterGrid").addEventListener("click",event=>{const button=event.target.closest("[data-poster]");if(button)download(button.dataset.poster).catch(error=>$("posterStatus").textContent=error.message);});
-$("posterAll").addEventListener("click",async()=>{if(!current)return;for(const [type] of TYPES){await download(type);await new Promise(resolve=>setTimeout(resolve,500));}});
+$("posterGrid").addEventListener("click",event=>{const b=event.target.closest("[data-poster]");if(b)download(Number(b.dataset.poster)).catch(e=>$("posterStatus").textContent=e.message);});
+$("posterAll").addEventListener("click",async()=>{if(!current)return;for(let i=0;i<5;i++){await download(i);await new Promise(r=>setTimeout(r,350));}});
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Lagos",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());$("posterDate").value=today;generate();
