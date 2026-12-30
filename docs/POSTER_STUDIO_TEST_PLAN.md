@@ -1,12 +1,26 @@
 # Poster studio regression checklist
 
-1. Open the Daily lunar mansion poster section.
-2. Select 2027-01-01 and generate.
-3. Confirm the displayed longitude comes from Astronomy Engine at 12:00 WAT; do not force the illustrative 218.6-degree sample.
-4. Confirm the calculated sign and mansion labels follow the equal-arc formulas.
-5. Confirm exactly five square previews render in the requested order.
-6. Download each poster and confirm the PNG dimensions are 1600 × 1600.
-7. Use Download all and confirm five separate PNG files are offered by the browser.
-8. Repeat with Moon positions in each of the twelve zodiac signs to verify horoscope house rotation.
+## Automated verification
 
-The repository's automated quality workflow validates syntax, data boundaries, rotation, completeness, API regression tests, and D1 migrations. A browser-based visual screenshot remains a manual visual QA step.
+The GitHub Actions quality workflow runs JavaScript syntax checks, strict CSP checks, Node regression tests, API tests, and disposable SQLite migration checks. Poster regression tests cover:
+
+- All 12 tropical 30-degree sign boundaries.
+- All 28 equal-arc mansion boundaries, including floating-point edge cases.
+- Lagos noon conversion (12:00 Africa/Lagos = 11:00 UTC), leap dates, invalid dates, and timezone-safe default date.
+- Ephemeris result validation and 12-sign horoscope-house rotation.
+- Completeness and structure of all 12 sign records, 12 wellness records, 28 mansion records, and 28 original dua records.
+
+## Manual browser verification
+
+1. Open the Daily Lunar Mansion Poster Studio.
+2. Select 2027-01-01 and generate.
+3. Confirm the calculation uses Astronomy Engine's geocentric ecliptic coordinates at 12:00 Africa/Lagos (11:00 UTC).
+4. Compare the displayed result with an independent ephemeris. Expect a value near 210.4° at 11:00 UTC, Scorpio (العقرب), and equal-arc sector 17 (الإكليل); never hard-code the illustrative 218.6° sample.
+5. Confirm the sign follows 30-degree tropical sectors and the mansion label follows the exact equal-arc formula `floor(L / (360 / 28))`. The named 28 traditional manazil are star-associated historical stations; these equal-arc sectors are not measured stellar boundaries.
+6. Confirm exactly five square previews render in the requested order and Arabic text is shaped and readable on desktop and mobile.
+7. Download each poster individually and confirm every PNG is 1600 × 1600 pixels.
+8. Use Download all, open the ZIP archive, and confirm it contains exactly five valid PNG files with the expected names and dimensions.
+9. Repeat with Moon positions in each of the twelve zodiac signs to verify horoscope-house rotation.
+10. Confirm the wellness and mansion posters retain their historical/editorial disclaimers and that no content suggests delaying necessary medical care.
+
+A real-browser screenshot and production Pages deployment confirmation remain manual release checks.
