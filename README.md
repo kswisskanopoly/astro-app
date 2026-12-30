@@ -27,6 +27,9 @@ A feature is available only when implemented and verified. Planned sections are 
 - Customer support entry points and a structured zodiac question handoff to WhatsApp. The website handoff opens WhatsApp; the webhook bot can provide predefined zodiac explanations when its Cloud API configuration is active. No birth date is added to the prefilled message automatically.
 - External same-origin styles: `styles.css` for the main site and `covers.css` for the Zodiac gallery. The gallery loads the Amiri typeface from Google Fonts.
 - External same-origin interactions: `app.js`.
+- **ASTRO Personal Insights**: `numerology.html` provides a private personal dashboard, Pythagorean name-number chart, Life Path/Birth Day/Attitude calculations, Personal Year/Month/Day calendar, and optional side-by-side number comparison. Calculations run in the browser; saving a profile is opt-in and uses this device's local storage only. No birth details are sent to the API.
+- Calculation conventions are documented in the module. Automated independent arithmetic cross-checks, known test fixtures, leap-year/date validation, calendar and comparison tests run through `node --test tests/personal-insights.test.mjs` and the dedicated GitHub Actions workflow. Numerology interpretations are labelled as cultural/spiritual reflection, not scientifically validated findings.
+
 - Restricted operations dashboard shell: `admin.html` with `admin.js`; API access still requires the configured administrator token.
 - Strict Content Security Policy: scripts and application styles load from the same origin; the Zodiac gallery additionally permits only the required Google Fonts stylesheet and font origins. No inline JavaScript or CSS is required. Geolocation is permitted for this origin only.
 - No build command is required.
