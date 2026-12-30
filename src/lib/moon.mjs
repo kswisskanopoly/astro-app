@@ -16,7 +16,8 @@ export function normalizeLongitude(value) {
 export function classifyLongitude(longitude) {
   const L = normalizeLongitude(longitude);
   const signIndex = Math.floor(L / 30);
-  const manzilaIndex = Math.min(27, Math.floor(L / (360 / 28)));
+  const boundaryTolerance = Number.EPSILON * Math.max(1, L) * 2;
+  const manzilaIndex = Math.min(27, Math.floor((L + boundaryTolerance) / (360 / 28)));
   return {
     longitude: L,
     signIndex,
