@@ -17,7 +17,7 @@ test("public pages keep scripts and styles external under the strict CSP", async
   assert.match(headers, /frame-ancestors 'none'/);
   assert.match(headers, /font-src 'self' data: https:\/\/fonts\.gstatic\.com/);
   const covers = await read("covers.html");
-  assert.match(covers, /href="\/covers\.css"/);
+  assert.match(covers, /href="covers\.css"/);
   assert.doesNotMatch(covers, /<style\b/i);
   const coversCss = await read("covers.css");
   assert.doesNotMatch(coversCss, /\\n@media/, "stylesheet must contain real line breaks");
