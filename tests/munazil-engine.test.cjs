@@ -39,3 +39,5 @@ test("category filters retain the matching record type",()=>{
  assert.deepEqual(search(records,"10-2",4).ids,[]);
  assert.equal(search(records,"الدعاء",4).ids.length,28);
 });
+
+// Regression coverage includes the requested Arabic and romanized search aliases.
