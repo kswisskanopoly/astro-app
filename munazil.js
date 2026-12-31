@@ -406,25 +406,23 @@ const root=document.getElementById("munazil-app");
 if(root){
  let lang=localStorage.getItem("astro-munazil-language");
  if(!["ar","en","ha"].includes(lang))lang="ar";
- let filter=0, selected=1, query="";
+ let filter=0, selected=1, query="", preservedImages=null;
  const t=()=>I18N[lang], name=r=>lang==="ar"?r.name_ar:lang==="ha"?r.name_ha:r.name_en;
- const minutes=s=>/^([01]\\d|2[0-3]):[0-5]\\d$/.test(s||"")?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
+ const minutes=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s||"")?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
  const allTimesValid=()=>MUNAZIL.every(r=>minutes(r.entry)!==null&&minutes(r.exit)!==null);
  function setLanguage(v){
-  const existing=document.getElementById("mz-images");
-  const preserved=existing;
+  preservedImages=document.getElementById("mz-images");
+  if(preservedImages)preservedImages.remove();
   lang=v;localStorage.setItem("astro-munazil-language",v);render();
-  const replacement=document.getElementById("mz-images");
-  if(preserved&&replacement){replacement.replaceWith(preserved);preserved.querySelectorAll("article").forEach((card,i)=>{const h=card.querySelector("h4");if(h)h.textContent=(i+1)+". "+t()[TYPES[i+1]];});}
  }
  function match(r){
   const q=query.trim().toLocaleLowerCase();
   if(!q)return true;
   const typeMatch=q==="الدعاء"||q==="dua"||q==="addu'a"||q==="4"?4:q==="التوقعات اليومية"||q==="daily"?1:q==="النصائح الطبية"||q==="medical"?2:q==="المنزلة القمرية"||q==="lunar station"?3:0;
   if(typeMatch)return filter===0||filter===typeMatch ? true : false;
-  const pair=q.match(/^(\\d{1,2})[-/](\\d)$/);
+  const pair=q.match(/^(\d{1,2})[-/](\d)$/);
   if(pair)return r.id===Number(pair[1])&&(filter===0||filter===Number(pair[2]));
-  if(/^\\d{1,2}$/.test(q))return r.id===Number(q);
+  if(/^\d{1,2}$/.test(q))return r.id===Number(q);
   return [r.name_ar,r.name_en,r.name_ha].some(n=>n.toLocaleLowerCase().includes(q))||(r.id===10&&["al-jabha","al-jabhah"].includes(q));
  }
  function durationMinutes(a,b){return (b-a+1440)%1440;}
@@ -462,7 +460,12 @@ if(root){
   root.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=Number(b.dataset.filter);render();}));
   document.getElementById("mz-print-one").addEventListener("click",()=>printRecords([MUNAZIL.find(r=>r.id===selected)]));
   document.getElementById("mz-print-all").addEventListener("click",()=>printRecords(MUNAZIL));
-  updateDetection();renderGrid();renderDetail();
+  updateDetection();renderGrid();
+  if(preservedImages){
+   const target=document.getElementById("mz-images");
+   if(target){target.replaceWith(preservedImages);preservedImages.querySelectorAll("article").forEach((card,i)=>{const h=card.querySelector("h4");if(h)h.textContent=(i+1)+". "+t()[TYPES[i+1]];});}
+   preservedImages=null;
+  }else renderDetail();
  }
  function updateDetection(){
   const d=detect(),el=id=>document.getElementById(id);if(!el("mz-current-name"))return;
@@ -481,7 +484,9 @@ if(root){
  function renderDetail(){
   const r=MUNAZIL.find(x=>x.id===selected),d=t();if(!r)return;
   document.getElementById("mz-selected").textContent=String(r.id).padStart(2,"0")+" · "+name(r);
-  document.getElementById("mz-images").innerHTML=[1,2,3,4].map(k=>`<article><h4>${k}. ${d[TYPES[k]]}</h4><img loading="lazy" src="${imagePath(r,k)}" alt="${safeText(name(r))} — ${d[TYPES[k]]}" onerror="this.replaceWith(Object.assign(document.createElement('p'),{textContent:'${d.missingImage}: '+this.getAttribute('src')}))"><small>${r.entry||"—"} – ${r.exit||"—"}</small></article>`).join("");
+  const images=document.getElementById("mz-images");
+  images.innerHTML=[1,2,3,4].map(k=>`<article><h4>${k}. ${d[TYPES[k]]}</h4><img loading="lazy" src="${imagePath(r,k)}" alt="${safeText(name(r))} — ${d[TYPES[k]]}"><small>${r.entry||"—"} – ${r.exit||"—"}</small></article>`).join("");
+  images.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{const note=document.createElement("p");note.textContent=t().missingImage+": "+img.getAttribute("src");img.replaceWith(note);},{once:true}));
  }
  function printRecords(rows){
   const d=t(),html=rows.flatMap(r=>[1,2,3,4].map(k=>`<article><h2>${String(r.id).padStart(2,"0")} · ${safeText(name(r))}</h2><h3>${k}. ${d[TYPES[k]]}</h3><img src="${imagePath(r,k)}"><p>${d.entry}: ${r.entry||"—"} · ${d.exit}: ${r.exit||"—"}</p></article>`)).join("");
