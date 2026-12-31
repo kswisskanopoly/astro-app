@@ -1,6 +1,6 @@
 /* ASTRO Munazil clock-only engine. No calendar date/month/year operations. */
 (function(root){
- const parse=s=>/^([01]\\d|2[0-3]):[0-5]\\d$/.test(s||"")?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
+ const parse=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s||"")?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
  const format=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
  function derive(records,nowMinutes){
   if(!Array.isArray(records)||records.length!==28||records.some((r,i)=>r.id!==i+1||parse(r.entry)===null))return null;
