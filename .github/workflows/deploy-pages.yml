@@ -40,6 +40,9 @@ jobs:
           done
           test -f _site/index.html
           test -f _site/numerology.html
+          test -f _site/styles.css
+          test -f _site/personal-insights.css
+          test -f _site/js/personal-insights-page.mjs
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
