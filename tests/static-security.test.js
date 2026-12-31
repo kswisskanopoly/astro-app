@@ -76,7 +76,7 @@ test("zodiac guide includes all twelve signs, ruling planets and a local date cl
   assert.match(app, /function identifyZodiac/);
   assert.match(app, /Ruling planet:/);
   assert.match(app, /use\\.setAttribute\\("href","zodiac-art\\.svg#"/);
-  assert.match(app, /coverLink\\.href="covers\\.html#"/);
+  assert.ok(app.includes('coverLink.href="covers.html#'));
   assert.doesNotMatch(app, /(?:href|src)=?["`]\\/(?:zodiac-art\\.svg|covers\\.html)/);
   assert.match(app, /wa\.me\/2349033030292/);
   assert.match(html, /WhatsApp zodiac helper uses predefined reference explanations/);
