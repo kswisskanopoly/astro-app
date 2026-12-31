@@ -32,12 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          find . -maxdepth 1 -type f \\
-            \\( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.mjs' \\
-            -o -name '*.svg' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' \\
-            -o -name '*.webp' -o -name '*.ico' -o -name '*.webmanifest' \\
-            -o -name 'manifest.json' -o -name 'robots.txt' \\) \\
-            -exec cp {} _site/ \\;
+          find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.mjs' -o -name '*.svg' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' -o -name '*.ico' -o -name '*.webmanifest' -o -name 'manifest.json' -o -name 'robots.txt' \) -exec cp {} _site/ \;
           for directory in js src vendor assets images fonts media; do
             if [ -d "$directory" ]; then
               cp -R "$directory" _site/
