@@ -23,16 +23,7 @@ if(root){
   if(preservedImages)preservedImages.remove();
   lang=v;localStorage.setItem("astro-munazil-language",v);render();
  }
- function match(r){
-  const q=query.trim().toLocaleLowerCase();
-  if(!q)return true;
-  const typeMatch=q==="الدعاء"||q==="dua"||q==="addu'a"?4:q==="التوقعات اليومية"||q==="daily"?1:q==="النصائح الطبية"||q==="medical"?2:q==="المنزلة القمرية"||q==="lunar station"?3:0;
-  if(typeMatch)return filter===0||filter===typeMatch ? true : false;
-  const pair=q.match(/^(\d{1,2})[-/](\d)$/);
-  if(pair)return r.id===Number(pair[1])&&(filter===0||filter===Number(pair[2]));
-  if(/^\d{1,2}$/.test(q))return r.id===Number(q);
-  return [r.name_ar,r.name_en,r.name_ha].some(n=>n.toLocaleLowerCase().includes(q))||(r.id===10&&["al-jabha","al-jabhah"].includes(q));
- }
+ function match(r){const result=window.ASTRO_MUNAZIL_ENGINE.search(MUNAZIL,query,filter);return result.ids.includes(r.id);}
  function detect(){
   if(!allTimesValid()||!window.ASTRO_MUNAZIL_ENGINE)return null;
   const now=new Date(),clock=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
@@ -55,14 +46,13 @@ if(root){
    <section class="munazil-detail" id="mz-detail"><h3>${d.selected}: <span id="mz-selected"></span></h3><div class="munazil-detail-grid" id="mz-images"></div><div class="munazil-actions"><button type="button" id="mz-print-one">${d.printOne}</button><button type="button" id="mz-print-all">${d.printAll}</button></div></section>`;
   document.getElementById("mz-lang").addEventListener("change",e=>setLanguage(e.target.value));
   document.getElementById("mz-search").addEventListener("input",e=>{
-   query=e.target.value;const q=query.trim().toLowerCase(),pair=q.match(/^(\d{1,2})[-/](\d)$/);
-   if(pair&&Number(pair[1])>=1&&Number(pair[1])<=28&&Number(pair[2])>=1&&Number(pair[2])<=4){selected=Number(pair[1]);focusedType=Number(pair[2]);renderDetail();}
-   else if(/^\d{1,2}$/.test(q)){selected=Number(q);if(selected>=1&&selected<=28){focusedType=0;renderDetail();}}
-   else if(["الدعاء","dua","addu'a"].includes(q)){focusedType=4;renderDetail();}
-   else {const exact=MUNAZIL.find(r=>[r.name_ar,r.name_en,r.name_ha].some(n=>n.toLowerCase()===q)||(r.id===10&&["al-jabha","al-jabhah"].includes(q)));if(exact){selected=exact.id;focusedType=0;renderDetail();}else focusedType=0;}
+   query=e.target.value;const result=window.ASTRO_MUNAZIL_ENGINE.search(MUNAZIL,query,filter);
+   focusedType=result.focusType;
+   if(result.ids.length===1){selected=result.ids[0];renderDetail();}
+   else if(result.focusType)renderDetail();
    renderGrid();
   });
-  root.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=Number(b.dataset.filter);render();}));
+  root.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=Number(b.dataset.filter);focusedType=filter;render();}));
   document.getElementById("mz-print-one").addEventListener("click",()=>printRecords([MUNAZIL.find(r=>r.id===selected)]));
   document.getElementById("mz-print-all").addEventListener("click",()=>printRecords(MUNAZIL));
   updateDetection();renderGrid();
