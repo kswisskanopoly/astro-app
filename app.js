@@ -32,31 +32,6 @@ addItems("stations",stations,(s,i)=>String(i+1).padStart(2,"0")+" · "+s);
 addItems("months",months,s=>s);
 addItems("letters",letters,s=>s+" ");
 
-document.getElementById("feedbackForm")?.addEventListener("submit",async event=>{
-  event.preventDefault();
-  const form=event.currentTarget;
-  if(form.dataset.submitting==="true")return;
-  const status=document.getElementById("feedbackStatus");
-  const submitButton=form.querySelector('button[type="submit"]');
-  const data=Object.fromEntries(new FormData(form).entries());
-  form.dataset.submitting="true";
-  if(submitButton)submitButton.disabled=true;
-  form.setAttribute("aria-busy","true");
-  status.textContent="Sending…";
-  try{
-    const response=await fetch("/api/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-    const result=await response.json();
-    if(!response.ok)throw new Error(result.error||"Feedback could not be sent.");
-    status.textContent="Thank you. Your feedback has been received.";
-    form.reset();
-  }catch(error){
-    status.textContent=error.message==="Failed to fetch"?"Feedback service is not connected yet. Please try again later.":error.message;
-  }finally{
-    delete form.dataset.submitting;
-    form.removeAttribute("aria-busy");
-    if(submitButton)submitButton.disabled=false;
-  }
-});
 
 
 const zodiacSigns=[
