@@ -7,30 +7,30 @@ const read = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("public pages keep scripts and styles external under the strict CSP", async () => {
   for (const page of ["index.html", "privacy.html", "admin.html", "covers.html", "numerology.html"]) {
     const html = await read(page);
-    assert.doesNotMatch(html, /<style\\b/i, page + " must not contain inline style blocks");
-    assert.doesNotMatch(html, /\\sstyle\\s*=/i, page + " must not contain inline style attributes");
-    assert.doesNotMatch(html, /<script\\b[^>]*>[^<]+/i, page + " must not contain inline scripts");
+    assert.doesNotMatch(html, /<style\b/i, page + " must not contain inline style blocks");
+    assert.doesNotMatch(html, /\sstyle\s*=/i, page + " must not contain inline style attributes");
+    assert.doesNotMatch(html, /<script\b[^>]*>[^<]+/i, page + " must not contain inline scripts");
   }
   const headers = await read("_headers");
   assert.match(headers, /script-src 'self'/);
   assert.match(headers, /style-src 'self'/);
   assert.match(headers, /frame-ancestors 'none'/);
-  assert.match(headers, /font-src 'self' data: https:\\/\\/fonts\\.gstatic\\.com/);
+  assert.match(headers, /font-src 'self' data: https:\/\/fonts\.gstatic\.com/);
   const covers = await read("covers.html");
-  assert.match(covers, /href="covers\\.css"/);
-  assert.doesNotMatch(covers, /<style\\b/i);
+  assert.match(covers, /href="covers\.css"/);
+  assert.doesNotMatch(covers, /<style\b/i);
   const coversCss = await read("covers.css");
-  assert.doesNotMatch(coversCss, /\\\\n@media/, "stylesheet must contain real line breaks");
+  assert.doesNotMatch(coversCss, /\\n@media/, "stylesheet must contain real line breaks");
 });
 
 test("admin dashboard avoids unsafe HTML sinks and persistent browser token storage", async () => {
   const admin = await read("admin.js");
   const app = await read("app.js");
-  assert.doesNotMatch(app, /\\.innerHTML\\b|\\.outerHTML\\b|insertAdjacentHTML|document\\.write/);
-  assert.doesNotMatch(admin, /\\.innerHTML\\b/);
-  assert.doesNotMatch(admin, /(?:localStorage|sessionStorage)\\s*\\./);
+  assert.doesNotMatch(app, /\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write/);
+  assert.doesNotMatch(admin, /\.innerHTML\b/);
+  assert.doesNotMatch(admin, /(?:localStorage|sessionStorage)\s*\./);
   assert.match(admin, /textContent/);
-  assert.match(admin, /cache:\\s*"no-store"/);
+  assert.match(admin, /cache:\s*"no-store"/);
 });
 
 test("Arabic letter reference declares its language and direction", async () => {
@@ -45,18 +45,18 @@ test("location-aware planetary hours and separate Choghadiya calculators are pre
   assert.match(html, /id="choghadiya"/);
   assert.match(html, /id="planetaryLocationStatus"/);
   assert.match(html, /id="choghadiyaList"/);
-  assert.match(app, /navigator\\.geolocation/);
-  assert.match(app, /permission\\.state==="granted"\\)requestPlanetaryLocation\\(\\)/);
-  assert.doesNotMatch(app, /permission\\.state==="prompt"\\)requestPlanetaryLocation\\(\\)/);
+  assert.match(app, /navigator\.geolocation/);
+  assert.match(app, /permission\.state==="granted"\)requestPlanetaryLocation\(\)/);
+  assert.doesNotMatch(app, /permission\.state==="prompt"\)requestPlanetaryLocation\(\)/);
   assert.match(app, /function renderChoghadiya/);
   assert.match(app, /CHOGHADIYA_DAY/);
   assert.match(app, /CHOGHADIYA_NIGHT/);
-  assert.match(app, /Intl\\.DateTimeFormat/);
+  assert.match(app, /Intl\.DateTimeFormat/);
   assert.match(app, /timeZone:zone/);
   assert.doesNotMatch(html, /id="worldClockGrid"/);
-  assert.match(app, /ha:\\{/);
-  assert.match(app, /ar:\\{/);
-  assert.match(app, /fr:\\{/);
+  assert.match(app, /ha:\{/);
+  assert.match(app, /ar:\{/);
+  assert.match(app, /fr:\{/);
 });
 test("lead capture endpoint remains documented as requiring abuse controls", async () => {
   const readme = await read("README.md");
@@ -75,7 +75,7 @@ test("zodiac guide includes all twelve signs, ruling planets and a local date cl
   }
   assert.match(app, /function identifyZodiac/);
   assert.match(app, /Ruling planet:/);
-  assert.match(app, /wa\\.me\\/2349033030292/);
+  assert.match(app, /wa\.me\/2349033030292/);
   assert.match(html, /WhatsApp zodiac helper uses predefined reference explanations/);
 });
 
@@ -93,12 +93,13 @@ test("GitHub Pages feedback accurately directs visitors to WhatsApp", async () =
   assert.doesNotMatch(html, /<form[^>]*id="feedbackForm"/);
 });
 
+
 test("Personal Insights uses external assets compatible with the strict CSP", async () => {
   const html = await read("numerology.html");
   assert.ok(html.includes('href="personal-insights.css"'));
   assert.ok(html.includes('src="js/personal-insights-page.mjs"'));
-  assert.doesNotMatch(html, /<style\\b|\\sstyle\\s*=/i);
-  assert.doesNotMatch(html, /<script\\b[^>]*>[^<]+/i);
+  assert.doesNotMatch(html, /<style\b|\sstyle\s*=/i);
+  assert.doesNotMatch(html, /<script\b[^>]*>[^<]+/i);
   const pageScript = await read("js/personal-insights-page.mjs");
   assert.match(pageScript, /No vowel letters/);
   assert.match(pageScript, /No consonant letters/);
