@@ -29,8 +29,15 @@
    stationLabel.append(station);typeLabel.append(type);controls.append(stationLabel,typeLabel,assign);meta.append(name,size,controls);card.append(img,meta);host.append(card);
   });
  }
- function assignItem(item,station,type,index){
+ async function toJpegBlob(file){
+  const bitmap=await createImageBitmap(file);
+  const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;
+  const context=canvas.getContext("2d");context.drawImage(bitmap,0,0);bitmap.close?.();
+  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("JPEG conversion failed")),"image/jpeg",0.94));
+ }
+ async function assignItem(item,station,type,index){
   if(!item.file.type.startsWith("image/")){alert("This file is not recognized as an image.");return;}
+  try{item.jpegBlob=await toJpegBlob(item.file);}catch(error){alert("Could not convert "+item.file.name+" to JPEG: "+error.message);return;}
   const target=filename(station,type),existing=slots.get(target);
   if(existing){
    $("duplicate-message").textContent=target+" already has an image ("+existing.file.name+"). Replace it with "+item.file.name+"?";
@@ -68,7 +75,7 @@
   const button=$("export-zip");button.disabled=true;$("export-status").textContent="Building ZIP locally…";
   try{
    const zip=new JSZip(),folder=zip.folder("munazil");
-   for(const name of allNames()){const item=slots.get(name);folder.file(name,item.file,{binary:true});}
+   for(const name of allNames()){const item=slots.get(name);folder.file(name,item.jpegBlob,{binary:true});}
    const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:6}});
    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ASTRO-28-Munazil-112-images.zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
    $("export-status").textContent="ZIP created with all 112 exact filenames inside munazil/. Extract the ZIP contents into the repository's munazil/ folder.";
