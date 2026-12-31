@@ -19,8 +19,12 @@ export const NUMBER_THEMES = Object.freeze({
 });
 
 export function reduceNumber(input, preserveMaster = true) {
-  let value = Math.abs(Number(input));
-  if (!Number.isSafeInteger(value)) throw new TypeError("Expected a non-negative safe integer.");
+  let value = typeof input === "number"
+    ? input
+    : (typeof input === "string" && /^\d+$/.test(input) ? Number(input) : NaN);
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new TypeError("Expected a non-negative safe integer.");
+  }
   while (value > 9 && !(preserveMaster && MASTER_NUMBERS.includes(value))) {
     value = String(value).split("").reduce((sum, digit) => sum + Number(digit), 0);
   }

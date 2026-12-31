@@ -29,6 +29,13 @@ test("master-number and ordinary reductions", () => {
   assert.equal(reduceNumber(29, false), 2);
 });
 
+test("number reduction rejects negative and malformed inputs", () => {
+  for (const value of [-1, -29, 1.5, NaN, Infinity, "", " ", "-5", "1.5", null, undefined]) {
+    assert.throws(() => reduceNumber(value), TypeError);
+  }
+  assert.equal(reduceNumber("00029"), 11);
+});
+
 test("strict ISO birth-date validation", () => {
   assert.equal(parseISODate("2000-02-29").day, 29);
   assert.equal(parseISODate("1900-02-29"), null);
