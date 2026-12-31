@@ -25,7 +25,7 @@
    const type=document.createElement("select");type.setAttribute("aria-label","Image type for "+item.file.name);
    [["1","1 · Daily predictions"],["2","2 · Medical advice"],["3","3 · Lunar station"],["4","4 · Supplication"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;type.append(o);});
    const assign=document.createElement("button");assign.type="button";assign.className="assign-btn";assign.textContent="Assign exact filename";
-   assign.addEventListener("click",()=>assignItem(item,Number(station.value),Number(type.value),index));
+   assign.addEventListener("click",()=>assignItem(item,Number(station.value),Number(type.value)));
    stationLabel.append(station);typeLabel.append(type);controls.append(stationLabel,typeLabel,assign);meta.append(name,size,controls);card.append(img,meta);host.append(card);
   });
  }
@@ -35,7 +35,7 @@
   const context=canvas.getContext("2d");context.drawImage(bitmap,0,0);bitmap.close?.();
   return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("JPEG conversion failed")),"image/jpeg",0.94));
  }
- async function assignItem(item,station,type,index){
+ async function assignItem(item,station,type){
   if(!item.file.type.startsWith("image/")){alert("This file is not recognized as an image.");return;}
   try{item.jpegBlob=await toJpegBlob(item.file);}catch(error){alert("Could not convert "+item.file.name+" to JPEG: "+error.message);return;}
   const target=filename(station,type),existing=slots.get(target);
@@ -46,7 +46,7 @@
    $("cancel-replace").onclick=()=>{$("duplicate-dialog").hidden=true;};
    return;
   }
-  slots.set(target,item);finishAssignment(index);refresh();
+  slots.set(target,item);finishAssignment(item);refresh();
  }
  function finishAssignment(item){
   const index=currentBatch.indexOf(item);if(index>=0){currentBatch.splice(index,1);URL.revokeObjectURL(item.url);}renderBatch();
