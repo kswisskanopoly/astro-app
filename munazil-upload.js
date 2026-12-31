@@ -13,7 +13,7 @@
   if(!currentBatch.length){host.textContent="No unassigned images in the current selection.";return;}
   currentBatch.forEach((item,index)=>{
    const card=document.createElement("article");card.className="batch-item";
-   const img=document.createElement("img");img.src=item.url;img.alt="Preview of "+item.file.name;
+   const img=document.createElement("img");img.src=item.url;img.alt="Selected image preview";
    const meta=document.createElement("div");meta.className="batch-meta";
    const name=document.createElement("strong");name.textContent=item.file.name;
    const size=document.createElement("small");size.textContent=(item.file.size/1024).toFixed(1)+" KB · "+item.file.type;
