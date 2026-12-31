@@ -8,6 +8,7 @@
 <title>ASTRO: YAHAYA ABDULLAHI</title>
 <link rel="icon" type="image/svg+xml" href="astro-mark.svg">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="munazil.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -51,6 +52,7 @@
 </section>
 <section class="section" id="zodiac"><h2>♈ Zodiac signs, symbols and ruling planets</h2><p class="lead">Browse the twelve signs of the Western tropical zodiac, their date ranges, traditional ruling planets and short cultural descriptions. These are astrological traditions, not scientific personality tests or guaranteed predictions.</p><p class="small-note">Planetary rulers follow common Western astrology: Scorpio, Aquarius and Pisces show traditional rulers and modern co-rulers.</p><div class="zodiac-grid" id="zodiacGrid" aria-label="Twelve zodiac signs"></div><div class="card zodiac-ask"><h3>Ask ASTRO about your zodiac</h3><p>Choose a sign or enter your birth date to identify the corresponding sun sign, then send your question to ASTRO customer support on WhatsApp.</p><form id="zodiacAskForm" class="form"><label>Choose your zodiac sign<select id="zodiacSign" name="sign"><option value="">Select a sign</option></select></label><label>Or identify it from your birth date<input id="zodiacBirthDate" type="date" autocomplete="bday"></label><label>Your question<textarea id="zodiacQuestion" maxlength="1200" minlength="5" required placeholder="What would you like ASTRO to explain about this sign?"></textarea></label><button class="btn" type="submit">Send question to ASTRO support</button><p class="status" id="zodiacStatus" role="status" aria-live="polite"></p></form><small>Your birth date is used in your browser to identify a sun sign. It is not added to the WhatsApp message unless you choose to include it yourself. The WhatsApp zodiac helper uses predefined reference explanations, not an AI model. Automatic replies depend on the WhatsApp Cloud API webhook being configured; this form opens your WhatsApp app.</small></div></section>
 <section class="section" id="moon"><h2 data-i18n="moonTitle">🌙 The 28 Moon Stations</h2><p class="lead" data-i18n="moonLead">The traditional manazil al-qamar divide the Moon's apparent path into 28 stations. This list is a reference, not a calculation of tonight's observed station.</p><div class="grid" id="stations"></div></section>
+<section class="section" id="munazil-app" aria-label="28 Munazil live time reference"></section>
 
 <section class="section astro-poster-section" id="daily-posters" lang="ar" dir="rtl">
 <h2>✦ مرصد القمر والملصقات الفلكية</h2>
@@ -70,4 +72,5 @@
 <script src="vendor/astronomy.browser.min.js" defer></script>
 <script type="module" src="src/poster-generator.mjs"></script>
 <script src="app.js" defer></script>
+<script src="munazil.js" defer></script>
 </body></html>
