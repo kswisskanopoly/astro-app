@@ -410,7 +410,13 @@ if(root){
  const t=()=>I18N[lang], name=r=>lang==="ar"?r.name_ar:lang==="ha"?r.name_ha:r.name_en;
  const minutes=s=>/^([01]\\d|2[0-3]):[0-5]\\d$/.test(s||"")?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
  const allTimesValid=()=>MUNAZIL.every(r=>minutes(r.entry)!==null&&minutes(r.exit)!==null);
- function setLanguage(v){lang=v;localStorage.setItem("astro-munazil-language",v);render();}
+ function setLanguage(v){
+  const existing=document.getElementById("mz-images");
+  const preserved=existing;
+  lang=v;localStorage.setItem("astro-munazil-language",v);render();
+  const replacement=document.getElementById("mz-images");
+  if(preserved&&replacement){replacement.replaceWith(preserved);preserved.querySelectorAll("article").forEach((card,i)=>{const h=card.querySelector("h4");if(h)h.textContent=(i+1)+". "+t()[TYPES[i+1]];});}
+ }
  function match(r){
   const q=query.trim().toLocaleLowerCase();
   if(!q)return true;
@@ -419,22 +425,22 @@ if(root){
   const pair=q.match(/^(\\d{1,2})[-/](\\d)$/);
   if(pair)return r.id===Number(pair[1])&&(filter===0||filter===Number(pair[2]));
   if(/^\\d{1,2}$/.test(q))return r.id===Number(q);
-  return [r.name_ar,r.name_en,r.name_ha].some(n=>n.toLocaleLowerCase().includes(q));
+  return [r.name_ar,r.name_en,r.name_ha].some(n=>n.toLocaleLowerCase().includes(q))||(r.id===10&&["al-jabha","al-jabhah"].includes(q));
  }
  function intervalFor(r,now){
   const a=minutes(r.entry),b=minutes(r.exit);if(a===null||b===null)return null;
-  const start=new Date(now);start.setHours(Math.floor(a/60),a%60,0,0);
-  if(start.getTime()>now.getTime())start.setDate(start.getDate()-1);
-  const end=new Date(start);end.setHours(Math.floor(b/60),b%60,0,0);
-  if(b<=a)end.setDate(end.getDate()+1);
-  return {start,end};
+  const startToday=new Date(now);startToday.setHours(Math.floor(a/60),a%60,0,0);
+  const endFor=start=>{const end=new Date(start);end.setHours(Math.floor(b/60),b%60,0,0);if(b<=a)end.setDate(end.getDate()+1);return end;};
+  const yesterday=new Date(startToday);yesterday.setDate(yesterday.getDate()-1);
+  const candidates=[{start:startToday,end:endFor(startToday)},{start:yesterday,end:endFor(yesterday)}];
+  return {active:candidates.find(w=>now>=w.start&&now<w.end)||null,upcoming:startToday>=now?startToday:new Date(startToday.getTime()+86400000)};
  }
  function detect(){
   if(!allTimesValid())return null;
   const now=new Date(), windows=MUNAZIL.map(r=>({r,...intervalFor(r,now)}));
-  const current=windows.find(w=>now>=w.start&&now<w.end);
-  const future=windows.map(w=>({...w,entryAt:w.start>now?w.start:new Date(w.start.getTime()+86400000)})).sort((a,b)=>a.entryAt-b.entryAt);
-  const next=future[0],prev=current?MUNAZIL[(current.r.id+26)%28]:null;
+  const current=windows.find(w=>w.active);
+  const next=windows.map(w=>({r:w.r,entryAt:w.upcoming})).sort((a,b)=>a.entryAt-b.entryAt)[0];
+  const prev=current?MUNAZIL[(current.r.id+26)%28]:null;
   return {current:current?.r||null,previous:prev,next:next?.r||null,remaining:next?next.entryAt-now:null};
  }
  function fmt(ms){if(ms==null)return t().unavailable;let s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");}
@@ -464,6 +470,7 @@ if(root){
   el("mz-current-name").textContent=d.current?name(d.current):t().unavailable;
   el("mz-prev").textContent=d.previous?name(d.previous):"—";el("mz-next").textContent=d.next?name(d.next):"—";
   el("mz-entry").textContent=d.current?.entry||"—";el("mz-exit").textContent=d.current?.exit||"—";el("mz-countdown").textContent=fmt(d.remaining);
+  if(d.current&&selected!==d.current.id){selected=d.current.id;renderGrid();renderDetail();}
  }
  function renderGrid(){
   const grid=document.getElementById("mz-grid");if(!grid)return;
