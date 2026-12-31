@@ -42,14 +42,14 @@
   if(existing){
    $("duplicate-message").textContent=target+" already has an image ("+existing.file.name+"). Replace it with "+item.file.name+"?";
    $("duplicate-dialog").hidden=false;
-   $("replace-file").onclick=()=>{slots.set(target,item);finishAssignment(index);$("duplicate-dialog").hidden=true;refresh();};
+   $("replace-file").onclick=()=>{slots.set(target,item);finishAssignment(item);$("duplicate-dialog").hidden=true;refresh();};
    $("cancel-replace").onclick=()=>{$("duplicate-dialog").hidden=true;};
    return;
   }
   slots.set(target,item);finishAssignment(index);refresh();
  }
- function finishAssignment(index){
-  const item=currentBatch.splice(index,1)[0];if(item)URL.revokeObjectURL(item.url);renderBatch();
+ function finishAssignment(item){
+  const index=currentBatch.indexOf(item);if(index>=0){currentBatch.splice(index,1);URL.revokeObjectURL(item.url);}renderBatch();
  }
  function allNames(){const names=[];for(let s=1;s<=28;s++)for(let t=1;t<=4;t++)names.push(filename(s,t));return names;}
  function refresh(){
