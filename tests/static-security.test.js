@@ -75,6 +75,9 @@ test("zodiac guide includes all twelve signs, ruling planets and a local date cl
   }
   assert.match(app, /function identifyZodiac/);
   assert.match(app, /Ruling planet:/);
+  assert.ok(app.includes('use.setAttribute("href","zodiac-art.svg#'));
+  assert.ok(app.includes('coverLink.href="covers.html#'));
+  assert.ok(!/(?:href|src)=?["`]\/(?:zodiac-art\.svg|covers\.html)/.test(app));
   assert.match(app, /wa\.me\/2349033030292/);
   assert.match(html, /WhatsApp zodiac helper uses predefined reference explanations/);
 });
@@ -85,14 +88,12 @@ test("customer support is described accurately as WhatsApp support, not an activ
   assert.match(html, /Automated WhatsApp replies require the Cloud API webhook to be configured/);
 });
 
-test("feedback form prevents accidental duplicate submissions while a request is pending", async () => {
-  const app = await read("app.js");
-  assert.match(app, /form\.dataset\.submitting==="true"/);
-  assert.match(app, /submitButton\.disabled=true/);
-  assert.match(app, /form\.setAttribute\("aria-busy","true"\)/);
-  assert.match(app, /finally\{/);
-  assert.match(app, /delete form\.dataset\.submitting/);
-  assert.match(app, /submitButton\.disabled=false/);
+test("GitHub Pages feedback accurately directs visitors to WhatsApp", async () => {
+  const html = await read("index.html");
+  assert.match(html, /The feedback form is temporarily unavailable on this GitHub Pages version of ASTRO/);
+  assert.match(html, /Send feedback to ASTRO support/);
+  assert.match(html, /WhatsApp opens a direct support conversation/);
+  assert.doesNotMatch(html, /<form[^>]*id="feedbackForm"/);
 });
 
 
