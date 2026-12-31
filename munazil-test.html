@@ -23,7 +23,7 @@ const $=id=>document.getElementById(id), results=[];
 function record(name,ok,detail){results.push({name,ok,detail});render();}
 function render(){
  const passed=results.filter(x=>x.ok).length,failed=results.filter(x=>!x.ok).length;
- $("summary").textContent=results.length+" checks completed · "+passed+" PASS · "+failed+" FAIL · "+(results.length===0?"RUNNING":results.length===15&&failed===0?"ALL PASS":"IN PROGRESS / REVIEW");
+ $("summary").textContent=results.length+" checks completed · "+passed+" PASS · "+failed+" FAIL · "+(results.length===0?"RUNNING":results.length===19&&failed===0?"ALL PASS":"IN PROGRESS / REVIEW");
  $("results").innerHTML=results.map(x=>'<div class="test"><span class="status '+(x.ok?"pass":"fail")+'">'+(x.ok?"PASS":"FAIL")+'</span><div><strong>'+escapeHtml(x.name)+'</strong><div class="detail">'+escapeHtml(x.detail)+'</div></div></div>').join("");
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
