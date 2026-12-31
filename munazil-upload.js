@@ -30,9 +30,17 @@
   });
  }
  async function toJpegBlob(file){
-  const bitmap=await createImageBitmap(file);
-  const canvas=document.createElement("canvas");canvas.width=bitmap.width;canvas.height=bitmap.height;
-  const context=canvas.getContext("2d");context.drawImage(bitmap,0,0);bitmap.close?.();
+  let source,width,height,release=()=>{};
+  if("createImageBitmap" in window){
+   source=await createImageBitmap(file);width=source.width;height=source.height;release=()=>source.close?.();
+  }else{
+   source=new Image();const url=URL.createObjectURL(file);release=()=>URL.revokeObjectURL(url);source.src=url;
+   await new Promise((resolve,reject)=>{source.onload=resolve;source.onerror=()=>reject(new Error("Image preview could not be decoded"));});
+   width=source.naturalWidth;height=source.naturalHeight;
+  }
+  const canvas=document.createElement("canvas");canvas.width=width;canvas.height=height;
+  const context=canvas.getContext("2d");if(!context){release();throw new Error("Canvas is unavailable");}
+  context.drawImage(source,0,0);release();
   return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("JPEG conversion failed")),"image/jpeg",0.94));
  }
  async function assignItem(item,station,type){
