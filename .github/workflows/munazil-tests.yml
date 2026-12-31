@@ -14,3 +14,5 @@ jobs:
         with:
           node-version: 22
       - run: node --test tests/munazil-engine.test.cjs
+
+# Workflow maintained for the entry-only Munazil engine and search regression suite.
