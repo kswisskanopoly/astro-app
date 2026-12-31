@@ -77,7 +77,7 @@ test("zodiac guide includes all twelve signs, ruling planets and a local date cl
   assert.match(app, /Ruling planet:/);
   assert.ok(app.includes('use.setAttribute("href","zodiac-art.svg#'));
   assert.ok(app.includes('coverLink.href="covers.html#'));
-  assert.doesNotMatch(app, /(?:href|src)=?["`]\\/(?:zodiac-art\\.svg|covers\\.html)/);
+  assert.ok(!/(?:href|src)=?["`]\/(?:zodiac-art\.svg|covers\.html)/.test(app));
   assert.match(app, /wa\.me\/2349033030292/);
   assert.match(html, /WhatsApp zodiac helper uses predefined reference explanations/);
 });
