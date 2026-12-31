@@ -98,8 +98,8 @@ test("feedback form prevents accidental duplicate submissions while a request is
 
 test("Personal Insights uses external assets compatible with the strict CSP", async () => {
   const html = await read("numerology.html");
-  assert.ok(html.includes('href="/personal-insights.css"'));
-  assert.ok(html.includes('src="/js/personal-insights-page.mjs"'));
+  assert.ok(html.includes('href="personal-insights.css"'));
+  assert.ok(html.includes('src="js/personal-insights-page.mjs"'));
   assert.doesNotMatch(html, /<style\b|\sstyle\s*=/i);
   assert.doesNotMatch(html, /<script\b[^>]*>[^<]+/i);
   const pageScript = await read("js/personal-insights-page.mjs");
