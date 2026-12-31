@@ -116,3 +116,7 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 ## Source
 
 https://github.com/kswisskanopoly/astro-app
+
+## GitHub Pages deployment
+
+The public project site is deployed from the `main` branch using `.github/workflows/deploy-pages.yml`. The workflow assembles the static website into `_site`, verifies the home page, Personal Insights page and their key styles/scripts, then publishes the artifact to the `github-pages` environment. Keep internal navigation and local asset references relative to the project site so they work under `/astro-app/`.
