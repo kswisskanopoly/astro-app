@@ -34,7 +34,10 @@ A feature is available only when implemented and verified. Planned sections are 
 - Strict Content Security Policy: scripts and application styles load from the same origin; the Zodiac gallery additionally permits only the required Google Fonts stylesheet and font origins. No inline JavaScript or CSS is required. Geolocation is permitted for this origin only.
 - No build command is required.
 
-### Pages Functions
+### Cloudflare Pages Functions (Cloudflare Pages deployment only)
+
+These API routes run only when the site is deployed on Cloudflare Pages with its Functions and D1 configuration. They are not included in the GitHub Pages static deployment. The current public GitHub Pages site therefore does not have these same-origin API routes; its feedback section directs visitors to WhatsApp instead. Do not assume that Cloudflare Pages backend availability makes these routes available on GitHub Pages.
+
 - `GET /api/health` — reports application status, whether the D1 binding exists, and whether all ten expected application tables are present. `database_ready: true` confirms the expected tables are visible to the Pages Function; it does not replace a backup, data-integrity or production smoke-test review.
 - `POST /api/feedback` — validates and stores website feedback, with a D1-backed limit of five submissions per IP hash per 15-minute window.
 - `POST /api/leads` — accepts contact-consented enquiries; this endpoint remains disabled unless its explicit activation flags are enabled after genuine edge-level rate limiting is configured and tested.
@@ -59,7 +62,10 @@ The repository's CI workflow applies all migrations to a disposable SQLite datab
 - No staffed WhatsApp support inbox or Coexistence support.
 - No public customer account system.
 
-## Free-tier deployment
+## Cloudflare Pages deployment (optional API-enabled deployment)
+
+The Cloudflare Pages instructions below apply only to a Cloudflare Pages deployment. They do not configure or extend the current GitHub Pages site. Keep the two hosting environments and their API availability distinct.
+
 
 The project is designed for Cloudflare Pages and Cloudflare D1 free tiers. Free-plan limits and platform policies can change. Do not enable paid services or upgrade plans without the owner's explicit approval.
 
@@ -119,4 +125,4 @@ https://github.com/kswisskanopoly/astro-app
 
 ## GitHub Pages deployment
 
-The public project site is deployed from the `main` branch using `.github/workflows/deploy-pages.yml`. The workflow assembles the static website into `_site`, verifies the home page, Personal Insights page and their key styles/scripts, then publishes the artifact to the `github-pages` environment. Keep internal navigation and local asset references relative to the project site so they work under `/astro-app/`.
+The current public project site is deployed from the `main` branch using `.github/workflows/deploy-pages.yml`. This is a static-site deployment: it publishes the frontend files but does not run Cloudflare Pages Functions or connect the site's same-origin `/api/*` routes to D1. Accordingly, API-backed feedback and admin operations are unavailable on this hosting target. The public feedback section provides a WhatsApp contact route instead. The Cloudflare Pages API deployment described above is a separate hosting option and must be independently configured and verified. The workflow assembles the static website into `_site`, verifies the home page, Personal Insights page and their key styles/scripts, then publishes the artifact to the `github-pages` environment. Keep internal navigation and local asset references relative to the project site so they work under `/astro-app/`.
