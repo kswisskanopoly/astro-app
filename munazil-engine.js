@@ -18,9 +18,9 @@
  function search(records,query,filter=0){
   const q=String(query||"").trim().toLowerCase();
   let focusType=0,ids=records.map(r=>r.id);
-  const pair=q.match(/^(\\d{1,2})[-/](\\d)$/);
+  const pair=q.match(/^(\d{1,2})[-/](\d)$/);
   if(pair){const id=Number(pair[1]),type=Number(pair[2]);focusType=type;ids=type>=1&&type<=4&&id>=1&&id<=28&&(filter===0||filter===type)?[id]:[];}
-  else if(/^\\d{1,2}$/.test(q)){const id=Number(q);ids=id>=1&&id<=28?[id]:[];}
+  else if(/^\d{1,2}$/.test(q)){const id=Number(q);ids=id>=1&&id<=28?[id]:[];}
   else if(["الدعاء","dua","addu'a","4 الدعاء"].includes(q)){focusType=4;ids=filter===0||filter===4?records.map(r=>r.id):[];}
   else if(["التوقعات اليومية","daily","1 التوقعات"].includes(q)){focusType=1;ids=filter===0||filter===1?records.map(r=>r.id):[];}
   else if(["النصائح الطبية","medical","2 الطبية"].includes(q)){focusType=2;ids=filter===0||filter===2?records.map(r=>r.id):[];}
