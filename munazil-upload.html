@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251f"><title>ASTRO · Munazil Image Upload Helper</title>
+<link rel="stylesheet" href="munazil-upload.css">
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+<script src="munazil-upload.js" defer></script>
+</head>
+<body>
+<main class="upload-wrap">
+  <header><a href="index.html">← ASTRO</a><p class="eyebrow">ADMIN TOOL · LOCAL BROWSER PROCESSING</p><h1>28 Munazil image upload helper</h1><p>Select images in as many batches as needed. Assign each image to a Munzila and image type; the helper generates the required filename and packages the completed set.</p></header>
+  <section class="panel">
+    <h2>1. Select a batch of images</h2>
+    <label class="file-picker">Choose image files<input id="batch-files" type="file" accept="image/jpeg,.jpg,.jpeg,image/png,image/webp" multiple></label>
+    <p class="hint">Original filenames do not matter. Images are processed in this browser and are not uploaded to a server.</p>
+    <div id="batch-list" class="batch-list" aria-live="polite"></div>
+  </section>
+  <section class="panel">
+    <div class="progress-head"><div><h2>2. Required image checklist</h2><p id="progress-label">0/112 files assigned</p></div><strong id="progress-count">0/112</strong></div>
+    <div class="progress-track"><span id="progress-bar"></span></div>
+    <div class="checklist-tools"><button id="show-missing" type="button">Show missing filenames</button><button id="show-all" type="button">Show all 112</button></div>
+    <div id="checklist" class="checklist"></div>
+    <p id="missing-list" class="missing-list" aria-live="polite"></p>
+  </section>
+  <section class="panel export-panel">
+    <h2>3. Export ZIP</h2>
+    <p>The ZIP will contain all 112 files under <code>munazil/</code>, named exactly <code>01-1.jpg</code> through <code>28-4.jpg</code>. Export is enabled only when all 112 slots are filled.</p>
+    <button id="export-zip" class="primary" type="button" disabled>Export complete munazil ZIP</button>
+    <p id="export-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<div id="duplicate-dialog" class="dialog-backdrop" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="duplicate-title">
+    <h2 id="duplicate-title">Duplicate image slot</h2>
+    <p id="duplicate-message"></p>
+    <div class="dialog-actions"><button id="replace-file" class="primary" type="button">Replace existing</button><button id="cancel-replace" type="button">Cancel</button></div>
+  </section>
+</div>
+</body></html>
