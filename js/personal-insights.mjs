@@ -19,7 +19,7 @@ export const NUMBER_THEMES = Object.freeze({
 });
 
 export function reduceNumber(input, preserveMaster = true) {
-  const value = typeof input === "number"
+  let value = typeof input === "number"
     ? input
     : (typeof input === "string" && /^\d+$/.test(input) ? Number(input) : NaN);
   if (!Number.isSafeInteger(value) || value < 0) {
