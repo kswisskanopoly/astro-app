@@ -55,9 +55,9 @@ if(root){
    <section class="munazil-detail" id="mz-detail"><h3>${d.selected}: <span id="mz-selected"></span></h3><div class="munazil-detail-grid" id="mz-images"></div><div class="munazil-actions"><button type="button" id="mz-print-one">${d.printOne}</button><button type="button" id="mz-print-all">${d.printAll}</button></div></section>`;
   document.getElementById("mz-lang").addEventListener("change",e=>setLanguage(e.target.value));
   document.getElementById("mz-search").addEventListener("input",e=>{
-   query=e.target.value;const pair=query.trim().match(/^(\\d{1,2})[-/](\\d)$/);
+   query=e.target.value;const pair=query.trim().match(/^(\d{1,2})[-/](\d)$/);
    if(pair&&Number(pair[1])>=1&&Number(pair[1])<=28&&Number(pair[2])>=1&&Number(pair[2])<=4){selected=Number(pair[1]);focusedType=Number(pair[2]);renderDetail();}
-   else if(/^\\d{1,2}$/.test(query.trim())){selected=Number(query.trim());if(selected>=1&&selected<=28){focusedType=0;renderDetail();}}
+   else if(/^\d{1,2}$/.test(query.trim())){selected=Number(query.trim());if(selected>=1&&selected<=28){focusedType=0;renderDetail();}}
    else if(["الدعاء","dua","addu'a"].includes(query.trim().toLowerCase()))focusedType=4;
    renderGrid();
   });
@@ -82,19 +82,19 @@ if(root){
  function renderGrid(){
   const grid=document.getElementById("mz-grid");if(!grid)return;
   const list=MUNAZIL.filter(match);
-  grid.innerHTML=list.length?list.map(r=>`<button type="button" class="munazil-card ${selected===r.id?"selected":""}" data-id="${r.id}"><b>${String(r.id).padStart(2,"0")}</b><span>${safeText(name(r))}</span><small>${t().entry}: ${r.entry||"—"} · ${t().exit}: ${r.exit||"—"} · ${t().duration}: ${durationLabel(r)}</small></button>`).join(""):`<p>${t().noResults}</p>`;
+  grid.innerHTML=list.length?list.map(r=>`<button type="button" class="munazil-card ${selected===r.id?"selected":""}" data-id="${r.id}"><b>${String(r.id).padStart(2,"0")}</b><span>${safeText(name(r))}</span><small>${t().entry}: ${r.entry||"—"} · ${t().exit}: ${MUNAZIL[r.id%28].entry||"—"} · ${t().duration}: ${durationLabel(r)}</small></button>`).join(""):`<p>${t().noResults}</p>`;
   grid.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>{selected=Number(b.dataset.id);renderGrid();renderDetail();}));
  }
  function renderDetail(){
   const r=MUNAZIL.find(x=>x.id===selected),d=t();if(!r)return;
   document.getElementById("mz-selected").textContent=String(r.id).padStart(2,"0")+" · "+name(r);
   const images=document.getElementById("mz-images");
-  images.innerHTML=[1,2,3,4].map(k=>`<article class="${focusedType===k?"focused":""}"><h4>${k}. ${d[TYPES[k]]}</h4><img loading="lazy" src="${imagePath(r,k)}" alt="${safeText(name(r))} — ${d[TYPES[k]]}"><small>${r.entry||"—"} – ${r.exit||"—"}</small></article>`).join("");
+  images.innerHTML=[1,2,3,4].map(k=>`<article class="${focusedType===k?"focused":""}"><h4>${k}. ${d[TYPES[k]]}</h4><img loading="lazy" src="${imagePath(r,k)}" alt="${safeText(name(r))} — ${d[TYPES[k]]}"><small>${r.entry||"—"} – ${MUNAZIL[r.id%28].entry||"—"}</small></article>`).join("");
   images.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{if(img.dataset.fallback)return;img.dataset.fallback="1";img.src="munazil/placeholder.svg";},{once:true}));
  }
  function printRecords(rows){
   const d=t(),html=rows.flatMap(r=>[1,2,3,4].map(k=>`<article><h2>${String(r.id).padStart(2,"0")} · ${safeText(name(r))}</h2><h3>${k}. ${d[TYPES[k]]}</h3><img src="${imagePath(r,k)}"><p>${d.entry}: ${r.entry||"—"} · ${d.exit}: ${MUNAZIL[r.id%28].entry||"—"}</p></article>`)).join("");
-  const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html lang="${lang}" dir="${lang==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>ASTRO Munazil</title><style>body{font:16px Arial;color:#111}article{break-after:page;page-break-after:always;padding:16px}img{display:block;max-width:100%;max-height:75vh;margin:auto}h2,h3{text-align:center}</style></head><body>${html}</body></html>`);w.document.close();w.focus();w.print();
+  const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html lang="${lang}" dir="${lang==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>ASTRO Munazil</title><style>body{font:16px Arial;color:#111}article{break-after:page;page-break-after:always;padding:16px}img{display:block;max-width:100%;max-height:75vh;margin:auto}h2,h3{text-align:center}</style></head><body>${html}</body></html>`);w.document.close();const pending=Array.from(w.document.images).filter(img=>!img.complete);Promise.all(pending.map(img=>new Promise(resolve=>{img.addEventListener("load",resolve,{once:true});img.addEventListener("error",resolve,{once:true});}))).then(()=>{w.focus();w.print();});
  }
  render();updateDetection();setInterval(updateDetection,60000);
 }
