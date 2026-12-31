@@ -14,7 +14,7 @@ const root=document.getElementById("munazil-app");
 if(root){
  let lang=localStorage.getItem("astro-munazil-language");
  if(!["ar","en","ha"].includes(lang))lang="ar";
- let filter=0, selected=1, query="", preservedImages=null;
+ let filter=0, selected=1, query="", preservedImages=null, focusedType=0;
  const t=()=>I18N[lang], name=r=>lang==="ar"?r.name_ar:lang==="ha"?r.name_ha:r.name_en;
  const minutes=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s||"")?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
  const allTimesValid=()=>MUNAZIL.length===28&&MUNAZIL.every(r=>minutes(r.entry)!==null);
@@ -54,7 +54,13 @@ if(root){
    <div class="munazil-grid" id="mz-grid"></div>
    <section class="munazil-detail" id="mz-detail"><h3>${d.selected}: <span id="mz-selected"></span></h3><div class="munazil-detail-grid" id="mz-images"></div><div class="munazil-actions"><button type="button" id="mz-print-one">${d.printOne}</button><button type="button" id="mz-print-all">${d.printAll}</button></div></section>`;
   document.getElementById("mz-lang").addEventListener("change",e=>setLanguage(e.target.value));
-  document.getElementById("mz-search").addEventListener("input",e=>{query=e.target.value;renderGrid();});
+  document.getElementById("mz-search").addEventListener("input",e=>{
+   query=e.target.value;const pair=query.trim().match(/^(\\d{1,2})[-/](\\d)$/);
+   if(pair&&Number(pair[1])>=1&&Number(pair[1])<=28&&Number(pair[2])>=1&&Number(pair[2])<=4){selected=Number(pair[1]);focusedType=Number(pair[2]);renderDetail();}
+   else if(/^\\d{1,2}$/.test(query.trim())){selected=Number(query.trim());if(selected>=1&&selected<=28){focusedType=0;renderDetail();}}
+   else if(["الدعاء","dua","addu'a"].includes(query.trim().toLowerCase()))focusedType=4;
+   renderGrid();
+  });
   root.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=Number(b.dataset.filter);render();}));
   document.getElementById("mz-print-one").addEventListener("click",()=>printRecords([MUNAZIL.find(r=>r.id===selected)]));
   document.getElementById("mz-print-all").addEventListener("click",()=>printRecords(MUNAZIL));
@@ -83,8 +89,8 @@ if(root){
   const r=MUNAZIL.find(x=>x.id===selected),d=t();if(!r)return;
   document.getElementById("mz-selected").textContent=String(r.id).padStart(2,"0")+" · "+name(r);
   const images=document.getElementById("mz-images");
-  images.innerHTML=[1,2,3,4].map(k=>`<article><h4>${k}. ${d[TYPES[k]]}</h4><img loading="lazy" src="${imagePath(r,k)}" alt="${safeText(name(r))} — ${d[TYPES[k]]}"><small>${r.entry||"—"} – ${r.exit||"—"}</small></article>`).join("");
-  images.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{const note=document.createElement("p");note.textContent=t().missingImage+": "+img.getAttribute("src");img.replaceWith(note);},{once:true}));
+  images.innerHTML=[1,2,3,4].map(k=>`<article class="${focusedType===k?"focused":""}"><h4>${k}. ${d[TYPES[k]]}</h4><img loading="lazy" src="${imagePath(r,k)}" alt="${safeText(name(r))} — ${d[TYPES[k]]}"><small>${r.entry||"—"} – ${r.exit||"—"}</small></article>`).join("");
+  images.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{if(img.dataset.fallback)return;img.dataset.fallback="1";img.src="munazil/placeholder.svg";},{once:true}));
  }
  function printRecords(rows){
   const d=t(),html=rows.flatMap(r=>[1,2,3,4].map(k=>`<article><h2>${String(r.id).padStart(2,"0")} · ${safeText(name(r))}</h2><h3>${k}. ${d[TYPES[k]]}</h3><img src="${imagePath(r,k)}"><p>${d.entry}: ${r.entry||"—"} · ${d.exit}: ${MUNAZIL[r.id%28].entry||"—"}</p></article>`)).join("");
