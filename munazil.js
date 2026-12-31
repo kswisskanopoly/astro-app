@@ -427,25 +427,25 @@ if(root){
   if(/^\\d{1,2}$/.test(q))return r.id===Number(q);
   return [r.name_ar,r.name_en,r.name_ha].some(n=>n.toLocaleLowerCase().includes(q))||(r.id===10&&["al-jabha","al-jabhah"].includes(q));
  }
- function intervalFor(r,now){
-  const a=minutes(r.entry),b=minutes(r.exit);if(a===null||b===null)return null;
-  const startToday=new Date(now);startToday.setHours(Math.floor(a/60),a%60,0,0);
-  const endFor=start=>{const end=new Date(start);end.setHours(Math.floor(b/60),b%60,0,0);if(b<=a)end.setDate(end.getDate()+1);return end;};
-  const yesterday=new Date(startToday);yesterday.setDate(yesterday.getDate()-1);
-  const candidates=[{start:startToday,end:endFor(startToday)},{start:yesterday,end:endFor(yesterday)}];
-  return {active:candidates.find(w=>now>=w.start&&now<w.end)||null,upcoming:startToday>=now?startToday:new Date(startToday.getTime()+86400000)};
- }
+ function durationMinutes(a,b){return (b-a+1440)%1440;}
  function detect(){
   if(!allTimesValid())return null;
-  const now=new Date(), windows=MUNAZIL.map(r=>({r,...intervalFor(r,now)}));
+  const clock=new Date(),now=clock.getHours()*60+clock.getMinutes()+clock.getSeconds()/60;
+  const windows=MUNAZIL.map(r=>{
+   const entry=minutes(r.entry),exit=minutes(r.exit),duration=durationMinutes(entry,exit);
+   const active=duration>0&&(entry<exit?(now>=entry&&now<exit):(now>=entry||now<exit));
+   let delta=(entry-now+1440)%1440;
+   if(delta<0.001)delta=1440;
+   return {r,active,delta};
+  });
   const current=windows.find(w=>w.active);
-  const next=windows.map(w=>({r:w.r,entryAt:w.upcoming})).sort((a,b)=>a.entryAt-b.entryAt)[0];
+  const next=windows.slice().sort((a,b)=>a.delta-b.delta)[0];
   const prev=current?MUNAZIL[(current.r.id+26)%28]:null;
-  return {current:current?.r||null,previous:prev,next:next?.r||null,remaining:next?next.entryAt-now:null};
+  return {current:current?.r||null,previous:prev,next:next?.r||null,remaining:next?next.delta*60000:null};
  }
- function fmt(ms){if(ms==null)return t().unavailable;let s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");}
+ function fmt(ms){if(ms==null)return t().unavailable;const total=Math.max(0,Math.floor(ms/60000));const h=Math.floor(total/60),m=total%60;return [h,m].map(n=>String(n).padStart(2,"0")).join(":");}
  function safeText(v){return String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
- function imagePath(r,k){return r.images[k];}
+ function imagePath(r,k){return r.images[k];}\n function durationLabel(r){const a=minutes(r.entry),b=minutes(r.exit);if(a===null||b===null)return t().unavailable;const n=durationMinutes(a,b);return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
  function render(){
   const d=t();root.dir=lang==="ar"?"rtl":"ltr";root.lang=lang;
   const status=allTimesValid()?d.ready:d.incomplete;
@@ -475,7 +475,7 @@ if(root){
  function renderGrid(){
   const grid=document.getElementById("mz-grid");if(!grid)return;
   const list=MUNAZIL.filter(match);
-  grid.innerHTML=list.length?list.map(r=>`<button type="button" class="munazil-card ${selected===r.id?"selected":""}" data-id="${r.id}"><b>${String(r.id).padStart(2,"0")}</b><span>${safeText(name(r))}</span><small>${t().entry}: ${r.entry||"—"} · ${t().exit}: ${r.exit||"—"}</small></button>`).join(""):`<p>${t().noResults}</p>`;
+  grid.innerHTML=list.length?list.map(r=>`<button type="button" class="munazil-card ${selected===r.id?"selected":""}" data-id="${r.id}"><b>${String(r.id).padStart(2,"0")}</b><span>${safeText(name(r))}</span><small>${t().entry}: ${r.entry||"—"} · ${t().exit}: ${r.exit||"—"} · ${t().duration}: ${durationLabel(r)}</small></button>`).join(""):`<p>${t().noResults}</p>`;
   grid.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>{selected=Number(b.dataset.id);renderGrid();renderDetail();}));
  }
  function renderDetail(){
