@@ -56,13 +56,13 @@ function renderZodiacGuide(){
   const card=document.createElement("article");card.className="card zodiac-card";
   const art=document.createElement("div");art.className="zodiac-art";
   const graphic=document.createElementNS("http://www.w3.org/2000/svg","svg");graphic.setAttribute("viewBox","0 0 120 120");graphic.setAttribute("role","img");graphic.setAttribute("aria-label",sign.name+" zodiac symbol");
-  const use=document.createElementNS("http://www.w3.org/2000/svg","use");use.setAttribute("href","/zodiac-art.svg#"+sign.id);graphic.appendChild(use);art.appendChild(graphic);
+  const use=document.createElementNS("http://www.w3.org/2000/svg","use");use.setAttribute("href","zodiac-art.svg#"+sign.id);graphic.appendChild(use);art.appendChild(graphic);
   const heading=document.createElement("h3");heading.textContent=sign.symbol+" "+sign.name;
   const date=document.createElement("p");date.textContent=sign.dates;
   const ruler=document.createElement("p");ruler.className="zodiac-ruler";ruler.textContent="Ruling planet: "+sign.planet+(sign.modern!==sign.planet?" · "+sign.modern:"");
   const traits=document.createElement("p");traits.textContent=sign.about;
   const meta=document.createElement("small");meta.textContent=sign.element+" · "+sign.quality;
-  const coverLink=document.createElement("a");coverLink.className="zodiac-cover-link";coverLink.href="/covers.html#"+sign.id;coverLink.textContent="View matching zodiac cover ↗";coverLink.setAttribute("aria-label","View the "+sign.name+" zodiac cover");
+  const coverLink=document.createElement("a");coverLink.className="zodiac-cover-link";coverLink.href="covers.html#"+sign.id;coverLink.textContent="View matching zodiac cover ↗";coverLink.setAttribute("aria-label","View the "+sign.name+" zodiac cover");
   card.append(art,heading,date,ruler,traits,meta,coverLink);grid.appendChild(card);
   const option=document.createElement("option");option.value=sign.id;option.textContent=sign.name+" ("+sign.symbol+")";select.appendChild(option);
  });
