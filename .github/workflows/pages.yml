@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          rsync -a ./ _site/ \
+          rsync -a \
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='_site/' \
@@ -37,7 +37,8 @@ jobs:
             --exclude='wrangler.toml' \
             --exclude='.env*' \
             --exclude='.dev.vars*' \
-            --exclude='README.md'
+            --exclude='README.md' \
+            ./ _site/
 
           test -f _site/index.html
           test -f _site/numerology.html
