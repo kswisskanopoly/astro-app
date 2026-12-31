@@ -17,7 +17,7 @@ if(root){
  let filter=0, selected=1, query="", preservedImages=null;
  const t=()=>I18N[lang], name=r=>lang==="ar"?r.name_ar:lang==="ha"?r.name_ha:r.name_en;
  const minutes=s=>/^([01]\d|2[0-3]):[0-5]\d$/.test(s||"")?Number(s.slice(0,2))*60+Number(s.slice(3)):null;
- const allTimesValid=()=>MUNAZIL.every(r=>minutes(r.entry)!==null&&minutes(r.exit)!==null);
+ const allTimesValid=()=>MUNAZIL.length===28&&MUNAZIL.every(r=>minutes(r.entry)!==null);
  function setLanguage(v){
   preservedImages=document.getElementById("mz-images");
   if(preservedImages)preservedImages.remove();
@@ -33,25 +33,15 @@ if(root){
   if(/^\d{1,2}$/.test(q))return r.id===Number(q);
   return [r.name_ar,r.name_en,r.name_ha].some(n=>n.toLocaleLowerCase().includes(q))||(r.id===10&&["al-jabha","al-jabhah"].includes(q));
  }
- function durationMinutes(a,b){return (b-a+1440)%1440;}
  function detect(){
-  if(!allTimesValid())return null;
-  const clock=new Date(),now=clock.getHours()*60+clock.getMinutes()+clock.getSeconds()/60;
-  const windows=MUNAZIL.map(r=>{
-   const entry=minutes(r.entry),exit=minutes(r.exit),duration=durationMinutes(entry,exit);
-   const active=duration>0&&(entry<exit?(now>=entry&&now<exit):(now>=entry||now<exit));
-   let delta=(entry-now+1440)%1440;
-   if(delta<0.001)delta=1440;
-   return {r,active,delta};
-  });
-  const current=windows.find(w=>w.active);
-  const next=windows.slice().sort((a,b)=>a.delta-b.delta)[0];
-  const prev=current?MUNAZIL[(current.r.id+26)%28]:null;
-  return {current:current?.r||null,previous:prev,next:next?.r||null,remaining:next?next.delta*60000:null};
+  if(!allTimesValid()||!window.ASTRO_MUNAZIL_ENGINE)return null;
+  const now=new Date(),clock=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  const result=window.ASTRO_MUNAZIL_ENGINE.derive(MUNAZIL,clock);
+  return result?{current:result.current,previous:result.previous,next:result.next,remaining:result.countdownMinutes*60000}:null;
  }
  function fmt(ms){if(ms==null)return t().unavailable;const total=Math.max(0,Math.floor(ms/60000));const h=Math.floor(total/60),m=total%60;return [h,m].map(n=>String(n).padStart(2,"0")).join(":");}
  function safeText(v){return String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
- function imagePath(r,k){return r.images[k];}\n function durationLabel(r){const a=minutes(r.entry),b=minutes(r.exit);if(a===null||b===null)return t().unavailable;const n=durationMinutes(a,b);return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
+ function imagePath(r,k){return r.images[k];}\n function durationLabel(r){const a=minutes(r.entry),b=minutes(MUNAZIL[r.id%28].entry);if(a===null||b===null)return t().unavailable;const n=(b-a+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
  function render(){
   const d=t();root.dir=lang==="ar"?"rtl":"ltr";root.lang=lang;
   const status=allTimesValid()?d.ready:d.incomplete;
@@ -97,7 +87,7 @@ if(root){
   images.querySelectorAll("img").forEach(img=>img.addEventListener("error",()=>{const note=document.createElement("p");note.textContent=t().missingImage+": "+img.getAttribute("src");img.replaceWith(note);},{once:true}));
  }
  function printRecords(rows){
-  const d=t(),html=rows.flatMap(r=>[1,2,3,4].map(k=>`<article><h2>${String(r.id).padStart(2,"0")} · ${safeText(name(r))}</h2><h3>${k}. ${d[TYPES[k]]}</h3><img src="${imagePath(r,k)}"><p>${d.entry}: ${r.entry||"—"} · ${d.exit}: ${r.exit||"—"}</p></article>`)).join("");
+  const d=t(),html=rows.flatMap(r=>[1,2,3,4].map(k=>`<article><h2>${String(r.id).padStart(2,"0")} · ${safeText(name(r))}</h2><h3>${k}. ${d[TYPES[k]]}</h3><img src="${imagePath(r,k)}"><p>${d.entry}: ${r.entry||"—"} · ${d.exit}: ${MUNAZIL[r.id%28].entry||"—"}</p></article>`)).join("");
   const w=window.open("","_blank");if(!w)return;w.document.write(`<!doctype html><html lang="${lang}" dir="${lang==="ar"?"rtl":"ltr"}"><head><meta charset="utf-8"><title>ASTRO Munazil</title><style>body{font:16px Arial;color:#111}article{break-after:page;page-break-after:always;padding:16px}img{display:block;max-width:100%;max-height:75vh;margin:auto}h2,h3{text-align:center}</style></head><body>${html}</body></html>`);w.document.close();w.focus();w.print();
  }
  render();updateDetection();setInterval(updateDetection,60000);
