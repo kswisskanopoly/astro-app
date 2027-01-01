@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import Lunar from "../lunar-calendar.js";
+
+function fakeAstronomy() {
+  const epoch = Date.UTC(2027,0,1);
+  return {
+    MoonPhase: () => 45,
+    Illumination: () => ({phase_fraction:0.25}),
+    EclipticGeoMoon: () => ({lon:226.4,lat:1.2}),
+    SearchMoonPhase(angle, start, limit) {
+      const base = Date.UTC(2026,11,31);
+      const phaseOffset = angle / 360 * Lunar.SYNODIC_MONTH * 86400000;
+      const cycle = Lunar.SYNODIC_MONTH * 86400000;
+      const t = start.getTime();
+      const n = Math.ceil((t - base - phaseOffset) / cycle);
+      const found = base + phaseOffset + n * cycle;
+      if ((found - t) / 86400000 > limit || (found - t) / 86400000 < 0) return null;
+      return {date:new Date(found)};
+    }
+  };
+}
+test("phase labels cover the eight standard lunar phases", () => {
+  assert.equal(Lunar.phaseKey(0),"newMoon");
+  assert.equal(Lunar.phaseKey(45),"waxingCrescent");
+  assert.equal(Lunar.phaseKey(90),"firstQuarter");
+  assert.equal(Lunar.phaseKey(135),"waxingGibbous");
+  assert.equal(Lunar.phaseKey(180),"fullMoon");
+  assert.equal(Lunar.phaseKey(225),"waningGibbous");
+  assert.equal(Lunar.phaseKey(270),"lastQuarter");
+  assert.equal(Lunar.phaseKey(315),"waningCrescent");
+});
+test("snapshot returns illumination, age, tropical longitude and ASTRO station", () => {
+  const astronomy = fakeAstronomy();
+  const master = {manzilForLongitude: lon => ({id:17,name:"الإكليل",longitude:lon})};
+  const result = Lunar.getSnapshot(new Date(epochDate()), astronomy, master);
+  assert.equal(result.phaseKey,"waxingCrescent");
+  assert.equal(result.illumination,0.25);
+  assert.equal(result.moonLongitude,226.4);
+  assert.equal(result.station.id,17);
+  assert.ok(result.ageDays >= 0 && result.ageDays < 35);
+});
+function epochDate(){return Date.UTC(2027,0,1,12);}
+test("annual phase events are sorted and restricted to requested UTC year", () => {
+  const events = Lunar.getYearEvents(2027,fakeAstronomy());
+  assert.ok(events.length >= 45 && events.length <= 55);
+  assert.ok(events.every(event => event.date.getUTCFullYear() === 2027));
+  assert.deepEqual(events.map(event=>event.date.getTime()),events.map(event=>event.date.getTime()).slice().sort((a,b)=>a-b));
+  assert.deepEqual(new Set(events.map(event=>event.angle)),new Set([0,90,180,270]));
+});
+test("year validation rejects out-of-range values", () => {
+  assert.throws(() => Lunar.getYearEvents(1799,fakeAstronomy()),RangeError);
+  assert.throws(() => Lunar.getYearEvents(2401,fakeAstronomy()),RangeError);
+});
+test("phase search conversion supports Astronomy Engine AstroTime date property", () => {
+  const d = new Date("2027-01-01T00:00:00Z");
+  assert.equal(Lunar.asDate({date:d}),d);
+});
