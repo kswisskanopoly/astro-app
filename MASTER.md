@@ -35,6 +35,7 @@
 - Calculate lunar age from the previous new-Moon event. Label illumination as a percentage of the geocentrically illuminated lunar disc.
 - For the tropical Moon sign and 28 Munazil display, use the canonical Meeus Chapter 47 longitude from `today-engine.js` and the shared `ASTRO_MASTER.manzilForLongitude` classifier. Do not mix an Astronomy Engine longitude with the Meeus sector classifier.
 - Languages for this panel: English, Arabic, Hausa and French. Keep the existing main-site language and owner-supplied content unchanged.
+- Export the selected month's phase events as a standards-based iCalendar (.ics) file with UTC event timestamps; importing the file into a calendar app is optional and user-initiated.
 - All calculations run client-side without a paid API, API key, or external data request. AstroMansion, StellarAlmanac and Pleroma are comparison/research references only; do not import their interpretive, medical, religious or devotional content.
 - Moon phase and illumination are astronomical quantities. A calculated equal-arc Munazil sector is not a claim that the Moon is inside an observed stellar asterism boundary. Do not describe astrology or traditional attributions as scientifically established predictions.
 
