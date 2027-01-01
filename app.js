@@ -199,7 +199,13 @@ function renderLivePlanetaryHour(){
   planetaryById("planetaryCountdown").textContent="";
   return;
  }
- renderLivePlanetaryHour();
+ const current=result.rows.find(row=>row.active);
+ if(!current){
+  planetaryById("planetaryCurrentName").textContent="Calculating current planetary hour";
+  planetaryById("planetaryCurrentDetails").textContent="ASTRO is refreshing the local solar interval.";
+  planetaryById("planetaryCountdown").textContent="";
+  return;
+ }
  planetaryById("planetaryCurrentName").textContent=current.details.name+" · "+current.details.english;
  planetaryById("planetaryCurrentDetails").textContent=current.details.rating+" · Entry: "+formatLocalTime(current.start,zone)+" · Exit: "+formatLocalTime(current.end,zone)+". "+current.details.influence;
  const remaining=Math.max(0,Math.ceil((current.end-Date.now())/1000));
@@ -232,17 +238,8 @@ function renderPlanetaryHours(){
   if(row.active){const active=document.createElement("span");active.className="planetary-active-label";active.textContent="NOW";item.appendChild(active);}
   list.appendChild(item);
  });
- const current=result.rows.find(row=>row.active);
- if(current){
-  planetaryById("planetaryCurrentName").textContent=current.details.name+" · "+current.details.english;
-  planetaryById("planetaryCurrentDetails").textContent=current.details.rating+" · "+formatLocalTime(current.start,zone)+" – "+formatLocalTime(current.end,zone)+". "+current.details.influence;
-  const remaining=Math.max(0,Math.ceil((current.end-Date.now())/1000));
-  planetaryById("planetaryCountdown").textContent="Time remaining: "+String(Math.floor(remaining/3600)).padStart(2,"0")+":"+String(Math.floor(remaining%3600/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
- }else{
-  planetaryById("planetaryCurrentName").textContent="Between calculated periods";
-  planetaryById("planetaryCurrentDetails").textContent="The current time is outside this selected date's "+planetaryPeriod+" interval. Select the other tab or today's local date.";
-  planetaryById("planetaryCountdown").textContent="";
- }
+ renderLivePlanetaryHour();
+
 }
 
 
