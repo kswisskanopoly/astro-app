@@ -9,13 +9,14 @@
 <link rel="icon" type="image/svg+xml" href="astro-mark.svg">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="munazil.css">
+<link rel="stylesheet" href="lunar-calendar.css">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="hero"><div class="wrap hero-shell"><div class="hero-copy"><a class="brand-lockup" href="index.html" aria-label="ASTRO home"><img src="astro-mark.svg" alt="" width="52" height="52"><span><strong>ASTRO</strong><small>CELESTIAL KNOWLEDGE · HUMAN CURIOSITY</small></span></a><div class="eyebrow">A living library of sky, time &amp; knowledge</div><h1>Explore the universe.<br><em>Understand our world.</em></h1><p>Discover the lunar calendar, the 28 Moon stations, Arabic letters, location-aware planetary time and carefully sourced learning references—all in one elegant space.</p><div class="hero-actions"><a class="btn hero-primary" href="#moon">Explore the library <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#whatsapp">Connect with ASTRO</a></div><div class="hero-meta"><span><i></i> Educational reference project</span><span>Designed for curious minds</span></div></div><div class="hero-art"><img src="astro-hero.svg" alt="Celestial illustration of a golden crescent moon, geometric orbital paths and a domed observatory beneath a starry sky"><div class="art-caption"><span>01 / THE CELESTIAL COLLECTION</span><strong>Time · Space · Discovery</strong></div></div></div></header>
 <main class="wrap" id="main-content">
 <section class="section tools-bar" aria-label="Language controls"><div class="control-row"><label for="languageSelect" id="languageLabel">Language</label><select id="languageSelect" aria-label="Choose display language"><option value="en">English</option><option value="ha">Hausa</option><option value="ar">العربية</option><option value="fr">Français</option></select></div><p class="small-note" id="languageNote">Interface translations are being expanded; source references remain in their original language.</p><div class="astro-live-clock card" aria-label="ASTRO live digital clock"><span class="eyebrow">ASTRO LIVE DIGITAL CLOCK</span><time id="astroLiveTime" aria-live="off" datetime="">--:--:--</time><span id="astroLiveDate">Loading local date…</span><small id="astroLiveZone">Detecting device time zone…</small></div></section>
-<nav class="nav" aria-label="Main navigation"><a href="#planetary-clock">Planetary hours</a><a href="#zodiac">Zodiac guide</a><a href="covers.html">Zodiac covers</a><a href="numerology.html">Personal Insights</a><a href="#moon" data-i18n="navMoon">Moon stations</a><a href="munazil-upload.html">Munazil image admin</a><a href="#huruf" data-i18n="navHuruf">28 Huruf</a><a href="#calendar" data-i18n="navCalendar">Islamic months</a><a href="#references" data-i18n="navReferences">Quran &amp; Hadith</a><a href="#learning" data-i18n="navLearning">Daily learning</a><a href="#whatsapp" data-i18n="navContact">Contact</a><a href="#feedback" data-i18n="navFeedback">Feedback</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#planetary-clock">Planetary hours</a><a href="#zodiac">Zodiac guide</a><a href="covers.html">Zodiac covers</a><a href="numerology.html">Personal Insights</a><a href="#moon" data-i18n="navMoon">Moon stations</a><a href="#lunar-calendar">Lunar calendar</a><a href="munazil-upload.html">Munazil image admin</a><a href="#huruf" data-i18n="navHuruf">28 Huruf</a><a href="#calendar" data-i18n="navCalendar">Islamic months</a><a href="#references" data-i18n="navReferences">Quran &amp; Hadith</a><a href="#learning" data-i18n="navLearning">Daily learning</a><a href="#whatsapp" data-i18n="navContact">Contact</a><a href="#feedback" data-i18n="navFeedback">Feedback</a></nav>
 <section class="section" id="about"><h2 data-i18n="aboutTitle">Welcome to ASTRO</h2><p class="lead" data-i18n="aboutLead">ASTRO is being developed as a broad reference library. The sections below distinguish available educational information from features that are still being prepared.</p><div class="notice"><strong data-i18n="accuracy">Accuracy note:</strong> <span data-i18n="accuracyText">Astronomy and calendar explanations are educational references, not predictions about personal events or substitutes for qualified religious guidance. Religious texts and rulings will be published only with traceable sources and careful review.</span></div></section>
 <section class="section planetary-section" id="planetary-clock">
 <h2>✦ ASTRO Planetary Hours Calculator</h2>
@@ -42,6 +43,34 @@
 <section class="section" id="zodiac"><h2>♈ Zodiac signs, symbols and ruling planets</h2><p class="lead">Browse the twelve signs of the Western tropical zodiac, their date ranges, traditional ruling planets and short cultural descriptions. These are astrological traditions, not scientific personality tests or guaranteed predictions.</p><p class="small-note">Planetary rulers follow common Western astrology: Scorpio, Aquarius and Pisces show traditional rulers and modern co-rulers.</p><div class="zodiac-grid" id="zodiacGrid" aria-label="Twelve zodiac signs"></div><div class="card zodiac-ask"><h3>Ask ASTRO about your zodiac</h3><p>Choose a sign or enter your birth date to identify the corresponding sun sign, then send your question to ASTRO customer support on WhatsApp.</p><form id="zodiacAskForm" class="form"><label>Choose your zodiac sign<select id="zodiacSign" name="sign"><option value="">Select a sign</option></select></label><label>Or identify it from your birth date<input id="zodiacBirthDate" type="date" autocomplete="bday"></label><label>Your question<textarea id="zodiacQuestion" maxlength="1200" minlength="5" required placeholder="What would you like ASTRO to explain about this sign?"></textarea></label><button class="btn" type="submit">Send question to ASTRO support</button><p class="status" id="zodiacStatus" role="status" aria-live="polite"></p></form><small>Your birth date is used in your browser to identify a sun sign. It is not added to the WhatsApp message unless you choose to include it yourself. The WhatsApp zodiac helper uses predefined reference explanations, not an AI model. Automatic replies depend on the WhatsApp Cloud API webhook being configured; this form opens your WhatsApp app.</small></div></section>
 <section class="section" id="moon"><h2 data-i18n="moonTitle">🌙 The 28 Moon Stations</h2><p class="lead" data-i18n="moonLead">The traditional manazil al-qamar divide the Moon's apparent path into 28 stations. This list is a reference, not a calculation of tonight's observed station.</p><div class="grid" id="stations"></div></section>
 <section class="section" id="munazil-app" aria-label="28 Munazil live time reference"></section>
+<section class="section lunar-calendar-panel" id="lunar-calendar" aria-labelledby="lunar-calendar-heading">
+  <h2 id="lunar-calendar-heading" data-lunar-i18n="title">ASTRO Lunar Calendar</h2>
+  <p class="lead lunar-intro" data-lunar-i18n="intro">Live lunar phase, illumination, lunar age and the calculated 28 Munazil position.</p>
+  <div class="lunar-controls">
+    <label for="lunar-language">Language
+      <select id="lunar-language" aria-label="Lunar calendar language">
+        <option value="en">English</option><option value="ar">العربية</option><option value="ha">Hausa</option><option value="fr">Français</option>
+      </select>
+    </label>
+    <label for="lunar-month"><span data-lunar-i18n="month">Month</span>
+      <input id="lunar-month" type="month" aria-label="Choose lunar calendar month">
+    </label>
+    <button class="btn" id="lunar-prev" type="button" data-lunar-i18n="previous">Previous month</button>
+    <button class="btn" id="lunar-next" type="button" data-lunar-i18n="following">Next month</button>
+  </div>
+  <div class="lunar-overview" aria-live="polite">
+    <article class="lunar-stat"><span class="lunar-phase-symbol" aria-hidden="true">☾</span><span>Current lunar phase</span><strong id="lunar-current-phase">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="illumination">Illumination</span><strong id="lunar-illumination">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="age">Lunar age</span><strong id="lunar-age">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="moonSign">Tropical Moon sign</span><strong id="lunar-sign">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="manzil">Calculated Munazil</span><strong id="lunar-manzil">—</strong></article>
+  </div>
+  <div class="lunar-next"><span data-lunar-i18n="next">Next lunar phase</span><strong id="lunar-next-phase">—</strong></div>
+  <h3 style="margin-top:20px" data-lunar-i18n="calendar">Monthly phase calendar</h3>
+  <div class="lunar-events" id="lunar-events" aria-live="polite"><p class="lunar-empty" data-lunar-i18n="loading">Calculating lunar data…</p></div>
+  <p class="lunar-status" id="lunar-status" role="status" aria-live="polite">Loading local astronomical calculations…</p>
+  <p class="lunar-method" data-lunar-i18n="method">The 28 stations use ASTRO's documented equal-arc tropical-longitude convention. They are not observed star-boundary measurements.</p>
+</section>
 
 <section class="section astro-poster-section" id="daily-posters" lang="ar" dir="rtl">
 <h2>✦ مرصد القمر والملصقات الفلكية</h2>
@@ -59,9 +88,11 @@
 </main>
 <footer><div class="wrap"><strong>ASTRO: YAHAYA ABDULLAHI</strong><p data-i18n="footer">Built for accessible learning. Features marked as planned are not yet available.</p><p><a href="https://wa.me/2349033030292" target="_blank" rel="noopener noreferrer">WhatsApp ASTRO</a> · <a href="https://github.com/kswisskanopoly/astro-app">Source repository</a> · <a href="https://www.tiktok.com/@k.swisskanopoly">TikTok</a> · <a href="privacy.html">Privacy</a></p><small>ASTRO does not offer personal-event predictions or claim to issue religious rulings.</small></div></footer>
 <script src="vendor/astronomy.browser.min.js" defer></script>
+<script src="today-engine.js" defer></script>
 <script type="module" src="src/poster-generator.mjs"></script>
 <script src="app.js" defer></script>
 <script src="munazil-data.js" defer></script>
 <script src="munazil-engine.js" defer></script>
 <script src="munazil.js" defer></script>
+<script src="lunar-calendar.js" defer></script>
 </body></html>
