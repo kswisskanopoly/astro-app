@@ -119,69 +119,18 @@ function getSunEvents(date,lat,lon){
  const nextSunrise=solarEventUtc(new Date(Date.UTC(p.year,p.month-1,p.day+1,12)),lat,lon,true);
  return {sunrise,sunset,nextSunrise};
 }
-function weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}\nfunction chaldeanHour(date,sunrise,sunset,nextSunrise){
- if(!sunrise||!sunset||!nextSunrise)return null;
- const dayIndex=weekdayIndex(date);
- const ruler=DAY_RULER[dayIndex];
+function weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}\nfunction weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}
+function chaldeanHour(date,sunrise,sunset,nextSunrise,previousSunset){
+ if(!sunrise||!sunset||!nextSunrise||!previousSunset)return null;
  const now=date.getTime(),rise=sunrise.getTime(),set=sunset.getTime(),next=nextSunrise.getTime();
  const isDay=now>=rise&&now<set;
- const start=isDay?rise:set,end=isDay?set:next;
+ const isBeforeSunrise=now<rise;
+ const start=isDay?rise:(isBeforeSunrise?previousSunset.getTime():set);
+ const end=isDay?set:(isBeforeSunrise?rise:next);
  const length=(end-start)/12;
- if(now<rise){return {index:null,isDay:false,start:sunset,end:nextSunrise,remaining:rise-now,untilSunrise:true};}
  const index=Math.min(11,Math.max(0,Math.floor((now-start)/length)));
+ const ruler=weekdayIndex(isBeforeSunrise?new Date(date.getTime()-DAY):date);
  const planetIndex=mod(ruler+(isDay?index:12+index),7);
  const hourStart=new Date(start+index*length),hourEnd=new Date(start+(index+1)*length);
  return {index:index+1,isDay,planet:PLANETS[planetIndex][0],planetEn:PLANETS[planetIndex][1],isLunar:planetIndex===6,start:hourStart,end:hourEnd,remaining:hourEnd-now,nextPlanet:PLANETS[mod(planetIndex+1,7)][0],ruler};
 }
-function manzilForLongitude(longitude){
- const sector=360/28,id=Math.floor(norm(longitude)/sector)+1;
- return {id,name:MANZIL[id-1],longitude:norm(longitude),sign:Math.floor(norm(longitude)/30)+1,signName:ZODIAC[Math.floor(norm(longitude)/30)]};
-}
-function crossingForBoundary(jdStart,longitudeBoundary,direction){
- const step=1/96;let previousJd=jdStart,previous=moonLongitude(previousJd);
- for(let i=1;i<=288;i++){
-  const jd=jdStart+i*step,current=moonLongitude(jd);
-  let crossed=direction>0?(previous<longitudeBoundary&&current>=longitudeBoundary):(previous>longitudeBoundary&&current<=longitudeBoundary);
-  if(crossed){let lo=previousJd,hi=jd;for(let k=0;k<32;k++){const mid=(lo+hi)/2,v=moonLongitude(mid);if(direction>0?(v>=longitudeBoundary):(v<=longitudeBoundary))hi=mid;else lo=mid;}return (lo+hi)/2;}
-  previousJd=jd;previous=current;
- }
- return null;
-}
-function manzilState(date){
- const jd=jdFromDate(date),longitude=moonLongitude(jd),state=manzilForLongitude(longitude),sector=360/28;
- const entryBoundary=state.id===1?0:(state.id-1)*sector;
- let previousBoundary=mod(entryBoundary-sector,360);
- let nextBoundary=mod(entryBoundary+sector,360);
- // Search backwards/forwards around the current epoch, unwrapping at 0 degrees.
- const entry=findBoundaryNear(jd,entryBoundary,-1);
- const exit=findBoundaryNear(jd,nextBoundary,1);
- const prev=findBoundaryNear(jd,previousBoundary,-1);
- const next=findBoundaryNear(jd,nextBoundary,1);
- return {...state,entry:entry?dateFromJd(entry):null,exit:exit?dateFromJd(exit):null,previous:MANZIL[mod(state.id-2,28)],next:MANZIL[mod(state.id,28)],nextEntry:next?dateFromJd(next):null,previousEntry:prev?dateFromJd(prev):null};
-}
-function signedAngleDelta(value,origin){return mod(value-origin+180,360)-180;}
-function findBoundaryNear(jd,boundary,direction){
- const step=1/48,start=moonLongitude(jd),target=signedAngleDelta(boundary,start);
- let previousJd=jd,previousDelta=0;
- for(let i=1;i<=240;i++){
-  const currentJd=jd+direction*i*step;
-  const currentDelta=signedAngleDelta(moonLongitude(currentJd),start);
-  const crossed=direction>0?(previousDelta<target&&currentDelta>=target):(previousDelta>target&&currentDelta<=target);
-  if(crossed){
-   let lo=Math.min(previousJd,currentJd),hi=Math.max(previousJd,currentJd);
-   for(let k=0;k<40;k++){
-    const mid=(lo+hi)/2,delta=signedAngleDelta(moonLongitude(mid),start);
-    if(delta>=target)hi=mid;else lo=mid;
-   }
-   return (lo+hi)/2;
-  }
-  previousJd=currentJd;previousDelta=currentDelta;
- }
- return null;
-}
-function formatInZone(date,timeZone="Africa/Lagos"){
- if(!date)return "—";return new Intl.DateTimeFormat("en-GB",{timeZone,dateStyle:"medium",timeStyle:"medium",hour12:false}).format(date);
-}
-function allImageFiles(){return Array.from({length:28},(_,i)=>i+1).flatMap(n=>[1,2,3,4].map(k=>String(n).padStart(2,"0")+"-"+k+".jpg"));}
-return Object.freeze({MANZIL,ZODIAC,PLANETS,DAY_RULER,moonLongitude,manzilForLongitude,manzilState,solarEventUtc,getSunEvents,chaldeanHour,localDateParts,formatInZone,allImageFiles,mod,weekdayIndex});
-});
