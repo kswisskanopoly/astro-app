@@ -110,6 +110,22 @@ function renderApprovals(items) {
   }
 }
 
+async function refreshAiManager() {
+  const status = byId("aiManagerStatus");
+  if (!status) return;
+  try {
+    const data = await api("/api/admin/assistant/status");
+    byId("aiManagerProvider").textContent = data.provider || "—";
+    byId("aiManagerModel").textContent = data.model || "—";
+    byId("aiManagerWebsite").textContent = data.website_endpoint || "—";
+    byId("aiManagerWhatsApp").textContent = data.whatsapp_webhook || "—";
+    status.textContent = data.status === "available"
+      ? "Live AI configured and enabled. Both customer channels use this assistant."
+      : data.status === "disabled" ? "Live AI is disabled in Cloudflare environment settings."
+      : "Live AI provider key is not configured. Add GEMINI_API_KEY as a server-side Cloudflare secret.";
+  } catch (error) { status.textContent = "Unable to read AI status: " + error.message; }
+}
+
 async function refreshDashboard() {
   setStatus(approvalStatus, "Refreshing dashboard…");
   try {
@@ -119,6 +135,7 @@ async function refreshDashboard() {
     ]);
     renderSummary(summary);
     renderApprovals(approvals.approvals || []);
+    await refreshAiManager();
     setStatus(approvalStatus, "Updated " + new Date(summary.generated_at).toLocaleString());
   } catch (error) {
     setStatus(approvalStatus, error.message, true);
