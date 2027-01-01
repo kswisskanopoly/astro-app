@@ -2,7 +2,7 @@ name: Munazil tests
 on:
   push:
     branches: [main, "feat/munazil-time-driven-multilingual"]
-    paths: ["munazil-*.js", "tests/**", ".github/workflows/munazil-tests.yml"]
+    paths: ["munazil-*.js", "today.html", "today-engine.js", "tests/**", ".github/workflows/munazil-tests.yml"]
   pull_request:
     paths: ["munazil-*.js", "tests/**", ".github/workflows/munazil-tests.yml"]
 jobs:
@@ -13,6 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/munazil-engine.test.cjs
+      - run: node --test tests/munazil-engine.test.cjs tests/today-cycle.test.cjs
 
-# Workflow maintained for the entry-only Munazil engine and search regression suite.
+# Workflow tests the entry-only Munazil engine and the date-driven 2027 Today page.
