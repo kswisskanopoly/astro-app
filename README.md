@@ -24,6 +24,7 @@ A feature is available only when implemented and verified. Planned sections are 
 - Four interface languages: English, Hausa, Arabic (right-to-left layout), and French. Some source names and specialist references remain in their original form.
 - Location-aware planetary-hours clock: requests device geolocation with customer permission, calculates local sunrise/sunset and 12 unequal planetary hours by day and night, displays the supplied traditional planet classifications, and updates the current-hour countdown. Coordinates remain in the browser session and are not sent to the server. No world-clock city list is included.
 - Twelve-sign Western tropical zodiac reference with original SVG symbol artwork, date ranges, traditional/modern ruling-planet notes and short cultural descriptions. Birth-date sun-sign classification runs locally in the browser.
+- **ASTRO Lunar Calendar**: live lunar phase, illuminated fraction, lunar age, tropical Moon sign and the current calculated 28 Munazil sector; monthly new-Moon, quarter and full-Moon events with device-local event times; month navigation and English, Arabic, Hausa and French labels. Phase and illumination calculations use the vendored Astronomy Engine locally; the Munazil longitude uses the canonical Meeus Chapter 47 engine. No paid API, API key or external astronomy request is required.
 - Customer support entry points and a structured zodiac question handoff to WhatsApp. The website handoff opens WhatsApp; the webhook bot can provide predefined zodiac explanations when its Cloud API configuration is active. No birth date is added to the prefilled message automatically.
 - External same-origin styles: `styles.css` for the main site and `covers.css` for the Zodiac gallery. The gallery loads the Amiri typeface from Google Fonts.
 - External same-origin interactions: `app.js`.
@@ -107,7 +108,7 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 - Quranic text, Hadith references, translations, prayer guidance and religious explanations must be checked against reliable sources.
 - Differences in scholarly interpretation should be identified respectfully.
 - Astronomy and calendar information must be distinguished from astrology, personal predictions and religious rulings.
-- The 28-station list is a traditional reference; the app does not currently calculate the observed lunar station.
+- The app calculates ASTRO's equal-arc tropical-longitude Munazil sector for the Moon; this is a documented indexing convention, not a measurement of observed stellar asterism boundaries.
 - Do not publish personal or sensitive information through the feedback form.
 - Names of Allah supplied by the project owner must never be silently edited, substituted or corrected.
 
