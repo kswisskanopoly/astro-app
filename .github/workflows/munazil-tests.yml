@@ -2,9 +2,9 @@ name: Munazil tests
 on:
   push:
     branches: [main, "feat/munazil-time-driven-multilingual"]
-    paths: ["munazil-*.js", "today.html", "today-engine.js", "tests/**", ".github/workflows/munazil-tests.yml"]
+    paths: ["munazil-*.js", "today.html", "today-engine.js", "MASTER.md", "munazil-index.json", "tests/**", ".github/workflows/munazil-tests.yml"]
   pull_request:
-    paths: ["munazil-*.js", "tests/**", ".github/workflows/munazil-tests.yml"]
+    paths: ["munazil-*.js", "today.html", "today-engine.js", "MASTER.md", "munazil-index.json", "tests/**", ".github/workflows/munazil-tests.yml"]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --check today-engine.js
       - run: node --test tests/munazil-engine.test.cjs tests/today-cycle.test.cjs
 
-# Workflow tests the entry-only Munazil engine and the date-driven 2027 Today page.
+# Required source JPG files remain a hard release gate. A failing 112/112 test is intentional until all originals are present.
