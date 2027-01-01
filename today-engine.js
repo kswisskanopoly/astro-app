@@ -119,9 +119,9 @@ function getSunEvents(date,lat,lon){
  const nextSunrise=solarEventUtc(new Date(Date.UTC(p.year,p.month-1,p.day+1,12)),lat,lon,true);
  return {sunrise,sunset,nextSunrise};
 }
-function chaldeanHour(date,sunrise,sunset,nextSunrise){
+function weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}\nfunction chaldeanHour(date,sunrise,sunset,nextSunrise){
  if(!sunrise||!sunset||!nextSunrise)return null;
- const dayIndex=new Date(date.toLocaleString("en-US",{timeZone:"Africa/Lagos"})).getDay();
+ const dayIndex=weekdayIndex(date);
  const ruler=DAY_RULER[dayIndex];
  const now=date.getTime(),rise=sunrise.getTime(),set=sunset.getTime(),next=nextSunrise.getTime();
  const isDay=now>=rise&&now<set;
@@ -183,5 +183,5 @@ function formatInZone(date,timeZone="Africa/Lagos"){
  if(!date)return "—";return new Intl.DateTimeFormat("en-GB",{timeZone,dateStyle:"medium",timeStyle:"medium",hour12:false}).format(date);
 }
 function allImageFiles(){return Array.from({length:28},(_,i)=>i+1).flatMap(n=>[1,2,3,4].map(k=>String(n).padStart(2,"0")+"-"+k+".jpg"));}
-return Object.freeze({MANZIL,ZODIAC,PLANETS,DAY_RULER,moonLongitude,manzilForLongitude,manzilState,solarEventUtc,getSunEvents,chaldeanHour,localDateParts,formatInZone,allImageFiles,mod});
+return Object.freeze({MANZIL,ZODIAC,PLANETS,DAY_RULER,moonLongitude,manzilForLongitude,manzilState,solarEventUtc,getSunEvents,chaldeanHour,localDateParts,formatInZone,allImageFiles,mod,weekdayIndex});
 });
