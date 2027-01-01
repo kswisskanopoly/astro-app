@@ -115,11 +115,11 @@ function zonedNoon(parts){return new Date(Date.UTC(parts.year,parts.month-1,part
 function getSunEvents(date,lat,lon){
  const p=localDateParts(date,"Africa/Lagos"),d=zonedNoon(p);
  const sunrise=solarEventUtc(d,lat,lon,true),sunset=solarEventUtc(d,lat,lon,false);
- const tomorrow=zonedNoon({...p,day:p.day+1});
  const nextSunrise=solarEventUtc(new Date(Date.UTC(p.year,p.month-1,p.day+1,12)),lat,lon,true);
- return {sunrise,sunset,nextSunrise};
+ const previousSunset=solarEventUtc(new Date(Date.UTC(p.year,p.month-1,p.day-1,12)),lat,lon,false);
+ return {sunrise,sunset,nextSunrise,previousSunset};
 }
-function weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}\nfunction weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}
+function weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}
 function chaldeanHour(date,sunrise,sunset,nextSunrise,previousSunset){
  if(!sunrise||!sunset||!nextSunrise||!previousSunset)return null;
  const now=date.getTime(),rise=sunrise.getTime(),set=sunset.getTime(),next=nextSunrise.getTime();
