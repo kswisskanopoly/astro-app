@@ -18,6 +18,7 @@
   const TEXT = {
     en: {
       title: "ASTRO Lunar Calendar", intro: "Live lunar phase, illumination, lunar age and the calculated 28 Munazil position.",
+      currentPhase: "Current lunar phase", ageUnit: "days",
       newMoon: "New Moon", waxingCrescent: "Waxing crescent", firstQuarter: "First quarter",
       waxingGibbous: "Waxing gibbous", fullMoon: "Full Moon", waningGibbous: "Waning gibbous",
       lastQuarter: "Last quarter", waningCrescent: "Waning crescent", illumination: "Illumination",
@@ -31,6 +32,7 @@
     },
     ar: {
       title: "التقويم القمري ASTRO", intro: "طور القمر والإضاءة وعمر القمر والمنزلة الحسابية الحالية.",
+      currentPhase: "طور القمر الحالي", ageUnit: "يوم",
       newMoon: "المحاق", waxingCrescent: "هلال متزايد", firstQuarter: "التربيع الأول",
       waxingGibbous: "أحدب متزايد", fullMoon: "البدر", waningGibbous: "أحدب متناقص",
       lastQuarter: "التربيع الأخير", waningCrescent: "هلال متناقص", illumination: "الإضاءة",
@@ -44,6 +46,7 @@
     },
     ha: {
       title: "Kalanda Wata ta ASTRO", intro: "Matakin wata, haskensa, shekarun watan da gidan wata na lissafi.",
+      currentPhase: "Matakin wata na yanzu", ageUnit: "kwanaki",
       newMoon: "Sabon wata", waxingCrescent: "Jinjirin wata mai ƙaruwa", firstQuarter: "Rabin farko",
       waxingGibbous: "Wata mai ƙaruwa", fullMoon: "Cikakken wata", waningGibbous: "Wata mai raguwa",
       lastQuarter: "Rabin ƙarshe", waningCrescent: "Jinjirin wata mai raguwa", illumination: "Hasken wata",
@@ -57,6 +60,7 @@
     },
     fr: {
       title: "Calendrier lunaire ASTRO", intro: "Phase lunaire, illumination, âge de la Lune et position calculée parmi les 28 manazil.",
+      currentPhase: "Phase lunaire actuelle", ageUnit: "jours",
       newMoon: "Nouvelle Lune", waxingCrescent: "Premier croissant", firstQuarter: "Premier quartier",
       waxingGibbous: "Gibbeuse croissante", fullMoon: "Pleine Lune", waningGibbous: "Gibbeuse décroissante",
       lastQuarter: "Dernier quartier", waningCrescent: "Dernier croissant", illumination: "Illumination",
@@ -165,6 +169,8 @@
     if (ids.some(id => !el(id))) return false;
     let language = "en";
     let selectedMonth = monthKey(new Date(), Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos");
+    let eventCacheYear = null;
+    let eventCache = [];
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos";
     const localeFor = lang => ({en:"en-GB",ar:"ar",ha:"ha-Latn-NG",fr:"fr-FR"}[lang] || "en-GB");
     const t = key => (TEXT[language] || TEXT.en)[key] || TEXT.en[key] || key;
@@ -205,10 +211,15 @@
       try {
         const now = currentDate();
         const snapshot = getSnapshot(now, astronomy, astroMaster);
-        const events = getYearEvents(Number(selectedMonth.slice(0,4)), astronomy);
+        const selectedYear = Number(selectedMonth.slice(0,4));
+        if (eventCacheYear !== selectedYear) {
+          eventCache = getYearEvents(selectedYear, astronomy);
+          eventCacheYear = selectedYear;
+        }
+        const events = eventCache;
         el("lunar-current-phase").textContent = t(snapshot.phaseKey);
         el("lunar-illumination").textContent = (snapshot.illumination * 100).toFixed(1) + t("percent");
-        el("lunar-age").textContent = snapshot.ageDays === null ? "—" : snapshot.ageDays.toFixed(2) + " days";
+        el("lunar-age").textContent = snapshot.ageDays === null ? "—" : snapshot.ageDays.toFixed(2) + " " + t("ageUnit");
         const signIndex = snapshot.moonLongitude === null ? -1 : Math.floor(mod(snapshot.moonLongitude,360) / 30);
         el("lunar-sign").textContent = signIndex < 0 ? "—" : SIGNS[language][signIndex];
         el("lunar-manzil").textContent = snapshot.station
