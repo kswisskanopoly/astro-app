@@ -57,6 +57,7 @@
     </label>
     <button class="btn" id="lunar-prev" type="button" data-lunar-i18n="previous">Previous month</button>
     <button class="btn" id="lunar-next" type="button" data-lunar-i18n="following">Next month</button>
+    <button class="btn" id="lunar-export" type="button" data-lunar-i18n="exportCalendar">Export calendar (.ics)</button>
   </div>
   <div class="lunar-overview" aria-live="polite">
     <article class="lunar-stat"><span class="lunar-phase-symbol" aria-hidden="true">☾</span><span data-lunar-i18n="currentPhase">Current lunar phase</span><strong id="lunar-current-phase">—</strong></article>
@@ -66,7 +67,7 @@
     <article class="lunar-stat"><span data-lunar-i18n="manzil">Calculated Munazil</span><strong id="lunar-manzil">—</strong></article>
   </div>
   <div class="lunar-next"><span data-lunar-i18n="next">Next lunar phase</span><strong id="lunar-next-phase">—</strong></div>
-  <h3 style="margin-top:20px" data-lunar-i18n="calendar">Monthly phase calendar</h3>
+  <h3 class="lunar-calendar-heading" data-lunar-i18n="calendar">Monthly phase calendar</h3>
   <div class="lunar-events" id="lunar-events" aria-live="polite"><p class="lunar-empty" data-lunar-i18n="loading">Calculating lunar data…</p></div>
   <p class="lunar-status" id="lunar-status" role="status" aria-live="polite">Loading local astronomical calculations…</p>
   <p class="lunar-method" data-lunar-i18n="method">The 28 stations use ASTRO's documented equal-arc tropical-longitude convention. They are not observed star-boundary measurements.</p>
