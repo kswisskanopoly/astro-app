@@ -1,3 +1,5 @@
+import { answerWithAstroAI } from "../../_lib/live-ai.js";
+
 const json = (data, status = 200) => Response.json(data, {
   status,
   headers: {
@@ -312,10 +314,22 @@ export async function onRequestPost({ request, env }) {
         const languageChoice = parseLanguage(inboundText);
         if (languageChoice) await writeCustomerLanguage(env.DB, message.from, languageChoice);
         const currentLanguage = languageChoice || await readCustomerLanguage(env.DB, message.from);
-        const answer = languageChoice
-          ? localizedContent[languageChoice]?.change || "Your language is now English.\n\n" + localizedMenus.en
-          : currentLanguage ? localizedReply(message, currentLanguage) : languagePrompt();
-        await sendWhatsAppText(env, message.from, languageChoice ? answer + "\n\n" + localizedMenus[languageChoice] : answer);
+        let answer;
+        if (languageChoice) {
+          answer = (localizedContent[languageChoice]?.change || "Your language is now English.") + "\n\n" + localizedMenus[languageChoice];
+        } else if (!currentLanguage) {
+          answer = languagePrompt();
+        } else {
+          const simpleText = inboundText.toLowerCase();
+          const menuIntent = /^(hi|hello|hey|start|menu|0|1|2|3|4|5|6|7|about|moon|calendar|letters|huruf|quran|hadith|daily|names|support|human|zodiac|language|lang|change language|change langue|canza harshe|تغيير اللغة)$/.test(simpleText);
+          if (menuIntent) {
+            answer = localizedReply(message, currentLanguage);
+          } else {
+            const ai = await answerWithAstroAI(env, inboundText, currentLanguage);
+            answer = ai.answer;
+          }
+        }
+        await sendWhatsAppText(env, message.from, answer);
       } catch (error) {
         await env.DB.prepare("DELETE FROM astro_whatsapp_events WHERE message_id = ?").bind(message.id).run();
         throw error;
