@@ -35,7 +35,10 @@ test("phase labels cover the eight standard lunar phases", () => {
 });
 test("snapshot returns illumination, age, tropical longitude and ASTRO station", () => {
   const astronomy = fakeAstronomy();
-  const master = {manzilForLongitude: lon => ({id:17,name:"الإكليل",longitude:lon})};
+  const master = {
+    moonLongitude: () => 226.4,
+    manzilForLongitude: lon => ({id:17,name:"الإكليل",longitude:lon})
+  };
   const result = Lunar.getSnapshot(new Date(epochDate()), astronomy, master);
   assert.equal(result.phaseKey,"waxingCrescent");
   assert.equal(result.illumination,0.25);
