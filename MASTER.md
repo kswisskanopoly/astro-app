@@ -75,3 +75,100 @@
 
 ## Current asset status
 The Git branch previously inspected contained no JPG assets in `munazil/`; only a README and placeholder were present. Do not claim image completeness until the actual originals are committed and all 112 are loaded successfully.
+
+
+---
+
+## Owner-issued ASTRO ALL IN ONE requirements — 2027-01-02
+
+This section records the owner's complete all-in-one requirements. It supplements the existing implementation specification; it does not authorize importing or changing source knowledge.
+
+### 1. Authority, evidence and isolation
+- ASTRO calculates all astronomical data independently.
+- StellarAlmanac, AstroMansion and Pleroma (and any other reference platforms) are comparison and research sources only.
+- Their interpretations, horoscopes, meanings, medical claims, spiritual practices and devotional material must never automatically become ASTRO authoritative religious, cultural or educational content.
+- ASTRO authority consists only of the owner's original content and the 112 original images.
+- Never generate replacement images. Never import interpretations or other knowledge content without explicit owner approval.
+- Work target: ASTRO repository, PR #24. Preview verification must not touch production.
+- Resolve every outstanding verification issue before marking a preview ready.
+- Do not claim tested, verified or ready unless the relevant operation was actually run and evidence is available. Report PASS, FAIL, BLOCKED and NOT RUN separately.
+
+### 2. Canonical Manazil and 112-image register
+The exact owner-specified order is:
+1. الشرطين
+2. البطين
+3. الثريا
+4. الدبران
+5. الهقعة
+6. الهنعة
+7. الذراع
+8. النثرة
+9. الطرف
+10. الجبهة
+11. الزبرة
+12. الصرفة
+13. العواء
+14. السماك
+15. الغفر
+16. الزبانا
+17. الإكليل
+18. القلب
+19. الشولة
+20. النعائم
+21. البلدة
+22. سعد الذابح
+23. سعد بلع
+24. سعد السعود
+25. سعد الأخبية
+26. الفرغ المقدم
+27. الفرغ المؤخر
+28. الرشا
+
+Each Manzila has exactly four original-image categories:
+- (1/4) التوقعات
+- (2/4) النصائح الطبية
+- (3/4) المنزلة
+- (4/4) الدعاء والذكر
+
+Total: 28 × 4 = 112 original images.
+
+Image intake and extraction requirements:
+- Automatically identify the Manzila, category and all contents present in every supplied image.
+- Extract the FULL text verbatim. Never replace the text with a statement that it was extracted; never summarize or omit text.
+- Ignore dates and months when extracting the reusable content.
+- Convert entry and exit times supplied in GMT/UTC to West Africa Time: WAT = UTC + 1 hour.
+- Explicitly mark duplicates and missing images/records. Do not silently discard duplicates.
+- Do not fabricate missing content, devotional wording, Names of Allah, counts, medical claims, or historical/cultural material.
+
+Owner-reported extraction state (not an independent verification of unseen source images):
+- (1/28) الشرطين: entry 06:52 WAT; exit 05:46 WAT; Moon in Aries. (1/4) full; (3/4) full; (4/4) full. Supplied dhikr: يا الله 66، يا أول 37، يا آخر 801. Missing: (2/4) النصائح الطبية.
+- (2/28) البطين: entry 05:46 WAT; exit 03:55 WAT; Moon in Aries. All four categories complete. Supplied dhikr: يا بر يا بديع 288.
+- (3/28) الثريا: (2/4) النصائح الطبية is fully extracted as: energy in stomach, small and large intestine, gas, bloating, digestion. Waiting for (1/4), (3/4) and (4/4).
+- Current comparison position reported by owner: (17/28) الإكليل (Al-Iklil), Moon in Scorpio, followed by (18/28) القلب.
+- These extracted entry/exit values are source-record values. They must not be silently substituted for independently calculated astronomical transitions.
+
+### 3. Feature 1 — Independent astronomical engine
+- Refresh astronomical values hourly.
+- Calculate and display all eight lunar phases: New, Waxing Crescent, First Quarter, Waxing Gibbous, Full, Waning Gibbous, Last Quarter and Waning Crescent.
+- Calculate the illumination percentage of the visible lunar disc.
+- Render the illuminated lunar disc from calculated phase, illumination and orientation; do not use a generic phase icon as a substitute for the requested orientation-aware disc.
+- Calculate and display tropical zodiac sign, degree and ecliptic longitude for both Moon and Sun.
+- Determine Mercury Direct/Retrograde from the direction of change in geocentric ecliptic longitude, not from a fixed date table.
+- Calculate planetary positions and direct/retrograde motion from geocentric positions over time.
+- Planetary-hour timings must identify the calculation location, sunrise/sunset model, WAT timezone and formula.
+- Calculate upcoming events: next lunar phase, next Manzila transition, next Moon zodiac ingress and next Mercury station.
+- Provide a 30-day calendar containing phase, illumination, tropical sign, Manzila and Mercury status for each date.
+
+### 4. Feature 2 — Lunar mansion identification
+- Display the current Manzila number (1/28 through 28/28), current entry time, exit time and next Manzila transition in WAT.
+- The active model is explicitly the equal-sector model from 0° Aries tropical: 360° / 28 = 12°51′25.714… per sector (approximately 12°51′). This is a computational indexing convention, not an observation that the Moon is inside a star-marked asterism.
+- If a star-marked traditional-boundary model is ever added, identify it as a separate model with its own documented boundary data and validation. Never silently mix equal sectors and star-marked boundaries.
+- Verify all 28 transitions in canonical order, including 28 الرشا → 1 الشرطين. Transition tests must use the same longitude engine and transition-finding method as the live calculation.
+- Show the model, longitude, timestamp/time scale, WAT conversion and accuracy limitations alongside calculated results.
+
+### Verification status rules
+- Passing a synthetic upload/ZIP test does not establish that the 112 original owner images exist or are complete.
+- The 112/112 original-image release gate remains mandatory. Missing files must be listed exactly.
+- The 28 source entry times remain unverified until all source records are supplied and checked.
+- A passing test of the 28 calculated sector transitions does not verify source-image extraction or star-boundary astronomy.
+- Browser preview verification, security analysis, all requested planetary ephemeris features, orientation-aware lunar-disc rendering and the 30-day combined calendar remain separate acceptance items until individually implemented and evidenced.
