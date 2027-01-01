@@ -13,9 +13,12 @@ function fakeAstronomy() {
       const phaseOffset = angle / 360 * Lunar.SYNODIC_MONTH * 86400000;
       const cycle = Lunar.SYNODIC_MONTH * 86400000;
       const t = start.getTime();
-      const n = Math.ceil((t - base - phaseOffset) / cycle);
+      const offset = (t - base - phaseOffset) / cycle;
+      const n = limit < 0 ? Math.floor(offset) : Math.ceil(offset);
       const found = base + phaseOffset + n * cycle;
-      if ((found - t) / 86400000 > limit || (found - t) / 86400000 < 0) return null;
+      if (Math.abs((found - t) / 86400000) > Math.abs(limit)) return null;
+      if (limit >= 0 && found < t) return null;
+      if (limit < 0 && found > t) return null;
       return {date:new Date(found)};
     }
   };
