@@ -165,19 +165,19 @@
     return map.year + "-" + map.month;
   }
   function toICalendar(events, labelFor, stamp) {
-    const utc = date => date.toISOString().replace(/[-:]/g, "").replace(/\\.\\d{3}/, "");
-    const escapeText = value => String(value).replace(/\\\\/g, "\\\\\\").replace(/;/g, "\\\\;").replace(/,/g, "\\\\,").replace(/\\r?\\n/g, "\\\\n");
+    const utc = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const escapeText = value => String(value).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
     const created = utc(stamp || new Date());
     const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ASTRO//Lunar Calendar//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
     for (const event of events) {
       const start = utc(event.date);
-      const end = utc(new Date(event.date.getTime() + 30 * 60000));
+      const finish = utc(new Date(event.date.getTime() + 30 * 60000));
       const title = escapeText(labelFor(event.key));
       const uid = "astro-lunar-" + event.date.getTime() + "-" + event.angle + "@astro-app";
-      lines.push("BEGIN:VEVENT","UID:" + uid,"DTSTAMP:" + created,"DTSTART:" + start,"DTEND:" + end,"SUMMARY:" + title,"DESCRIPTION:" + escapeText("ASTRO calculated geocentric lunar phase event."),"END:VEVENT");
+      lines.push("BEGIN:VEVENT","UID:" + uid,"DTSTAMP:" + created,"DTSTART:" + start,"DTEND:" + finish,"SUMMARY:" + title,"DESCRIPTION:" + escapeText("ASTRO calculated geocentric lunar phase event."),"END:VEVENT");
     }
     lines.push("END:VCALENDAR");
-    return lines.join("\\r\\n") + "\\r\\n";
+    return lines.join("\r\n") + "\r\n";
   }
   function mount(options) {
     const doc = options.document || document;
