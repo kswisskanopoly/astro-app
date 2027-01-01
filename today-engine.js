@@ -171,7 +171,7 @@ function findBoundaryNear(jd,boundary,direction){
    let lo=Math.min(previousJd,currentJd),hi=Math.max(previousJd,currentJd);
    for(let k=0;k<40;k++){
     const mid=(lo+hi)/2,delta=signedAngleDelta(moonLongitude(mid),start);
-    if(direction>0?(delta>=target):(delta<=target))hi=mid;else lo=mid;
+    if(delta>=target)hi=mid;else lo=mid;
    }
    return (lo+hi)/2;
   }
