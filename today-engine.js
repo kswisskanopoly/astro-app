@@ -159,13 +159,23 @@ function manzilState(date){
  const next=findBoundaryNear(jd,nextBoundary,1);
  return {...state,entry:entry?dateFromJd(entry):null,exit:exit?dateFromJd(exit):null,previous:MANZIL[mod(state.id-2,28)],next:MANZIL[mod(state.id,28)],nextEntry:next?dateFromJd(next):null,previousEntry:prev?dateFromJd(prev):null};
 }
+function signedAngleDelta(value,origin){return mod(value-origin+180,360)-180;}
 function findBoundaryNear(jd,boundary,direction){
- const step=1/48;let pjd=jd,plon=moonLongitude(jd);
+ const step=1/48,start=moonLongitude(jd),target=signedAngleDelta(boundary,start);
+ let previousJd=jd,previousDelta=0;
  for(let i=1;i<=240;i++){
-  const cjd=jd+direction*i*step,clon=moonLongitude(cjd);
-  const crossed=direction>0?(plon<boundary&&clon>=boundary)||(boundary===0&&plon>350&&clon<10):(plon>boundary&&clon<=boundary)||(boundary===0&&plon<10&&clon>350);
-  if(crossed){let lo=Math.min(pjd,cjd),hi=Math.max(pjd,cjd);for(let k=0;k<35;k++){const mid=(lo+hi)/2,v=moonLongitude(mid);const after=boundary===0?(v<10):(v>=boundary);if(direction>0?(after):( !after))hi=mid;else lo=mid;}return (lo+hi)/2;}
-  pjd=cjd;plon=clon;
+  const currentJd=jd+direction*i*step;
+  const currentDelta=signedAngleDelta(moonLongitude(currentJd),start);
+  const crossed=direction>0?(previousDelta<target&&currentDelta>=target):(previousDelta>target&&currentDelta<=target);
+  if(crossed){
+   let lo=Math.min(previousJd,currentJd),hi=Math.max(previousJd,currentJd);
+   for(let k=0;k<40;k++){
+    const mid=(lo+hi)/2,delta=signedAngleDelta(moonLongitude(mid),start);
+    if(direction>0?(delta>=target):(delta<=target))hi=mid;else lo=mid;
+   }
+   return (lo+hi)/2;
+  }
+  previousJd=currentJd;previousDelta=currentDelta;
  }
  return null;
 }
