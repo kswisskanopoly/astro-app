@@ -1,3 +1,4 @@
+// Regression coverage for local lunar calculations and iCalendar export.
 import test from "node:test";
 import assert from "node:assert/strict";
 import Lunar from "../lunar-calendar.js";
