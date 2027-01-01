@@ -114,14 +114,19 @@
     const previousDate = previousNew ? asDate(previousNew) : null;
     const nextDate = nextNew ? asDate(nextNew) : null;
     const ageDays = previousDate ? (date.getTime() - previousDate.getTime()) / 86400000 : null;
+    if (!astroMaster || typeof astroMaster.moonLongitude !== "function" ||
+        typeof astroMaster.manzilForLongitude !== "function") {
+      throw new Error("ASTRO's canonical Meeus lunar engine is unavailable.");
+    }
+    const jd = date.getTime() / 86400000 + 2440587.5;
+    const moonLongitude = astroMaster.moonLongitude(jd);
     const geo = typeof astronomy.EclipticGeoMoon === "function" ? astronomy.EclipticGeoMoon(date) : null;
-    const station = geo && astroMaster && typeof astroMaster.manzilForLongitude === "function"
-      ? astroMaster.manzilForLongitude(geo.lon) : null;
+    const station = astroMaster.manzilForLongitude(moonLongitude);
     return {
       date: new Date(date.getTime()), phaseAngle, phaseKey: phaseKey(phaseAngle),
       illumination: Math.max(0, Math.min(1, illumination.phase_fraction)),
       ageDays, previousNewMoon: previousDate, nextNewMoon: nextDate,
-      moonLongitude: geo && Number.isFinite(geo.lon) ? geo.lon : null,
+      moonLongitude,
       moonLatitude: geo && Number.isFinite(geo.lat) ? geo.lat : null,
       station
     };
