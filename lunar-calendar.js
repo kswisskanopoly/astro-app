@@ -18,7 +18,7 @@
   const TEXT = {
     en: {
       title: "ASTRO Lunar Calendar", intro: "Live lunar phase, illumination, lunar age and the calculated 28 Munazil position.",
-      currentPhase: "Current lunar phase", ageUnit: "days",
+      currentPhase: "Current lunar phase", ageUnit: "days", exportCalendar: "Export calendar (.ics)",
       newMoon: "New Moon", waxingCrescent: "Waxing crescent", firstQuarter: "First quarter",
       waxingGibbous: "Waxing gibbous", fullMoon: "Full Moon", waningGibbous: "Waning gibbous",
       lastQuarter: "Last quarter", waningCrescent: "Waning crescent", illumination: "Illumination",
@@ -32,7 +32,7 @@
     },
     ar: {
       title: "التقويم القمري ASTRO", intro: "طور القمر والإضاءة وعمر القمر والمنزلة الحسابية الحالية.",
-      currentPhase: "طور القمر الحالي", ageUnit: "يوم",
+      currentPhase: "طور القمر الحالي", ageUnit: "يوم", exportCalendar: "تصدير التقويم (.ics)",
       newMoon: "المحاق", waxingCrescent: "هلال متزايد", firstQuarter: "التربيع الأول",
       waxingGibbous: "أحدب متزايد", fullMoon: "البدر", waningGibbous: "أحدب متناقص",
       lastQuarter: "التربيع الأخير", waningCrescent: "هلال متناقص", illumination: "الإضاءة",
@@ -46,7 +46,7 @@
     },
     ha: {
       title: "Kalanda Wata ta ASTRO", intro: "Matakin wata, haskensa, shekarun watan da gidan wata na lissafi.",
-      currentPhase: "Matakin wata na yanzu", ageUnit: "kwanaki",
+      currentPhase: "Matakin wata na yanzu", ageUnit: "kwanaki", exportCalendar: "Fitar da kalanda (.ics)",
       newMoon: "Sabon wata", waxingCrescent: "Jinjirin wata mai ƙaruwa", firstQuarter: "Rabin farko",
       waxingGibbous: "Wata mai ƙaruwa", fullMoon: "Cikakken wata", waningGibbous: "Wata mai raguwa",
       lastQuarter: "Rabin ƙarshe", waningCrescent: "Jinjirin wata mai raguwa", illumination: "Hasken wata",
@@ -60,7 +60,7 @@
     },
     fr: {
       title: "Calendrier lunaire ASTRO", intro: "Phase lunaire, illumination, âge de la Lune et position calculée parmi les 28 manazil.",
-      currentPhase: "Phase lunaire actuelle", ageUnit: "jours",
+      currentPhase: "Phase lunaire actuelle", ageUnit: "jours", exportCalendar: "Exporter le calendrier (.ics)",
       newMoon: "Nouvelle Lune", waxingCrescent: "Premier croissant", firstQuarter: "Premier quartier",
       waxingGibbous: "Gibbeuse croissante", fullMoon: "Pleine Lune", waningGibbous: "Gibbeuse décroissante",
       lastQuarter: "Dernier quartier", waningCrescent: "Dernier croissant", illumination: "Illumination",
@@ -164,6 +164,21 @@
     const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
     return map.year + "-" + map.month;
   }
+  function toICalendar(events, labelFor, stamp) {
+    const utc = date => date.toISOString().replace(/[-:]/g, "").replace(/\\.\\d{3}/, "");
+    const escapeText = value => String(value).replace(/\\\\/g, "\\\\\\").replace(/;/g, "\\\\;").replace(/,/g, "\\\\,").replace(/\\r?\\n/g, "\\\\n");
+    const created = utc(stamp || new Date());
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ASTRO//Lunar Calendar//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+    for (const event of events) {
+      const start = utc(event.date);
+      const end = utc(new Date(event.date.getTime() + 30 * 60000));
+      const title = escapeText(labelFor(event.key));
+      const uid = "astro-lunar-" + event.date.getTime() + "-" + event.angle + "@astro-app";
+      lines.push("BEGIN:VEVENT","UID:" + uid,"DTSTAMP:" + created,"DTSTART:" + start,"DTEND:" + end,"SUMMARY:" + title,"DESCRIPTION:" + escapeText("ASTRO calculated geocentric lunar phase event."),"END:VEVENT");
+    }
+    lines.push("END:VCALENDAR");
+    return lines.join("\\r\\n") + "\\r\\n";
+  }
   function mount(options) {
     const doc = options.document || document;
     const astronomy = options.astronomy || root.Astronomy;
@@ -176,6 +191,7 @@
     let selectedMonth = monthKey(new Date(), Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos");
     let eventCacheYear = null;
     let eventCache = [];
+    let displayedEvents = [];
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos";
     const localeFor = lang => ({en:"en-GB",ar:"ar",ha:"ha-Latn-NG",fr:"fr-FR"}[lang] || "en-GB");
     const t = key => (TEXT[language] || TEXT.en)[key] || TEXT.en[key] || key;
@@ -199,6 +215,7 @@
         const map = Object.fromEntries(p.map(x => [x.type, x.value]));
         return Number(map.year) === year && Number(map.month) === month;
       });
+      displayedEvents = monthEvents;
       const list = el("lunar-events");
       list.replaceChildren();
       if (!monthEvents.length) {
@@ -256,12 +273,25 @@
     });
     el("lunar-prev").addEventListener("click", () => changeMonth(-1));
     el("lunar-next").addEventListener("click", () => changeMonth(1));
+    el("lunar-export").addEventListener("click", () => {
+      if (!displayedEvents.length) return;
+      const content = toICalendar(displayedEvents, key => t(key));
+      const blob = new Blob([content], {type:"text/calendar;charset=utf-8"});
+      const url = root.URL.createObjectURL(blob);
+      const link = doc.createElement("a");
+      link.href = url;
+      link.download = "astro-lunar-calendar-" + selectedMonth + ".ics";
+      doc.body.appendChild(link);
+      link.click();
+      link.remove();
+      root.setTimeout(() => root.URL.revokeObjectURL(url), 1000);
+    });
     el("lunar-month").value = selectedMonth;
     updateLanguage();
     const timer = root.setInterval ? root.setInterval(render, 60000) : null;
     return { render, destroy() { if (timer !== null && root.clearInterval) root.clearInterval(timer); } };
   }
-  return Object.freeze({ PHASES, SYNODIC_MONTH, phaseKey, asDate, getSnapshot, getYearEvents, formatDate, monthKey, mount });
+  return Object.freeze({ PHASES, SYNODIC_MONTH, phaseKey, asDate, getSnapshot, getYearEvents, formatDate, monthKey, toICalendar, mount });
 });
 (function(root) {
   if (!root || !root.document) return;
