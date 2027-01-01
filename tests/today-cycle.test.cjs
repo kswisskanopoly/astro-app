@@ -2,70 +2,88 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const E = require("../today-engine.js");
+const A = require("../today-engine.js");
 
-const cases = [
-  ["2027-01-01", 17, "الإكليل"],
-  ["2027-01-02", 18, "القلب"],
-  ["2027-01-03", 19, "الشولة"],
-  ["2027-01-12", 28, "الرشا"],
-  ["2027-01-13", 1, "الشرطان"]
-];
+test("Meeus Chapter 47 reference: 1992-04-12 00:00 TD", () => {
+  assert.ok(Math.abs(A.moonLongitude(2448724.5) - 133.162655) < 0.002,
+    "expected 133.162655°, got " + A.moonLongitude(2448724.5));
+});
 
-for (const [date, id, name] of cases) {
-  test(date + " maps to " + id + "/28 " + name, () => {
-    assert.deepEqual(E.manzilForDate(date), {
-      id, total: 28, name, days: E.dayDifference(date)
-    });
-  });
-}
+test("2027-01-01 daytime anchor resolves from calculated longitude", () => {
+  const instant = new Date("2027-01-01T11:00:00.000Z"); // noon Africa/Lagos
+  const state = A.manzilState(instant);
+  assert.equal(state.id, 17, "expected 17/28 الإكليل; calculated " + state.id + "/28 " + state.name +
+    " at longitude " + state.longitude.toFixed(6) + "°");
+  assert.equal(state.name, "الإكليل");
+  assert.ok(state.entry instanceof Date && state.exit instanceof Date);
+  assert.ok(state.entry < instant && state.exit > instant);
+  assert.equal(A.manzilForLongitude(A.moonLongitude(instant.getTime()/86400000+2440587.5)).id,17);
+});
 
-test("the cycle is deterministic for every day of 2027 and wraps every 28 days", () => {
-  const counts = Array(28).fill(0);
-  for (let day = 0; day < 365; day += 1) {
-    const date = new Date(Date.UTC(2027, 0, 1 + day)).toISOString().slice(0, 10);
-    const result = E.manzilForDate(date);
-    assert.equal(result.id, ((16 + day) % 28) + 1);
-    counts[result.id - 1] += 1;
+test("Manzil transitions progress through 18 القلب and 19 الشولة by calculated entry time", () => {
+  const start = new Date("2027-01-01T11:00:00.000Z");
+  const first = A.manzilState(start);
+  assert.equal(first.id,17);
+  assert.equal(first.next,"القلب");
+  assert.ok(first.nextEntry instanceof Date);
+  const second = A.manzilState(first.nextEntry.getTime()+60000);
+  assert.equal(second.id,18);
+  assert.equal(second.name,"القلب");
+  assert.equal(second.next,"الشولة");
+  assert.ok(second.nextEntry instanceof Date && second.nextEntry > first.nextEntry);
+  const third = A.manzilState(second.nextEntry.getTime()+60000);
+  assert.equal(third.id,19);
+  assert.equal(third.name,"الشولة");
+});
+
+test("28 equal ecliptic sectors wrap from Manzil 28 to 1", () => {
+  assert.equal(A.manzilForLongitude(359.999).id,28);
+  assert.equal(A.manzilForLongitude(0).id,1);
+  assert.equal(A.manzilForLongitude(360/28).id,2);
+  assert.ok(Math.abs(360/28 - 12.8571428571) < 1e-9);
+});
+
+test("Moon zodiac is 12 equal 30-degree sectors", () => {
+  for(let sign=1;sign<=12;sign++) assert.equal(A.manzilForLongitude((sign-1)*30+0.1).sign,sign);
+});
+
+test("Lagos sunrise and sunset are computed locally for 2027-01-01", () => {
+  const day = new Date("2027-01-01T12:00:00.000Z");
+  const e = A.getSunEvents(day,6.5244,3.3792);
+  assert.ok(e.sunrise instanceof Date && e.sunset instanceof Date && e.nextSunrise instanceof Date);
+  assert.ok(e.sunrise < e.sunset && e.sunset < e.nextSunrise);
+  assert.ok(e.sunrise.getUTCHours() >= 5 && e.sunrise.getUTCHours() <= 8);
+  assert.ok(e.sunset.getUTCHours() >= 16 && e.sunset.getUTCHours() <= 19);
+});
+
+test("Chaldean weekday rulers are correct in Africa/Lagos", () => {
+  const expected=[3,6,2,5,1,4,0];
+  for(let d=0;d<7;d++){
+    const date=new Date(Date.UTC(2027,0,3+d,12));
+    assert.equal(A.DAY_RULER[A.weekdayIndex(date)],expected[d]);
   }
-  assert.equal(counts.reduce((sum, count) => sum + count, 0), 365);
-  assert.ok(counts.every(count => count === 13 || count === 14));
-  assert.deepEqual(E.manzilForDate("2027-12-31"), { id: 17, total: 28, name: "الإكليل", days: 364 });
+  assert.deepEqual(A.PLANETS.map(x=>x[0]),["زحل","المشتري","المريخ","الشمس","الزهرة","عطارد","القمر"]);
 });
 
-test("Africa/Lagos date detection crosses midnight at WAT (UTC+1)", () => {
-  assert.equal(E.dateInLagos(new Date("2026-12-31T23:30:00.000Z")), "2027-01-01");
-  assert.equal(E.dateInLagos(new Date("2027-01-01T23:30:00.000Z")), "2027-01-02");
+test("all 112 original image filenames are enumerated exactly once", () => {
+  const files=A.allImageFiles();
+  assert.equal(files.length,112);
+  assert.equal(new Set(files).size,112);
+  assert.equal(files[0],"01-1.jpg");
+  assert.equal(files[111],"28-4.jpg");
 });
 
-test("rejects dates outside the 2027 picker range and invalid calendar dates", () => {
-  for (const value of ["2026-12-31", "2028-01-01", "2027-02-29", "2027-13-01", "not-a-date"]) {
-    assert.equal(E.validDateString(value), false, value);
-    assert.throws(() => E.manzilForDate(value), RangeError);
-  }
+test("112/112 original image files exist (release gate)", () => {
+  const folder=path.join(__dirname,"..","munazil");
+  const missing=A.allImageFiles().filter(f=>!fs.existsSync(path.join(folder,f)));
+  assert.deepEqual(missing,[],"Missing original image filenames only:\\n"+missing.join("\\n"));
 });
 
-test("the 28 Arabic names and 12 zodiac names are preserved in order", () => {
-  assert.equal(E.MANZIL_NAMES.length, 28);
-  assert.equal(E.MANZIL_NAMES[0], "الشرطان");
-  assert.equal(E.MANZIL_NAMES[16], "الإكليل");
-  assert.equal(E.MANZIL_NAMES[27], "الرشا");
-  assert.deepEqual(E.ZODIAC_NAMES, [
-    "الحمل", "الثور", "الجوزاء", "السرطان", "الأسد", "العذراء",
-    "الميزان", "العقرب", "القوس", "الجدي", "الدلو", "الحوت"
-  ]);
-});
-
-test("all 112 expected source image filenames are enumerated without regeneration", () => {
-  const names = E.allImageFilenames();
-  assert.equal(names.length, 112);
-  assert.equal(names[0], "01-1.jpg");
-  assert.equal(names[67], "17-4.jpg");
-  assert.equal(names[111], "28-4.jpg");
-});
-
-test("all 112 original JPG assets exist in munazil/ (required release gate)", () => {
-  const folder = path.join(__dirname, "..", "munazil");
-  const missing = E.allImageFilenames().filter(name => !fs.existsSync(path.join(folder, name)));
-  assert.deepEqual(missing, [], "Missing original image files only: " + missing.join(", "));
+test("MASTER specification and image manifest are committed", () => {
+  const root=path.join(__dirname,"..");
+  const master=fs.readFileSync(path.join(root,"MASTER.md"),"utf8");
+  const index=JSON.parse(fs.readFileSync(path.join(root,"munazil-index.json"),"utf8"));
+  assert.match(master,/Meeus/);
+  assert.equal(index.images.length,112);
+  assert.equal(index.expectedCount,112);
 });
