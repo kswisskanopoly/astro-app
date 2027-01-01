@@ -9,7 +9,7 @@ const TAU=Math.PI*2, RAD=Math.PI/180, DAY=86400000;
 const MANZIL=["الشرطان","البطين","الثريا","الدبران","الهقعة","الهنعة","الذراع","النثرة","الطرف","الجبهة","الزبرة","الصرفة","العواء","السماك","الغفر","الزبانا","الإكليل","القلب","الشولة","النعائم","البلدة","سعد الذابح","سعد البلع","سعد السعود","سعد الأخبية","الفرغ المقدم","الفرغ المؤخر","الرشا"];
 const ZODIAC=["الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"];
 const PLANETS=[["زحل","Saturn"],["المشتري","Jupiter"],["المريخ","Mars"],["الشمس","Sun"],["الزهرة","Venus"],["عطارد","Mercury"],["القمر","Moon"]];
-const DAY_RULER=[3,6, Mars=2,5,1,4,0]; // Sunday..Saturday; indices into Chaldean sequence
+const DAY_RULER=[3,6,2,5,1,4,0]; // Sunday..Saturday; indices into Chaldean sequence
 const LR=[
     [0,  0,  1,  0, 6288774.0, -20905355.0],
     [2,  0, -1,  0, 1274027.0,  -3699111.0],
@@ -121,7 +121,6 @@ function getSunEvents(date,lat,lon){
 }
 function chaldeanHour(date,sunrise,sunset,nextSunrise){
  if(!sunrise||!sunset||!nextSunrise)return null;
- const weekday=+new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date) && 0;
  const dayIndex=new Date(date.toLocaleString("en-US",{timeZone:"Africa/Lagos"})).getDay();
  const ruler=DAY_RULER[dayIndex];
  const now=date.getTime(),rise=sunrise.getTime(),set=sunset.getTime(),next=nextSunrise.getTime();
