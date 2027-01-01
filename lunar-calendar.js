@@ -1,0 +1,246 @@
+/* ASTRO Lunar Calendar
+ * Uses the repository's vendored Astronomy Engine and canonical ASTRO_MASTER
+ * Munazil classifier. All calculations run locally; no external API/key required.
+ */
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.ASTRO_LUNAR_CALENDAR = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function() {
+  "use strict";
+  const PHASES = [
+    { angle: 0, key: "newMoon", icon: "●" },
+    { angle: 90, key: "firstQuarter", icon: "◐" },
+    { angle: 180, key: "fullMoon", icon: "○" },
+    { angle: 270, key: "lastQuarter", icon: "◑" }
+  ];
+  const SYNODIC_MONTH = 29.530588853;
+  const TEXT = {
+    en: {
+      title: "ASTRO Lunar Calendar", intro: "Live lunar phase, illumination, lunar age and the calculated 28 Munazil position.",
+      newMoon: "New Moon", waxingCrescent: "Waxing crescent", firstQuarter: "First quarter",
+      waxingGibbous: "Waxing gibbous", fullMoon: "Full Moon", waningGibbous: "Waning gibbous",
+      lastQuarter: "Last quarter", waningCrescent: "Waning crescent", illumination: "Illumination",
+      age: "Lunar age", moonSign: "Tropical Moon sign", manzil: "Calculated Munazil",
+      next: "Next lunar phase", calendar: "Monthly phase calendar", month: "Month",
+      previous: "Previous month", following: "Next month", eventTime: "Local event time",
+      source: "Local Astronomy Engine calculation · geocentric phase · device time zone",
+      method: "The 28 stations use ASTRO's documented equal-arc tropical-longitude convention. They are not observed star-boundary measurements.",
+      loading: "Calculating lunar data…", unavailable: "Astronomy data is unavailable. Reload the page and try again.",
+      noEvents: "No phase events found for this month.", percent: "%"
+    },
+    ar: {
+      title: "التقويم القمري ASTRO", intro: "طور القمر والإضاءة وعمر القمر والمنزلة الحسابية الحالية.",
+      newMoon: "المحاق", waxingCrescent: "هلال متزايد", firstQuarter: "التربيع الأول",
+      waxingGibbous: "أحدب متزايد", fullMoon: "البدر", waningGibbous: "أحدب متناقص",
+      lastQuarter: "التربيع الأخير", waningCrescent: "هلال متناقص", illumination: "الإضاءة",
+      age: "عمر القمر", moonSign: "برج القمر الاستوائي", manzil: "المنزلة الحسابية",
+      next: "الطور القمري التالي", calendar: "تقويم أطوار القمر الشهري", month: "الشهر",
+      previous: "الشهر السابق", following: "الشهر التالي", eventTime: "التوقيت المحلي للحدث",
+      source: "حساب محلي بواسطة Astronomy Engine · طور قمري مركزي · المنطقة الزمنية للجهاز",
+      method: "المنازل الـ28 تعتمد تقسيم ASTRO الزاوي المتساوي للطول الاستوائي، ولا تمثل قياس حدود النجوم المرصودة.",
+      loading: "جارٍ حساب البيانات القمرية…", unavailable: "بيانات الفلك غير متاحة. أعد تحميل الصفحة وحاول مجدداً.",
+      noEvents: "لا توجد أطوار في هذا الشهر.", percent: "%"
+    },
+    ha: {
+      title: "Kalanda Wata ta ASTRO", intro: "Matakin wata, haskensa, shekarun watan da gidan wata na lissafi.",
+      newMoon: "Sabon wata", waxingCrescent: "Jinjirin wata mai ƙaruwa", firstQuarter: "Rabin farko",
+      waxingGibbous: "Wata mai ƙaruwa", fullMoon: "Cikakken wata", waningGibbous: "Wata mai raguwa",
+      lastQuarter: "Rabin ƙarshe", waningCrescent: "Jinjirin wata mai raguwa", illumination: "Hasken wata",
+      age: "Shekarun wata", moonSign: "Alamar watan tropical", manzil: "Gidan wata na lissafi",
+      next: "Matakin wata na gaba", calendar: "Kalanda na matakan wata", month: "Wata",
+      previous: "Watan baya", following: "Watan gaba", eventTime: "Lokacin taron a yankinka",
+      source: "Lissafi a na'ura ta Astronomy Engine · lokacin wata na tsakiya · agogon na'ura",
+      method: "Gidaje 28 suna amfani da rabe-raben kusurwar ASTRO; ba ma'aunin iyakokin taurari da ido ba ne.",
+      loading: "Ana lissafin bayanan wata…", unavailable: "Ba a samu bayanan falaki ba. Sake buɗe shafin.",
+      noEvents: "Ba a sami wani matakin wata a wannan watan ba.", percent: "%"
+    },
+    fr: {
+      title: "Calendrier lunaire ASTRO", intro: "Phase lunaire, illumination, âge de la Lune et position calculée parmi les 28 manazil.",
+      newMoon: "Nouvelle Lune", waxingCrescent: "Premier croissant", firstQuarter: "Premier quartier",
+      waxingGibbous: "Gibbeuse croissante", fullMoon: "Pleine Lune", waningGibbous: "Gibbeuse décroissante",
+      lastQuarter: "Dernier quartier", waningCrescent: "Dernier croissant", illumination: "Illumination",
+      age: "Âge lunaire", moonSign: "Signe lunaire tropical", manzil: "Manzil calculée",
+      next: "Prochaine phase lunaire", calendar: "Calendrier mensuel des phases", month: "Mois",
+      previous: "Mois précédent", following: "Mois suivant", eventTime: "Heure locale de l'événement",
+      source: "Calcul local Astronomy Engine · phase géocentrique · fuseau de l'appareil",
+      method: "Les 28 stations utilisent la division angulaire égale tropicale d'ASTRO, et non des limites stellaires observées.",
+      loading: "Calcul des données lunaires…", unavailable: "Données astronomiques indisponibles. Rechargez la page.",
+      noEvents: "Aucune phase trouvée pour ce mois.", percent: "%"
+    }
+  };
+  const SIGNS = {
+    en: ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],
+    ar: ["الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"],
+    ha: ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],
+    fr: ["Bélier","Taureau","Gémeaux","Cancer","Lion","Vierge","Balance","Scorpion","Sagittaire","Capricorne","Verseau","Poissons"]
+  };
+  const mod = (n, m) => ((n % m) + m) % m;
+  function phaseKey(angle) {
+    const a = mod(Number(angle), 360);
+    if (a < 22.5 || a >= 337.5) return "newMoon";
+    if (a < 67.5) return "waxingCrescent";
+    if (a < 112.5) return "firstQuarter";
+    if (a < 157.5) return "waxingGibbous";
+    if (a < 202.5) return "fullMoon";
+    if (a < 247.5) return "waningGibbous";
+    if (a < 292.5) return "lastQuarter";
+    return "waningCrescent";
+  }
+  function asDate(value) {
+    if (value instanceof Date) return value;
+    if (value && value.date instanceof Date) return value.date;
+    if (value && typeof value.toDate === "function") return value.toDate();
+    if (value && Number.isFinite(value.ut)) return new Date((value.ut - 2440587.5) * 86400000);
+    return new Date(value);
+  }
+  function getSnapshot(date, astronomy, astroMaster) {
+    if (!astronomy || typeof astronomy.MoonPhase !== "function" ||
+        typeof astronomy.Illumination !== "function" ||
+        typeof astronomy.SearchMoonPhase !== "function") {
+      throw new Error("Astronomy Engine lunar functions are unavailable.");
+    }
+    const phaseAngle = mod(astronomy.MoonPhase(date), 360);
+    const illumination = astronomy.Illumination("Moon", date);
+    if (!illumination || !Number.isFinite(illumination.phase_fraction)) {
+      throw new Error("Moon illumination could not be calculated.");
+    }
+    const previousNew = astronomy.SearchMoonPhase(0, date, -35);
+    const nextNew = astronomy.SearchMoonPhase(0, date, 35);
+    const previousDate = previousNew ? asDate(previousNew) : null;
+    const nextDate = nextNew ? asDate(nextNew) : null;
+    const ageDays = previousDate ? (date.getTime() - previousDate.getTime()) / 86400000 : null;
+    const geo = typeof astronomy.EclipticGeoMoon === "function" ? astronomy.EclipticGeoMoon(date) : null;
+    const station = geo && astroMaster && typeof astroMaster.manzilForLongitude === "function"
+      ? astroMaster.manzilForLongitude(geo.lon) : null;
+    return {
+      date: new Date(date.getTime()), phaseAngle, phaseKey: phaseKey(phaseAngle),
+      illumination: Math.max(0, Math.min(1, illumination.phase_fraction)),
+      ageDays, previousNewMoon: previousDate, nextNewMoon: nextDate,
+      moonLongitude: geo && Number.isFinite(geo.lon) ? geo.lon : null,
+      moonLatitude: geo && Number.isFinite(geo.lat) ? geo.lat : null,
+      station
+    };
+  }
+  function getYearEvents(year, astronomy) {
+    const y = Number(year);
+    if (!Number.isInteger(y) || y < 1800 || y > 2400) throw new RangeError("Year must be between 1800 and 2400.");
+    if (!astronomy || typeof astronomy.SearchMoonPhase !== "function") throw new Error("Astronomy Engine phase search is unavailable.");
+    const start = new Date(Date.UTC(y, 0, 1) - 2 * 86400000);
+    const end = new Date(Date.UTC(y + 1, 0, 1));
+    const events = [];
+    for (const phase of PHASES) {
+      let cursor = start;
+      for (let guard = 0; guard < 16; guard++) {
+        const found = astronomy.SearchMoonPhase(phase.angle, cursor, 35);
+        if (!found) break;
+        const date = asDate(found);
+        if (!Number.isFinite(date.getTime()) || date >= end) break;
+        if (date >= start && date.getUTCFullYear() === y) {
+          events.push({ date, angle: phase.angle, key: phase.key });
+        }
+        cursor = new Date(date.getTime() + 6 * 3600000);
+      }
+    }
+    return events.sort((a, b) => a.date - b.date);
+  }
+  function formatDate(date, locale, timeZone, includeTime) {
+    return new Intl.DateTimeFormat(locale, {
+      timeZone, year: "numeric", month: "short", day: "numeric",
+      ...(includeTime ? { hour: "2-digit", minute: "2-digit", hour12: false } : {})
+    }).format(date);
+  }
+  function monthKey(date, timeZone) {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit" }).formatToParts(date);
+    const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+    return map.year + "-" + map.month;
+  }
+  function mount(options) {
+    const doc = options.document || document;
+    const astronomy = options.astronomy || root.Astronomy;
+    const astroMaster = options.astroMaster || root.ASTRO_MASTER;
+    const ids = ["lunar-language","lunar-month","lunar-current-phase","lunar-illumination",
+      "lunar-age","lunar-sign","lunar-manzil","lunar-next-phase","lunar-events","lunar-status"];
+    const el = id => doc.getElementById(id);
+    if (ids.some(id => !el(id))) return false;
+    let language = "en";
+    let selectedMonth = monthKey(new Date(), Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos");
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos";
+    const localeFor = lang => ({en:"en-GB",ar:"ar",ha:"ha-Latn-NG",fr:"fr-FR"}[lang] || "en-GB");
+    const t = key => (TEXT[language] || TEXT.en)[key] || TEXT.en[key] || key;
+    const currentDate = () => new Date();
+    function updateLanguage() {
+      const rtl = language === "ar";
+      const section = el("lunar-calendar");
+      section.lang = language;
+      section.dir = rtl ? "rtl" : "ltr";
+      doc.querySelectorAll("[data-lunar-i18n]").forEach(node => {
+        const key = node.getAttribute("data-lunar-i18n");
+        if (key) node.textContent = t(key);
+      });
+      el("lunar-language").value = language;
+      render();
+    }
+    function renderEvents(events) {
+      const [year, month] = selectedMonth.split("-").map(Number);
+      const monthEvents = events.filter(event => {
+        const p = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit" }).formatToParts(event.date);
+        const map = Object.fromEntries(p.map(x => [x.type, x.value]));
+        return Number(map.year) === year && Number(map.month) === month;
+      });
+      const list = el("lunar-events");
+      list.replaceChildren();
+      if (!monthEvents.length) {
+        const p = doc.createElement("p"); p.className = "lunar-empty"; p.textContent = t("noEvents"); list.appendChild(p); return;
+      }
+      for (const event of monthEvents) {
+        const item = doc.createElement("article"); item.className = "lunar-event";
+        const icon = doc.createElement("span"); icon.className = "lunar-event-icon"; icon.setAttribute("aria-hidden","true"); icon.textContent = PHASES.find(p => p.angle === event.angle).icon;
+        const name = doc.createElement("strong"); name.textContent = t(event.key);
+        const time = doc.createElement("time"); time.dateTime = event.date.toISOString(); time.textContent = formatDate(event.date, localeFor(language), zone, true);
+        item.append(icon, name, time); list.appendChild(item);
+      }
+    }
+    function render() {
+      try {
+        const now = currentDate();
+        const snapshot = getSnapshot(now, astronomy, astroMaster);
+        const events = getYearEvents(Number(selectedMonth.slice(0,4)), astronomy);
+        el("lunar-current-phase").textContent = t(snapshot.phaseKey);
+        el("lunar-illumination").textContent = (snapshot.illumination * 100).toFixed(1) + t("percent");
+        el("lunar-age").textContent = snapshot.ageDays === null ? "—" : snapshot.ageDays.toFixed(2) + " days";
+        const signIndex = snapshot.moonLongitude === null ? -1 : Math.floor(mod(snapshot.moonLongitude,360) / 30);
+        el("lunar-sign").textContent = signIndex < 0 ? "—" : SIGNS[language][signIndex];
+        el("lunar-manzil").textContent = snapshot.station
+          ? "(" + snapshot.station.id + "/28) " + snapshot.station.name : "—";
+        const upcoming = events.find(event => event.date > now);
+        el("lunar-next-phase").textContent = upcoming
+          ? t(upcoming.key) + " · " + formatDate(upcoming.date, localeFor(language), zone, true) : "—";
+        renderEvents(events);
+        el("lunar-status").textContent = t("source") + " · " + zone;
+        el("lunar-status").className = "lunar-status";
+      } catch (error) {
+        el("lunar-status").textContent = t("unavailable");
+        el("lunar-status").className = "lunar-status is-error";
+      }
+    }
+    function changeMonth(delta) {
+      const [year, month] = selectedMonth.split("-").map(Number);
+      const date = new Date(Date.UTC(year, month - 1 + delta, 1));
+      selectedMonth = date.getUTCFullYear() + "-" + String(date.getUTCMonth()+1).padStart(2,"0");
+      el("lunar-month").value = selectedMonth;
+      render();
+    }
+    el("lunar-language").addEventListener("change", event => { language = event.target.value; updateLanguage(); });
+    el("lunar-month").addEventListener("change", event => {
+      if (/^\d{4}-\d{2}$/.test(event.target.value)) { selectedMonth = event.target.value; render(); }
+    });
+    el("lunar-prev").addEventListener("click", () => changeMonth(-1));
+    el("lunar-next").addEventListener("click", () => changeMonth(1));
+    el("lunar-month").value = selectedMonth;
+    updateLanguage();
+    const timer = root.setInterval ? root.setInterval(render, 60000) : null;
+    return { render, destroy() { if (timer !== null && root.clearInterval) root.clearInterval(timer); } };
+  }
+  return Object.freeze({ PHASES, SYNODIC_MONTH, phaseKey, asDate, getSnapshot, getYearEvents, formatDate, monthKey, mount });
+});
