@@ -112,15 +112,15 @@ function localDateParts(date,timeZone){
  const o=Object.fromEntries(p.map(x=>[x.type,x.value]));return {year:+o.year,month:+o.month,day:+o.day,iso:o.year+"-"+o.month+"-"+o.day};
 }
 function zonedNoon(parts){return new Date(Date.UTC(parts.year,parts.month-1,parts.day,12));}
-function getSunEvents(date,lat,lon){
- const p=localDateParts(date,"Africa/Lagos"),d=zonedNoon(p);
+function getSunEvents(date,lat,lon,timeZone="Africa/Lagos"){
+ const p=localDateParts(date,timeZone),d=zonedNoon(p);
  const sunrise=solarEventUtc(d,lat,lon,true),sunset=solarEventUtc(d,lat,lon,false);
  const nextSunrise=solarEventUtc(new Date(Date.UTC(p.year,p.month-1,p.day+1,12)),lat,lon,true);
  const previousSunset=solarEventUtc(new Date(Date.UTC(p.year,p.month-1,p.day-1,12)),lat,lon,false);
  return {sunrise,sunset,nextSunrise,previousSunset};
 }
-function weekdayIndex(date){const key=new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Lagos",weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}
-function chaldeanHour(date,sunrise,sunset,nextSunrise,previousSunset){
+function weekdayIndex(date,timeZone="Africa/Lagos"){const key=new Intl.DateTimeFormat("en-US",{timeZone,weekday:"short"}).format(date);return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(key);}
+function chaldeanHour(date,sunrise,sunset,nextSunrise,previousSunset,timeZone="Africa/Lagos"){
  if(!sunrise||!sunset||!nextSunrise||!previousSunset)return null;
  const now=date.getTime(),rise=sunrise.getTime(),set=sunset.getTime(),next=nextSunrise.getTime();
  const isDay=now>=rise&&now<set;
@@ -129,7 +129,7 @@ function chaldeanHour(date,sunrise,sunset,nextSunrise,previousSunset){
  const end=isDay?set:(isBeforeSunrise?rise:next);
  const length=(end-start)/12;
  const index=Math.min(11,Math.max(0,Math.floor((now-start)/length)));
- const ruler=weekdayIndex(isBeforeSunrise?new Date(date.getTime()-DAY):date);
+ const ruler=weekdayIndex(isBeforeSunrise?new Date(date.getTime()-DAY):date,timeZone);
  const planetIndex=mod(ruler+(isDay?index:12+index),7);
  const hourStart=new Date(start+index*length),hourEnd=new Date(start+(index+1)*length);
  return {index:index+1,isDay,planet:PLANETS[planetIndex][0],planetEn:PLANETS[planetIndex][1],isLunar:planetIndex===6,start:hourStart,end:hourEnd,remaining:hourEnd-now,nextPlanet:PLANETS[mod(planetIndex+1,7)][0],ruler};
