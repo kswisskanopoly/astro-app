@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ASTRO Munazil · Browser self-test</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#0b1725;color:#f5ecd9}*{box-sizing:border-box}body{margin:0;padding:18px;max-width:900px;margin-inline:auto}h1{color:#f1dba5}p{color:#bdc8d8}.summary,.test{padding:14px;margin:12px 0;border:1px solid #344a63;border-radius:12px;background:#13243a}.test{display:flex;gap:12px;align-items:flex-start}.status{font-weight:800;min-width:62px}.pass{color:#8ee0a7}.fail{color:#ff9e91}.run{color:#e8c980}.detail{font-size:.9rem;overflow-wrap:anywhere;color:#bdc8d8}button{padding:12px 16px;border-radius:8px;background:#e8c980;color:#142035;font-weight:700;border:0}iframe{position:absolute;width:1px;height:1px;left:-9999px;border:0}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>ASTRO · 28 Munazil browser self-test</h1>
+<p>This page runs checks in this browser against the current Munazil engine, app and upload helper. It uses synthetic test images and mock entry times only. It does not upload files, change production data, or publish content.</p>
+<div class="summary" id="summary" aria-live="polite">Starting tests…</div>
+<div id="results"></div>
+<button id="rerun" type="button">Run tests again</button>
+<iframe id="app-frame" title="Munazil app test frame"></iframe>
+<iframe id="upload-frame" title="Munazil upload helper test frame"></iframe>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id), results=[];
+function record(name,ok,detail){results.push({name,ok,detail});render();}
+function render(){
+ const passed=results.filter(x=>x.ok).length,failed=results.filter(x=>!x.ok).length;
+ $("summary").textContent=results.length+" checks completed · "+passed+" PASS · "+failed+" FAIL · "+(results.length===0?"RUNNING":results.length===19&&failed===0?"ALL PASS":"IN PROGRESS / REVIEW");
+ $("results").innerHTML=results.map(x=>'<div class="test"><span class="status '+(x.ok?"pass":"fail")+'">'+(x.ok?"PASS":"FAIL")+'</span><div><strong>'+escapeHtml(x.name)+'</strong><div class="detail">'+escapeHtml(x.detail)+'</div></div></div>').join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(Error("Could not load "+src));document.head.append(s);});}
+async function testEngine(){
+ try{
+  await loadScript("munazil-data.js");await loadScript("munazil-engine.js");
+  const data=window.ASTRO_MUNAZIL_DATA,engine=window.ASTRO_MUNAZIL_ENGINE;
+  const queries=["10","الجبهة","Al-Jabha","10-2","10/4","الدعاء"];
+  const expected=[10,10,10,10,10,28];
+  queries.forEach((q,i)=>{const r=engine.search(data,q,0);record("Search: "+q,r.ids.includes(expected[i]),"Matched IDs: "+r.ids.join(", ")+"; expected station "+expected[i]);});
+  const mock=data.map((r,i)=>({...r,entry:("0"+Math.floor(i*50/60)).slice(-2)+":"+("0"+(i*50%60)).slice(-2)}));
+  mock[27].entry="23:30";
+  const a=engine.derive(mock,5),b=engine.derive(mock,1435);
+  record("Detection: current / next / previous",!!a&&a.current&&a.next&&a.previous,"At 00:05: current="+(a?.current?.id||"none")+", previous="+(a?.previous?.id||"none")+", next="+(a?.next?.id||"none"));
+  record("Detection: 28 → 1 wrap",!!b&&b.current?.id===28&&b.next?.id===1&&b.current.exit===mock[0].entry,"At 23:55: current="+(b?.current?.id||"none")+", exit="+(b?.current?.exit||"none")+", next="+(b?.next?.id||"none"));
+ }catch(e){record("Search and detection engine",false,e.message);}
+}
+async function testDateAnchor(){
+ try{
+  await loadScript("today-engine.js");
+  const astro=window.ASTRO_MASTER;
+  const anchor=astro.manzilState(new Date("2027-01-01T12:00:00+01:00"));
+  record("Date anchor: 2027-01-01 = 17 الإكليل",anchor.id===17&&anchor.name==="الإكليل","Calculated Moon longitude="+anchor.longitude.toFixed(6)+"°; station="+anchor.id+" "+anchor.name);
+  const next=astro.manzilState(new Date(anchor.exit.getTime()+1000));
+  const after=astro.manzilState(new Date(next.exit.getTime()+1000));
+  record("Next transitions: 18 القلب → 19 الشولة",next.id===18&&next.name==="القلب"&&after.id===19&&after.name==="الشولة","18 "+next.name+" entry="+astro.formatInZone(next.entry)+"; 19 "+after.name+" entry="+astro.formatInZone(after.entry));
+ }catch(e){
+  record("Date anchor: 2027-01-01 = 17 الإكليل",false,e.message);
+  record("Next transitions: 18 القلب → 19 الشولة",false,"Date engine unavailable");
+ }
+}
+async function testApp(){
+ const frame=$("app-frame");frame.src="index.html#munazil-app";
+ try{
+  await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(Error("App page failed to load"));});
+  const w=frame.contentWindow,d=frame.contentDocument;
+  for(let i=0;i<40&&!d.getElementById("mz-lang");i++)await wait(250);
+  if(!d.getElementById("mz-lang"))throw Error("Munazil language selector did not appear");
+  const selector=d.getElementById("mz-lang");
+  selector.value="ha";selector.dispatchEvent(new w.Event("change",{bubbles:true}));await wait(200);
+  const ha=w.localStorage.getItem("astro-munazil-language")==="ha";
+  frame.src="index.html#munazil-app";await new Promise(resolve=>frame.onload=resolve);await wait(900);
+  const haReload=frame.contentWindow.localStorage.getItem("astro-munazil-language")==="ha";
+  record("Language persistence: Hausa after reload",ha&&haReload,"Stored before reload="+ha+"; stored after reload="+haReload);
+  const d2=frame.contentDocument,sel=d2.getElementById("mz-lang");
+  if(!sel)throw Error("Selector missing after reload");
+  sel.value="en";sel.dispatchEvent(new frame.contentWindow.Event("change",{bubbles:true}));await wait(200);
+  const en=frame.contentWindow.localStorage.getItem("astro-munazil-language")==="en";
+  frame.src="index.html#munazil-app";await new Promise(resolve=>frame.onload=resolve);await wait(900);
+  const enReload=frame.contentWindow.localStorage.getItem("astro-munazil-language")==="en";
+  record("Language persistence: English after reload",en&&enReload,"Stored before reload="+en+"; stored after reload="+enReload);
+  const appFrame=frame.contentWindow,appDoc=frame.contentDocument;
+  let printed=null;
+  appFrame.open=function(){const win={document:{write(html){const parsed=new DOMParser().parseFromString(html,"text/html");printed=parsed.querySelectorAll("body > article").length;},close(){}},focus(){},print(){}};return win;};
+  const one=appDoc.getElementById("mz-print-one"),all=appDoc.getElementById("mz-print-all");
+  one.click();const selectedPages=printed;all.click();const allPages=printed;
+  record("PDF print structure: selected = 4 pages",selectedPages===4,"Print document article count before dialog: "+selectedPages+" (expected 4)");
+  record("PDF print structure: all = 112 pages",allPages===112,"Print document article count before dialog: "+allPages+" (expected 112)");
+ }catch(e){record("App language and print checks",false,e.message);}
+}
+async function testUpload(){
+ const frame=$("upload-frame");frame.src="munazil-upload.html";
+ try{
+  await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(Error("Upload helper failed to load"));});
+  const w=frame.contentWindow,d=frame.contentDocument;
+  for(let i=0;i<40&&!d.getElementById("batch-files");i++)await wait(250);
+  if(!d.getElementById("batch-files"))throw Error("Upload controls missing");
+  const canvas=d.createElement("canvas");canvas.width=2;canvas.height=2;const ctx=canvas.getContext("2d");ctx.fillRect(0,0,2,2);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg"));
+  if(!blob)throw Error("Could not create dummy JPEG");
+  const file=new w.File([blob],"dummy.jpg",{type:"image/jpeg"});
+  const input=d.getElementById("batch-files"),dt=new w.DataTransfer();dt.items.add(file);input.files=dt.files;input.dispatchEvent(new w.Event("change",{bubbles:true}));
+  await wait(300);
+  let card=d.querySelector(".batch-item");if(!card)throw Error("Dummy image was not added to the batch");
+  let selects=card.querySelectorAll("select");selects[0].value="10";selects[1].value="2";card.querySelector("button").click();await wait(500);
+  const count=d.getElementById("progress-count").textContent;
+  const missing=d.getElementById("missing-list").dataset.missing.split(",");
+  record("Upload helper: assign dummy image to 10-2",count==="1/112"&&!missing.includes("10-2.jpg"),"Checklist="+count+"; missing list contains 10-2="+missing.includes("10-2.jpg"));
+  record("Upload helper: missing list contains 111 filenames",missing.length===111,"Missing count="+missing.length+"; first="+missing[0]+"; last="+missing[missing.length-1]);
+  const dt2=new w.DataTransfer();dt2.items.add(new w.File([blob],"duplicate.jpg",{type:"image/jpeg"}));input.files=dt2.files;input.dispatchEvent(new w.Event("change",{bubbles:true}));await wait(200);
+  card=d.querySelector(".batch-item");selects=card.querySelectorAll("select");selects[0].value="10";selects[1].value="2";card.querySelector("button").click();await wait(500);
+  const duplicate=!d.getElementById("duplicate-dialog").hidden&&d.getElementById("duplicate-message").textContent.includes("10-2.jpg");
+  record("Upload helper: duplicate 10-2 warning",duplicate,d.getElementById("duplicate-message").textContent||"No duplicate warning");
+  d.getElementById("cancel-replace").click();
+  // Complete all remaining slots with the same tiny synthetic JPEG to exercise the real ZIP path.
+  for(let station=1;station<=28;station++)for(let type=1;type<=4;type++){
+   if(station===10&&type===2)continue;
+   const dtN=new w.DataTransfer();dtN.items.add(new w.File([blob],"test-"+station+"-"+type+".jpg",{type:"image/jpeg"}));input.files=dtN.files;input.dispatchEvent(new w.Event("change",{bubbles:true}));await wait(0);
+   const c=d.querySelector(".batch-item");if(!c)throw Error("Batch item missing at "+station+"-"+type);
+   const ss=c.querySelectorAll("select");ss[0].value=String(station);ss[1].value=String(type);c.querySelector("button").click();await wait(0);
+  }
+  record("Upload helper: complete synthetic 112-slot set",d.getElementById("progress-count").textContent==="112/112", "Checklist="+d.getElementById("progress-count").textContent);
+  if(!w.JSZip)throw Error("JSZip CDN did not load; ZIP verification cannot run offline");
+  // Use JSZip directly on the same assigned data via the helper's actual export control.
+  let capturedBlob=null;const originalCreate=w.URL.createObjectURL.bind(w.URL);
+  w.URL.createObjectURL=function(value){if(value instanceof w.Blob&&value.type==="application/zip")capturedBlob=value;return originalCreate(value);};
+  d.getElementById("export-zip").click();
+  for(let i=0;i<80&&!capturedBlob;i++)await wait(250);
+  if(!capturedBlob)throw Error("Export did not produce a ZIP blob (check JSZip/CDN or export errors)");
+  const zip=await w.JSZip.loadAsync(capturedBlob),entry=zip.file("munazil/10-2.jpg");
+  const bytes=entry?await entry.async("uint8array"):null;
+  const jpeg=!!bytes&&bytes[0]===0xff&&bytes[1]===0xd8;
+  record("ZIP export contains munazil/10-2.jpg",jpeg,"ZIP entry exists="+!!entry+"; JPEG signature="+(bytes?bytes[0].toString(16)+" "+bytes[1].toString(16):"missing"));
+ }catch(e){record("Upload helper / ZIP test",false,e.message);}
+}
+async function run(){
+ results.length=0;render();$("rerun").disabled=true;
+ await testEngine();await testDateAnchor();await testApp();await testUpload();
+ $("rerun").disabled=false;render();
+}
+$("rerun").addEventListener("click",run);run();
+})();
+</script>
+</body></html>

@@ -76,7 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
-          files+=(app.js admin.js)
+          files+=(app.js admin.js assistant-widget.js)
           mapfile -t insights_files < <(find js -maxdepth 1 -type f -name "*.mjs" -print | sort)
           files+=("${insights_files[@]}")
           mapfile -t module_files < <(find src -type f -name "*.mjs" -print | sort)
@@ -139,7 +139,7 @@ jobs:
               "astro_ops_events",
               "astro_whatsapp_events",
               "astro_whatsapp_preferences",
-              "astro_feedback_rate_limits",
+              "astro_feedback_rate_limits",\n              "astro_ai_rate_limits",
           }
           actual = {
               row[0]

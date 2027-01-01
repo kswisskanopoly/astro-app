@@ -202,3 +202,19 @@ footer a:hover{text-decoration:underline}
 .zodiac-cover-link{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;margin-top:5px;padding:9px 12px;border:1px solid rgba(228,193,123,.42);border-radius:8px;color:var(--gold);font-size:.88rem;font-weight:700;text-decoration:none;transition:background .18s ease,border-color .18s ease}
 .zodiac-cover-link:hover{background:rgba(228,193,123,.1);border-color:var(--gold);text-decoration:none}
 .zodiac-cover-link:focus-visible{outline:3px solid #fff0b3;outline-offset:3px}
+
+/* Independent ASTRO live digital clock — does not depend on GPS or Planetary Hours. */
+.astro-live-clock{display:grid;gap:3px;flex:1 1 270px;min-width:min(270px,100%);padding:13px 17px;background:linear-gradient(135deg,rgba(26,47,65,.96),rgba(12,24,41,.96));border-color:rgba(228,193,123,.32)}
+.astro-live-clock time{display:block;color:#9bd7c2;font:700 clamp(1.7rem,4vw,2.45rem)/1.15 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.astro-live-clock>span:not(.eyebrow){color:#e8dcc2;font-size:.9rem}
+.astro-live-clock small{font-size:.75rem}
+@media(max-width:560px){.astro-live-clock{flex-basis:100%;width:100%}.astro-live-clock time{font-size:2rem}}
+
+/* ASTRO Live AI customer support */
+.astro-ai-support { margin-top: 1.25rem; }
+.astro-ai-support form { display: grid; gap: .85rem; }
+.astro-ai-support textarea { width: 100%; min-height: 7rem; }
+.astro-ai-answer { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.astro-ai-answer:empty { display: none; }
+.astro-ai-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+.astro-ai-toolbar label { flex: 1 1 12rem; }

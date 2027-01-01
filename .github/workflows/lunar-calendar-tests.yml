@@ -1,0 +1,27 @@
+name: ASTRO lunar calendar tests
+on:
+  pull_request:
+    paths:
+      - "lunar-calendar.js"
+      - "tests/lunar-calendar.test.mjs"
+      - ".github/workflows/lunar-calendar-tests.yml"
+  push:
+    branches:
+      - main
+      - "feat/**"
+    paths:
+      - "lunar-calendar.js"
+      - "tests/lunar-calendar.test.mjs"
+      - ".github/workflows/lunar-calendar-tests.yml"
+permissions:
+  contents: read
+jobs:
+  # Keep lunar calculations and iCalendar export independent of network APIs and paid keys.
+  lunar-calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/lunar-calendar.test.mjs

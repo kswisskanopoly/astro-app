@@ -1,0 +1,907 @@
+{
+  "schemaVersion": 1,
+  "project": "ASTRO",
+  "assetPolicy": "Use only owner-supplied original JPG files. Never generate, regenerate, replace, or modify source images.",
+  "expectedCount": 112,
+  "manzilCount": 28,
+  "types": 4,
+  "basePath": "munazil/",
+  "images": [
+    {
+      "manzil": 1,
+      "name": "الشرطان",
+      "type": 1,
+      "filename": "01-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 1,
+      "name": "الشرطان",
+      "type": 2,
+      "filename": "01-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 1,
+      "name": "الشرطان",
+      "type": 3,
+      "filename": "01-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 1,
+      "name": "الشرطان",
+      "type": 4,
+      "filename": "01-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 2,
+      "name": "البطين",
+      "type": 1,
+      "filename": "02-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 2,
+      "name": "البطين",
+      "type": 2,
+      "filename": "02-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 2,
+      "name": "البطين",
+      "type": 3,
+      "filename": "02-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 2,
+      "name": "البطين",
+      "type": 4,
+      "filename": "02-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 3,
+      "name": "الثريا",
+      "type": 1,
+      "filename": "03-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 3,
+      "name": "الثريا",
+      "type": 2,
+      "filename": "03-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 3,
+      "name": "الثريا",
+      "type": 3,
+      "filename": "03-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 3,
+      "name": "الثريا",
+      "type": 4,
+      "filename": "03-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 4,
+      "name": "الدبران",
+      "type": 1,
+      "filename": "04-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 4,
+      "name": "الدبران",
+      "type": 2,
+      "filename": "04-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 4,
+      "name": "الدبران",
+      "type": 3,
+      "filename": "04-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 4,
+      "name": "الدبران",
+      "type": 4,
+      "filename": "04-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 5,
+      "name": "الهقعة",
+      "type": 1,
+      "filename": "05-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 5,
+      "name": "الهقعة",
+      "type": 2,
+      "filename": "05-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 5,
+      "name": "الهقعة",
+      "type": 3,
+      "filename": "05-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 5,
+      "name": "الهقعة",
+      "type": 4,
+      "filename": "05-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 6,
+      "name": "الهنعة",
+      "type": 1,
+      "filename": "06-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 6,
+      "name": "الهنعة",
+      "type": 2,
+      "filename": "06-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 6,
+      "name": "الهنعة",
+      "type": 3,
+      "filename": "06-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 6,
+      "name": "الهنعة",
+      "type": 4,
+      "filename": "06-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 7,
+      "name": "الذراع",
+      "type": 1,
+      "filename": "07-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 7,
+      "name": "الذراع",
+      "type": 2,
+      "filename": "07-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 7,
+      "name": "الذراع",
+      "type": 3,
+      "filename": "07-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 7,
+      "name": "الذراع",
+      "type": 4,
+      "filename": "07-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 8,
+      "name": "النثرة",
+      "type": 1,
+      "filename": "08-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 8,
+      "name": "النثرة",
+      "type": 2,
+      "filename": "08-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 8,
+      "name": "النثرة",
+      "type": 3,
+      "filename": "08-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 8,
+      "name": "النثرة",
+      "type": 4,
+      "filename": "08-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 9,
+      "name": "الطرف",
+      "type": 1,
+      "filename": "09-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 9,
+      "name": "الطرف",
+      "type": 2,
+      "filename": "09-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 9,
+      "name": "الطرف",
+      "type": 3,
+      "filename": "09-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 9,
+      "name": "الطرف",
+      "type": 4,
+      "filename": "09-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 10,
+      "name": "الجبهة",
+      "type": 1,
+      "filename": "10-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 10,
+      "name": "الجبهة",
+      "type": 2,
+      "filename": "10-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 10,
+      "name": "الجبهة",
+      "type": 3,
+      "filename": "10-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 10,
+      "name": "الجبهة",
+      "type": 4,
+      "filename": "10-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 11,
+      "name": "الزبرة",
+      "type": 1,
+      "filename": "11-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 11,
+      "name": "الزبرة",
+      "type": 2,
+      "filename": "11-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 11,
+      "name": "الزبرة",
+      "type": 3,
+      "filename": "11-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 11,
+      "name": "الزبرة",
+      "type": 4,
+      "filename": "11-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 12,
+      "name": "الصرفة",
+      "type": 1,
+      "filename": "12-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 12,
+      "name": "الصرفة",
+      "type": 2,
+      "filename": "12-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 12,
+      "name": "الصرفة",
+      "type": 3,
+      "filename": "12-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 12,
+      "name": "الصرفة",
+      "type": 4,
+      "filename": "12-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 13,
+      "name": "العواء",
+      "type": 1,
+      "filename": "13-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 13,
+      "name": "العواء",
+      "type": 2,
+      "filename": "13-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 13,
+      "name": "العواء",
+      "type": 3,
+      "filename": "13-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 13,
+      "name": "العواء",
+      "type": 4,
+      "filename": "13-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 14,
+      "name": "السماك",
+      "type": 1,
+      "filename": "14-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 14,
+      "name": "السماك",
+      "type": 2,
+      "filename": "14-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 14,
+      "name": "السماك",
+      "type": 3,
+      "filename": "14-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 14,
+      "name": "السماك",
+      "type": 4,
+      "filename": "14-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 15,
+      "name": "الغفر",
+      "type": 1,
+      "filename": "15-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 15,
+      "name": "الغفر",
+      "type": 2,
+      "filename": "15-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 15,
+      "name": "الغفر",
+      "type": 3,
+      "filename": "15-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 15,
+      "name": "الغفر",
+      "type": 4,
+      "filename": "15-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 16,
+      "name": "الزبانا",
+      "type": 1,
+      "filename": "16-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 16,
+      "name": "الزبانا",
+      "type": 2,
+      "filename": "16-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 16,
+      "name": "الزبانا",
+      "type": 3,
+      "filename": "16-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 16,
+      "name": "الزبانا",
+      "type": 4,
+      "filename": "16-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 17,
+      "name": "الإكليل",
+      "type": 1,
+      "filename": "17-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 17,
+      "name": "الإكليل",
+      "type": 2,
+      "filename": "17-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 17,
+      "name": "الإكليل",
+      "type": 3,
+      "filename": "17-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 17,
+      "name": "الإكليل",
+      "type": 4,
+      "filename": "17-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 18,
+      "name": "القلب",
+      "type": 1,
+      "filename": "18-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 18,
+      "name": "القلب",
+      "type": 2,
+      "filename": "18-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 18,
+      "name": "القلب",
+      "type": 3,
+      "filename": "18-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 18,
+      "name": "القلب",
+      "type": 4,
+      "filename": "18-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 19,
+      "name": "الشولة",
+      "type": 1,
+      "filename": "19-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 19,
+      "name": "الشولة",
+      "type": 2,
+      "filename": "19-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 19,
+      "name": "الشولة",
+      "type": 3,
+      "filename": "19-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 19,
+      "name": "الشولة",
+      "type": 4,
+      "filename": "19-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 20,
+      "name": "النعائم",
+      "type": 1,
+      "filename": "20-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 20,
+      "name": "النعائم",
+      "type": 2,
+      "filename": "20-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 20,
+      "name": "النعائم",
+      "type": 3,
+      "filename": "20-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 20,
+      "name": "النعائم",
+      "type": 4,
+      "filename": "20-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 21,
+      "name": "البلدة",
+      "type": 1,
+      "filename": "21-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 21,
+      "name": "البلدة",
+      "type": 2,
+      "filename": "21-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 21,
+      "name": "البلدة",
+      "type": 3,
+      "filename": "21-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 21,
+      "name": "البلدة",
+      "type": 4,
+      "filename": "21-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 22,
+      "name": "سعد الذابح",
+      "type": 1,
+      "filename": "22-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 22,
+      "name": "سعد الذابح",
+      "type": 2,
+      "filename": "22-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 22,
+      "name": "سعد الذابح",
+      "type": 3,
+      "filename": "22-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 22,
+      "name": "سعد الذابح",
+      "type": 4,
+      "filename": "22-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 23,
+      "name": "سعد البلع",
+      "type": 1,
+      "filename": "23-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 23,
+      "name": "سعد البلع",
+      "type": 2,
+      "filename": "23-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 23,
+      "name": "سعد البلع",
+      "type": 3,
+      "filename": "23-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 23,
+      "name": "سعد البلع",
+      "type": 4,
+      "filename": "23-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 24,
+      "name": "سعد السعود",
+      "type": 1,
+      "filename": "24-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 24,
+      "name": "سعد السعود",
+      "type": 2,
+      "filename": "24-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 24,
+      "name": "سعد السعود",
+      "type": 3,
+      "filename": "24-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 24,
+      "name": "سعد السعود",
+      "type": 4,
+      "filename": "24-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 25,
+      "name": "سعد الأخبية",
+      "type": 1,
+      "filename": "25-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 25,
+      "name": "سعد الأخبية",
+      "type": 2,
+      "filename": "25-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 25,
+      "name": "سعد الأخبية",
+      "type": 3,
+      "filename": "25-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 25,
+      "name": "سعد الأخبية",
+      "type": 4,
+      "filename": "25-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 26,
+      "name": "الفرغ المقدم",
+      "type": 1,
+      "filename": "26-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 26,
+      "name": "الفرغ المقدم",
+      "type": 2,
+      "filename": "26-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 26,
+      "name": "الفرغ المقدم",
+      "type": 3,
+      "filename": "26-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 26,
+      "name": "الفرغ المقدم",
+      "type": 4,
+      "filename": "26-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 27,
+      "name": "الفرغ المؤخر",
+      "type": 1,
+      "filename": "27-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 27,
+      "name": "الفرغ المؤخر",
+      "type": 2,
+      "filename": "27-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 27,
+      "name": "الفرغ المؤخر",
+      "type": 3,
+      "filename": "27-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 27,
+      "name": "الفرغ المؤخر",
+      "type": 4,
+      "filename": "27-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 28,
+      "name": "الرشا",
+      "type": 1,
+      "filename": "28-1.jpg",
+      "label": "التوقعات اليومية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 28,
+      "name": "الرشا",
+      "type": 2,
+      "filename": "28-2.jpg",
+      "label": "النصائح الطبية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 28,
+      "name": "الرشا",
+      "type": 3,
+      "filename": "28-3.jpg",
+      "label": "المنزلة القمرية",
+      "status": "required-original-not-verified"
+    },
+    {
+      "manzil": 28,
+      "name": "الرشا",
+      "type": 4,
+      "filename": "28-4.jpg",
+      "label": "الدعاء",
+      "status": "required-original-not-verified"
+    }
+  ]
+}

@@ -36,6 +36,14 @@
     <section class="section" id="dashboard" hidden aria-labelledby="dashboard-heading">
       <h2 id="dashboard-heading">Operational overview</h2>
       <div class="grid" id="summaryCards" aria-live="polite"></div>
+      <section class="section" aria-labelledby="ai-manager-heading">
+        <h2 id="ai-manager-heading">Live AI Assistant Manager</h2>
+        <div class="card" id="aiManagerCard">
+          <p id="aiManagerStatus" role="status" aria-live="polite">Checking AI configuration…</p>
+          <dl><dt>Provider</dt><dd id="aiManagerProvider">—</dd><dt>Model</dt><dd id="aiManagerModel">—</dd><dt>Website endpoint</dt><dd id="aiManagerWebsite">—</dd><dt>WhatsApp webhook</dt><dd id="aiManagerWhatsApp">—</dd></dl>
+          <p class="small-note">The provider key is never displayed. Enable/disable the assistant using ASTRO_AI_ENABLED in Cloudflare environment settings; this dashboard reports status.</p>
+        </div>
+      </section>
       <div class="admin-toolbar">
         <h2>Pending approvals</h2>
         <button class="btn" type="button" id="refreshButton">Refresh</button>

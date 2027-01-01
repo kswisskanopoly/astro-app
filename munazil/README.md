@@ -1,0 +1,128 @@
+# ASTRO Munazil image assets
+
+Upload exactly 112 source images into this folder. Keep the filenames and numbering unchanged.
+
+- 28 Munazil stations × 4 image types = 112 images.
+- Image 1: التوقعات اليومية
+- Image 2: النصائح الطبية
+- Image 3: المنزلة القمرية — this is the ONLY source for each station's entry time (وقت الدخول).
+- Image 4: الدعاء
+
+The exit time (وقت الخروج) is not entered separately. It is automatically derived from the next Munzila's entry time. For station 28 الرشا, exit is station 1 الشرطان's entry time.
+
+Do not add dates, months, years, or inferred timings to this folder or the application data. The 28 entry values will be entered only after user verification.
+
+## Required files (112 total)
+
+- [ ] `01-1.jpg`
+- [ ] `01-2.jpg`
+- [ ] `01-3.jpg`
+- [ ] `01-4.jpg`
+- [ ] `02-1.jpg`
+- [ ] `02-2.jpg`
+- [ ] `02-3.jpg`
+- [ ] `02-4.jpg`
+- [ ] `03-1.jpg`
+- [ ] `03-2.jpg`
+- [ ] `03-3.jpg`
+- [ ] `03-4.jpg`
+- [ ] `04-1.jpg`
+- [ ] `04-2.jpg`
+- [ ] `04-3.jpg`
+- [ ] `04-4.jpg`
+- [ ] `05-1.jpg`
+- [ ] `05-2.jpg`
+- [ ] `05-3.jpg`
+- [ ] `05-4.jpg`
+- [ ] `06-1.jpg`
+- [ ] `06-2.jpg`
+- [ ] `06-3.jpg`
+- [ ] `06-4.jpg`
+- [ ] `07-1.jpg`
+- [ ] `07-2.jpg`
+- [ ] `07-3.jpg`
+- [ ] `07-4.jpg`
+- [ ] `08-1.jpg`
+- [ ] `08-2.jpg`
+- [ ] `08-3.jpg`
+- [ ] `08-4.jpg`
+- [ ] `09-1.jpg`
+- [ ] `09-2.jpg`
+- [ ] `09-3.jpg`
+- [ ] `09-4.jpg`
+- [ ] `10-1.jpg`
+- [ ] `10-2.jpg`
+- [ ] `10-3.jpg`
+- [ ] `10-4.jpg`
+- [ ] `11-1.jpg`
+- [ ] `11-2.jpg`
+- [ ] `11-3.jpg`
+- [ ] `11-4.jpg`
+- [ ] `12-1.jpg`
+- [ ] `12-2.jpg`
+- [ ] `12-3.jpg`
+- [ ] `12-4.jpg`
+- [ ] `13-1.jpg`
+- [ ] `13-2.jpg`
+- [ ] `13-3.jpg`
+- [ ] `13-4.jpg`
+- [ ] `14-1.jpg`
+- [ ] `14-2.jpg`
+- [ ] `14-3.jpg`
+- [ ] `14-4.jpg`
+- [ ] `15-1.jpg`
+- [ ] `15-2.jpg`
+- [ ] `15-3.jpg`
+- [ ] `15-4.jpg`
+- [ ] `16-1.jpg`
+- [ ] `16-2.jpg`
+- [ ] `16-3.jpg`
+- [ ] `16-4.jpg`
+- [ ] `17-1.jpg`
+- [ ] `17-2.jpg`
+- [ ] `17-3.jpg`
+- [ ] `17-4.jpg`
+- [ ] `18-1.jpg`
+- [ ] `18-2.jpg`
+- [ ] `18-3.jpg`
+- [ ] `18-4.jpg`
+- [ ] `19-1.jpg`
+- [ ] `19-2.jpg`
+- [ ] `19-3.jpg`
+- [ ] `19-4.jpg`
+- [ ] `20-1.jpg`
+- [ ] `20-2.jpg`
+- [ ] `20-3.jpg`
+- [ ] `20-4.jpg`
+- [ ] `21-1.jpg`
+- [ ] `21-2.jpg`
+- [ ] `21-3.jpg`
+- [ ] `21-4.jpg`
+- [ ] `22-1.jpg`
+- [ ] `22-2.jpg`
+- [ ] `22-3.jpg`
+- [ ] `22-4.jpg`
+- [ ] `23-1.jpg`
+- [ ] `23-2.jpg`
+- [ ] `23-3.jpg`
+- [ ] `23-4.jpg`
+- [ ] `24-1.jpg`
+- [ ] `24-2.jpg`
+- [ ] `24-3.jpg`
+- [ ] `24-4.jpg`
+- [ ] `25-1.jpg`
+- [ ] `25-2.jpg`
+- [ ] `25-3.jpg`
+- [ ] `25-4.jpg`
+- [ ] `26-1.jpg`
+- [ ] `26-2.jpg`
+- [ ] `26-3.jpg`
+- [ ] `26-4.jpg`
+- [ ] `27-1.jpg`
+- [ ] `27-2.jpg`
+- [ ] `27-3.jpg`
+- [ ] `27-4.jpg`
+- [ ] `28-1.jpg`
+- [ ] `28-2.jpg`
+- [ ] `28-3.jpg`
+- [ ] `28-4.jpg`
