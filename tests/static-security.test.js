@@ -38,21 +38,25 @@ test("Arabic letter reference declares its language and direction", async () => 
   assert.match(html, /id="letters"[^>]*lang="ar"[^>]*dir="rtl"/);
 });
 
-test("location-aware planetary hours and separate Choghadiya calculators are present", async () => {
+test("location-aware planetary hours remain independent of removed Choghadiya calculator", async () => {
   const html = await read("index.html");
   const app = await read("app.js");
   assert.match(html, /id="planetary-clock"/);
-  assert.match(html, /id="choghadiya"/);
   assert.match(html, /id="planetaryLocationStatus"/);
-  assert.match(html, /id="choghadiyaList"/);
+  assert.match(html, /id="planetaryDayTab"/);
+  assert.match(html, /id="planetaryNightTab"/);
+  assert.match(html, /id="planetaryCurrent"/);
   assert.match(app, /navigator\.geolocation/);
   assert.match(app, /permission\.state==="granted"\)requestPlanetaryLocation\(\)/);
   assert.doesNotMatch(app, /permission\.state==="prompt"\)requestPlanetaryLocation\(\)/);
-  assert.match(app, /function renderChoghadiya/);
-  assert.match(app, /CHOGHADIYA_DAY/);
-  assert.match(app, /CHOGHADIYA_NIGHT/);
+  assert.match(app, /function renderLivePlanetaryHour/);
+  assert.match(app, /Entry: .*Exit:/);
+  assert.match(app, /CHALDEAN_PLANETS/);
+  assert.match(app, /WEEKDAY_RULERS/);
   assert.match(app, /Intl\.DateTimeFormat/);
   assert.match(app, /timeZone:zone/);
+  assert.doesNotMatch(html, /id="choghadiya|id="choghadiyaList"/);
+  assert.doesNotMatch(app, /function renderChoghadiya|CHOGHADIYA_DAY|CHOGHADIYA_NIGHT/);
   assert.doesNotMatch(html, /id="worldClockGrid"/);
   assert.match(app, /ha:\{/);
   assert.match(app, /ar:\{/);
