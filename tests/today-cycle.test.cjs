@@ -87,3 +87,35 @@ test("MASTER specification and image manifest are committed", () => {
   assert.equal(index.images.length,112);
   assert.equal(index.expectedCount,112);
 });
+
+test("canonical 28 Manazil names match the owner-specified sequence exactly", () => {
+  assert.deepEqual(A.MANZIL, [
+    "الشرطان","البطين","الثريا","الدبران","الهقعة","الهنعة","الذراع","النثرة",
+    "الطرف","الجبهة","الزبرة","الصرفة","العواء","السماك","الغفر","الزبانا",
+    "الإكليل","القلب","الشولة","النعائم","البلدة","سعد الذابح","سعد بلع",
+    "سعد السعود","سعد الأخبية","الفرغ المقدم","الفرغ المؤخر","الرشا"
+  ]);
+});
+
+test("calculated transitions traverse all 28 Manazil in order, including 28 → 1", () => {
+  let instant = new Date("2027-01-01T11:00:00.000Z");
+  let state = A.manzilState(instant);
+  assert.equal(state.id, 17);
+  const visited = [state.id];
+  let previousExit = state.exit;
+  for (let step = 1; step < 28; step++) {
+    assert.ok(previousExit instanceof Date, "missing exit for station " + state.id);
+    instant = new Date(previousExit.getTime() + 1000);
+    state = A.manzilState(instant);
+    const expected = ((visited[visited.length - 1]) % 28) + 1;
+    assert.equal(state.id, expected,
+      "transition after " + visited[visited.length - 1] + " should be " + expected + ", got " + state.id);
+    assert.ok(state.entry instanceof Date && state.exit instanceof Date);
+    assert.ok(state.entry <= instant && state.exit > instant);
+    assert.ok(state.entry > previousExit || Math.abs(state.entry - previousExit) < 2000);
+    visited.push(state.id);
+    previousExit = state.exit;
+  }
+  assert.equal(visited.length, 28);
+  assert.deepEqual(visited, Array.from({length:28}, (_,i) => ((16+i)%28)+1));
+});
