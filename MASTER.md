@@ -59,5 +59,9 @@
 8. Security analysis passes.
 9. Cloudflare preview is verified. No production deploy or merge without owner approval.
 
+## Astronomical implementation provenance
+- Meeus Chapter 47 Table 47.A coefficients cross-checked against the published PyMeeus implementation: https://github.com/architest/pymeeus/blob/master/pymeeus/Moon.py. ASTRO uses the 60 longitude periodic terms and additive corrections; the code documents that UTC is used as a TT approximation unless ΔT support is later added.
+- Solar sunrise/sunset use the NOAA fractional-year equation-of-time and solar-declination approximation; values are calculated for the selected coordinates and IANA timezone without a network service.
+
 ## Current asset status
 The Git branch previously inspected contained no JPG assets in `munazil/`; only a README and placeholder were present. Do not claim image completeness until the actual originals are committed and all 112 are loaded successfully.
