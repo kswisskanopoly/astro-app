@@ -279,5 +279,4 @@ function initializePlanetaryClock(){
  }
 }
 
-initializeChoghadiya();
 initializePlanetaryClock();
