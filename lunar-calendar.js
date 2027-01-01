@@ -213,7 +213,10 @@
         el("lunar-sign").textContent = signIndex < 0 ? "—" : SIGNS[language][signIndex];
         el("lunar-manzil").textContent = snapshot.station
           ? "(" + snapshot.station.id + "/28) " + snapshot.station.name : "—";
-        const upcoming = events.find(event => event.date > now);
+        const upcoming = PHASES.map(phase => {
+          const found = astronomy.SearchMoonPhase(phase.angle, now, 35);
+          return found ? {date: asDate(found), key: phase.key} : null;
+        }).filter(Boolean).sort((a,b) => a.date - b.date)[0];
         el("lunar-next-phase").textContent = upcoming
           ? t(upcoming.key) + " · " + formatDate(upcoming.date, localeFor(language), zone, true) : "—";
         renderEvents(events);
@@ -244,3 +247,17 @@
   }
   return Object.freeze({ PHASES, SYNODIC_MONTH, phaseKey, asDate, getSnapshot, getYearEvents, formatDate, monthKey, mount });
 });
+(function(root) {
+  if (!root || !root.document) return;
+  const start = () => {
+    if (root.ASTRO_LUNAR_CALENDAR) {
+      root.ASTRO_LUNAR_CALENDAR.mount({
+        document: root.document,
+        astronomy: root.Astronomy,
+        astroMaster: root.ASTRO_MASTER
+      });
+    }
+  };
+  if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", start, {once:true});
+  else start();
+})(typeof globalThis !== "undefined" ? globalThis : this);
