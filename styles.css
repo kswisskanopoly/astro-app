@@ -209,3 +209,12 @@ footer a:hover{text-decoration:underline}
 .astro-live-clock>span:not(.eyebrow){color:#e8dcc2;font-size:.9rem}
 .astro-live-clock small{font-size:.75rem}
 @media(max-width:560px){.astro-live-clock{flex-basis:100%;width:100%}.astro-live-clock time{font-size:2rem}}
+
+/* ASTRO Live AI customer support */
+.astro-ai-support { margin-top: 1.25rem; }
+.astro-ai-support form { display: grid; gap: .85rem; }
+.astro-ai-support textarea { width: 100%; min-height: 7rem; }
+.astro-ai-answer { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+.astro-ai-answer:empty { display: none; }
+.astro-ai-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+.astro-ai-toolbar label { flex: 1 1 12rem; }
