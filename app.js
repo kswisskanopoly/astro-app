@@ -280,3 +280,27 @@ function initializePlanetaryClock(){
 }
 
 initializePlanetaryClock();
+
+
+function initializeAstroLiveClock(){
+ const time= document.getElementById("astroLiveTime");
+ const date= document.getElementById("astroLiveDate");
+ const zoneLabel= document.getElementById("astroLiveZone");
+ if(!time||!date||!zoneLabel)return;
+ const locale=document.documentElement.lang||"en";
+ const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
+ const timeFormatter=new Intl.DateTimeFormat(locale,{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+ const dateFormatter=new Intl.DateTimeFormat(locale,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ function update(){
+  const now=new Date();
+  time.textContent=timeFormatter.format(now);
+  time.dateTime=now.toISOString();
+  date.textContent=dateFormatter.format(now);
+  zoneLabel.textContent="Device time zone: "+zone;
+ }
+ update();
+ window.setInterval(update,1000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)update();});
+}
+
+initializeAstroLiveClock();
