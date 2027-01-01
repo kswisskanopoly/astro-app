@@ -26,12 +26,12 @@ test("Manzil transitions progress through 18 القلب and 19 الشولة by c
   assert.equal(first.id,17);
   assert.equal(first.next,"القلب");
   assert.ok(first.nextEntry instanceof Date);
-  const second = A.manzilState(first.nextEntry.getTime()+60000);
+  const second = A.manzilState(new Date(first.nextEntry.getTime()+60000));
   assert.equal(second.id,18);
   assert.equal(second.name,"القلب");
   assert.equal(second.next,"الشولة");
   assert.ok(second.nextEntry instanceof Date && second.nextEntry > first.nextEntry);
-  const third = A.manzilState(second.nextEntry.getTime()+60000);
+  const third = A.manzilState(new Date(second.nextEntry.getTime()+60000));
   assert.equal(third.id,19);
   assert.equal(third.name,"الشولة");
 });
