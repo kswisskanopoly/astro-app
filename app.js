@@ -172,6 +172,39 @@ function planetaryHourRows(dateValue,period,position){
  });
  return {rows,sunrise:today.sunrise,sunset:today.sunset,solarNoon:today.solarNoon,start,end};
 }
+function renderLivePlanetaryHour(){
+ if(!planetaryPosition)return;
+ const zone=planetaryPosition.timeZone;
+ const now=new Date();
+ const todayValue=localDateForZone(now,zone);
+ const todayEvents=solarEvents(todayValue,planetaryPosition.latitude,planetaryPosition.longitude);
+ if(!todayEvents){
+  planetaryById("planetaryCurrentName").textContent="No solar calculation";
+  planetaryById("planetaryCurrentDetails").textContent="Sunrise or sunset is unavailable for this date and location.";
+  planetaryById("planetaryCountdown").textContent="";
+  return;
+ }
+ let period="day",dateValue=todayValue;
+ if(now<todayEvents.sunrise){
+  period="night";
+  const parts=parseDateParts(todayValue);
+  dateValue=new Date(Date.UTC(parts.year,parts.month-1,parts.day-1)).toISOString().slice(0,10);
+ }else if(now>=todayEvents.sunset){
+  period="night";
+ }
+ const result=planetaryHourRows(dateValue,period,planetaryPosition);
+ if(result.error){
+  planetaryById("planetaryCurrentName").textContent="No solar calculation";
+  planetaryById("planetaryCurrentDetails").textContent=result.error;
+  planetaryById("planetaryCountdown").textContent="";
+  return;
+ }
+ renderLivePlanetaryHour();
+ planetaryById("planetaryCurrentName").textContent=current.details.name+" · "+current.details.english;
+ planetaryById("planetaryCurrentDetails").textContent=current.details.rating+" · Entry: "+formatLocalTime(current.start,zone)+" · Exit: "+formatLocalTime(current.end,zone)+". "+current.details.influence;
+ const remaining=Math.max(0,Math.ceil((current.end-Date.now())/1000));
+ planetaryById("planetaryCountdown").textContent="Time remaining: "+String(Math.floor(remaining/3600)).padStart(2,"0")+":"+String(Math.floor(remaining%3600/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+}
 function renderPlanetaryHours(){
  const list=planetaryById("planetaryHoursList");
  if(!list||!planetaryPosition)return;
@@ -194,7 +227,7 @@ function renderPlanetaryHours(){
   const name=document.createElement("strong");name.textContent=row.details.name+" · "+row.details.english;
   const rating=document.createElement("span");rating.className="planetary-rating";rating.textContent=row.details.rating;
   planet.append(name,rating);
-  const range=document.createElement("time");range.className="planetary-hour-range";range.dateTime=row.start.toISOString();range.textContent=formatLocalTime(row.start,zone)+" – "+formatLocalTime(row.end,zone);
+  const range=document.createElement("time");range.className="planetary-hour-range";range.dateTime=row.start.toISOString();range.textContent="Entry: "+formatLocalTime(row.start,zone)+" · Exit: "+formatLocalTime(row.end,zone);
   item.append(number,planet,range);
   if(row.active){const active=document.createElement("span");active.className="planetary-active-label";active.textContent="NOW";item.appendChild(active);}
   list.appendChild(item);
