@@ -66,8 +66,8 @@ test("phase search conversion supports Astronomy Engine AstroTime date property"
 test("calendar export emits RFC 5545 UTC events with escaped summaries", () => {
   const event = {date:new Date("2027-01-01T12:00:00.000Z"),angle:0,key:"newMoon"};
   const output = Lunar.toICalendar([event], () => "New Moon, test", new Date("2027-01-01T00:00:00.000Z"));
-  assert.match(output,/BEGIN:VCALENDAR\\r\\n/);
+  assert.match(output,/BEGIN:VCALENDAR\r\n/);
   assert.match(output,/DTSTART:20270101T120000Z/);
   assert.match(output,/SUMMARY:New Moon\\, test/);
-  assert.match(output,/END:VCALENDAR\\r\\n$/);
+  assert.match(output,/END:VCALENDAR\r\n$/);
 });
