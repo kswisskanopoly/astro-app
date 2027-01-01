@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 jobs:
-  # Keep the lunar calculation module independent of network APIs and paid keys.
+  # Keep lunar calculations and iCalendar export independent of network APIs and paid keys.
   lunar-calendar:
     runs-on: ubuntu-latest
     steps:
