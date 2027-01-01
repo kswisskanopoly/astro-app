@@ -43,6 +43,20 @@ async function testEngine(){
   record("Detection: 28 → 1 wrap",!!b&&b.current?.id===28&&b.next?.id===1&&b.current.exit===mock[0].entry,"At 23:55: current="+(b?.current?.id||"none")+", exit="+(b?.current?.exit||"none")+", next="+(b?.next?.id||"none"));
  }catch(e){record("Search and detection engine",false,e.message);}
 }
+async function testDateAnchor(){
+ try{
+  await loadScript("today-engine.js");
+  const astro=window.ASTRO_MASTER;
+  const anchor=astro.manzilState(new Date("2027-01-01T12:00:00+01:00"));
+  record("Date anchor: 2027-01-01 = 17 الإكليل",anchor.id===17&&anchor.name==="الإكليل","Calculated Moon longitude="+anchor.longitude.toFixed(6)+"°; station="+anchor.id+" "+anchor.name);
+  const next=astro.manzilState(new Date(anchor.exit.getTime()+1000));
+  const after=astro.manzilState(new Date(next.exit.getTime()+1000));
+  record("Next transitions: 18 القلب → 19 الشولة",next.id===18&&next.name==="القلب"&&after.id===19&&after.name==="الشولة","18 "+next.name+" entry="+astro.formatInZone(next.entry)+"; 19 "+after.name+" entry="+astro.formatInZone(after.entry));
+ }catch(e){
+  record("Date anchor: 2027-01-01 = 17 الإكليل",false,e.message);
+  record("Next transitions: 18 القلب → 19 الشولة",false,"Date engine unavailable");
+ }
+}
 async function testApp(){
  const frame=$("app-frame");frame.src="index.html#munazil-app";
  try{
@@ -119,7 +133,7 @@ async function testUpload(){
 }
 async function run(){
  results.length=0;render();$("rerun").disabled=true;
- await testEngine();await testApp();await testUpload();
+ await testEngine();await testDateAnchor();await testApp();await testUpload();
  $("rerun").disabled=false;render();
 }
 $("rerun").addEventListener("click",run);run();
