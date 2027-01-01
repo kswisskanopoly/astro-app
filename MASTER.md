@@ -29,6 +29,15 @@
 - The requested 2027-01-01 daytime anchor sequence (17 الإكليل, then 18 القلب, 19 الشولة by actual transition) is a release test, not permission to override the computed ephemeris. If a trusted ephemeris contradicts the anchor, mark FAIL and report the discrepancy; never hard-code a midnight cycle to force a pass.
 - Record time-scale approximation (UTC used as UT with ΔT not applied unless implemented) and do not imply observatory-grade precision.
 
+## Lunar phase calendar
+- Use the vendored Astronomy Engine locally for geocentric lunar phase angle, illuminated fraction, and exact searches for new Moon (0°), first quarter (90°), full Moon (180°), and last quarter (270°).
+- Build the monthly calendar from annual phase-event searches; display event timestamps in the visitor's device IANA timezone. Recompute the current snapshot on a short refresh interval and cache the annual event list by year.
+- Calculate lunar age from the previous new-Moon event. Label illumination as a percentage of the geocentrically illuminated lunar disc.
+- For the tropical Moon sign and 28 Munazil display, use the canonical Meeus Chapter 47 longitude from `today-engine.js` and the shared `ASTRO_MASTER.manzilForLongitude` classifier. Do not mix an Astronomy Engine longitude with the Meeus sector classifier.
+- Languages for this panel: English, Arabic, Hausa and French. Keep the existing main-site language and owner-supplied content unchanged.
+- All calculations run client-side without a paid API, API key, or external data request. AstroMansion, StellarAlmanac and Pleroma are comparison/research references only; do not import their interpretive, medical, religious or devotional content.
+- Moon phase and illumination are astronomical quantities. A calculated equal-arc Munazil sector is not a claim that the Moon is inside an observed stellar asterism boundary. Do not describe astrology or traditional attributions as scientifically established predictions.
+
 ## Images and knowledge content
 - Exactly 28 stations × 4 image types = 112 original JPGs.
 - Type 1: التوقعات اليومية and the 12 zodiac names, in owner-approved order.
