@@ -184,7 +184,7 @@
     const astronomy = options.astronomy || root.Astronomy;
     const astroMaster = options.astroMaster || root.ASTRO_MASTER;
     const ids = ["lunar-language","lunar-month","lunar-current-phase","lunar-illumination",
-      "lunar-age","lunar-sign","lunar-manzil","lunar-next-phase","lunar-events","lunar-status"];
+      "lunar-age","lunar-sign","lunar-manzil","lunar-next-phase","lunar-events","lunar-status","lunar-export"];
     const el = id => doc.getElementById(id);
     if (ids.some(id => !el(id))) return false;
     let language = "en";
