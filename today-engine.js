@@ -136,7 +136,7 @@ function chaldeanHour(date,sunrise,sunset,nextSunrise,previousSunset){
 }
 
 function manzilForLongitude(longitude){
- const sector=360/28,id=Math.floor(norm(longitude)/sector)+1;
+ const sector=360/28,id=Math.floor((norm(longitude)+1e-10)/sector)+1;
  return {id,total:28,name:MANZIL[id-1],longitude:norm(longitude),sign:Math.floor(norm(longitude)/30)+1,signName:ZODIAC[Math.floor(norm(longitude)/30)]};
 }
 function manzilState(date){
