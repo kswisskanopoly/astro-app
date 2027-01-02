@@ -1,6 +1,6 @@
 import {
   calculateBirthProfile, calculatePersonalCycles, buildPersonalCalendar,
-  compareBirthProfiles, NUMBER_THEMES, parseISODate
+  compareBirthProfiles, NUMBER_THEMES, DAILY_AFFIRMATIONS, CRYSTAL_ASSOCIATIONS, parseISODate
 } from "/js/personal-insights.mjs";
 
 const $ = id => document.getElementById(id);
@@ -68,6 +68,16 @@ function renderProfile(date, name) {
     $("namePrompt").textContent = "No name was entered. Date-based numbers are available; name-based numbers remain optional.";
   }
   $("profileSummary").textContent = "Profile calculated for " + date + ". The traditional Life Path theme is “" + profile.themes.lifePath + "”. This is a reflection prompt, not a fixed description of you.";
+  const karmic = $("karmicNumbers"); karmic.replaceChildren();
+  if (profile.karmicDebt.length) {
+    for (const item of profile.karmicDebt) karmic.append(numberCard(item.label, item.number, "A traditional karmic-debt label; interpretations vary by numerology tradition."));
+  } else {
+    karmic.append(make("p", "insights-muted", "No 13, 14, 16 or 19 compound number was identified in this profile under ASTRO’s published method."));
+  }
+  $("dailyReflection").replaceChildren(
+    numberCard("Personal Day affirmation", today.personalDay, DAILY_AFFIRMATIONS[today.personalDay]),
+    numberCard("Personal Year crystal association", CRYSTAL_ASSOCIATIONS[today.personalYear], "A cultural symbolic association only; no health or protective effect is claimed.")
+  );
   $("calendarMonth").value = monthValue();
   renderCalendar();
   return profile;
