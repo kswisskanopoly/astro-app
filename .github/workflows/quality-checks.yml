@@ -21,6 +21,7 @@ on:
       - "js/personal-insights-page.mjs"
       - "personal-insights.css"
       - "numerology.html"
+      - "munazil-index.json"
       - "README.md"
       - "docs/**"
       - "_headers"
@@ -46,6 +47,7 @@ on:
       - "js/personal-insights-page.mjs"
       - "personal-insights.css"
       - "numerology.html"
+      - "munazil-index.json"
       - "_headers"
       - "wrangler.toml"
       - ".github/workflows/**"
@@ -110,6 +112,9 @@ jobs:
 
       - name: Run Personal Insights calculation regression tests
         run: node --test tests/personal-insights.test.mjs
+
+      - name: Validate canonical Manazil register
+        run: node --test tests/munazil-index.test.mjs
 
       - name: Run API regression tests
         run: node --test tests/*.test.js
