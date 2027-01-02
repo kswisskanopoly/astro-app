@@ -14,7 +14,7 @@
 <header class="hero"><div class="wrap hero-shell"><div class="hero-copy"><a class="brand-lockup" href="index.html" aria-label="ASTRO home"><img src="astro-mark.svg" alt="" width="52" height="52"><span><strong>ASTRO</strong><small>CELESTIAL KNOWLEDGE · HUMAN CURIOSITY</small></span></a><div class="eyebrow">A living library of sky, time &amp; knowledge</div><h1>Explore the universe.<br><em>Understand our world.</em></h1><p>Discover the lunar calendar, the 28 Moon stations, Arabic letters, location-aware planetary time and carefully sourced learning references—all in one elegant space.</p><div class="hero-actions"><a class="btn hero-primary" href="#moon">Explore the library <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#whatsapp">Connect with ASTRO</a></div><div class="hero-meta"><span><i></i> Educational reference project</span><span>Designed for curious minds</span></div></div><div class="hero-art"><img src="astro-hero.svg" alt="Celestial illustration of a golden crescent moon, geometric orbital paths and a domed observatory beneath a starry sky"><div class="art-caption"><span>01 / THE CELESTIAL COLLECTION</span><strong>Time · Space · Discovery</strong></div></div></div></header>
 <main class="wrap" id="main-content">
 <section class="section tools-bar" aria-label="Language controls"><div class="control-row"><label for="languageSelect" id="languageLabel">Language</label><select id="languageSelect" aria-label="Choose display language"><option value="en">English</option><option value="ha">Hausa</option><option value="ar">العربية</option><option value="fr">Français</option></select></div><p class="small-note" id="languageNote">Interface translations are being expanded; source references remain in their original language.</p></section>
-<nav class="nav" aria-label="Main navigation"><a href="#planetary-clock">Planetary hours</a><a href="#zodiac">Zodiac guide</a><a href="covers.html">Zodiac covers</a><a href="numerology.html">Personal Insights</a><a href="#moon" data-i18n="navMoon">Moon stations</a><a href="#huruf" data-i18n="navHuruf">28 Huruf</a><a href="#calendar" data-i18n="navCalendar">Islamic months</a><a href="#references" data-i18n="navReferences">Quran &amp; Hadith</a><a href="#learning" data-i18n="navLearning">Daily learning</a><a href="#whatsapp" data-i18n="navContact">Contact</a><a href="#feedback" data-i18n="navFeedback">Feedback</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#planetary-clock">Planetary hours</a><a href="#zodiac">Zodiac guide</a><a href="covers.html">Zodiac covers</a><a href="numerology.html">Personal Insights</a><a href="#moon" data-i18n="navMoon">Moon stations</a><a href="#moon-observatory">Moon Observatory</a><a href="#huruf" data-i18n="navHuruf">28 Huruf</a><a href="#calendar" data-i18n="navCalendar">Islamic months</a><a href="#references" data-i18n="navReferences">Quran &amp; Hadith</a><a href="#learning" data-i18n="navLearning">Daily learning</a><a href="#whatsapp" data-i18n="navContact">Contact</a><a href="#feedback" data-i18n="navFeedback">Feedback</a></nav>
 <section class="section" id="about"><h2 data-i18n="aboutTitle">Welcome to ASTRO</h2><p class="lead" data-i18n="aboutLead">ASTRO is being developed as a broad reference library. The sections below distinguish available educational information from features that are still being prepared.</p><div class="notice"><strong data-i18n="accuracy">Accuracy note:</strong> <span data-i18n="accuracyText">Astronomy and calendar explanations are educational references, not predictions about personal events or substitutes for qualified religious guidance. Religious texts and rulings will be published only with traceable sources and careful review.</span></div></section>
 <section class="section planetary-section" id="planetary-clock">
 <h2>✦ ASTRO Planetary Hours Calculator</h2>
@@ -41,7 +41,36 @@
 <section class="section" id="zodiac"><h2>♈ Zodiac signs, symbols and ruling planets</h2><p class="lead">Browse the twelve signs of the Western tropical zodiac, their date ranges, traditional ruling planets and short cultural descriptions. These are astrological traditions, not scientific personality tests or guaranteed predictions.</p><p class="small-note">Planetary rulers follow common Western astrology: Scorpio, Aquarius and Pisces show traditional rulers and modern co-rulers.</p><div class="zodiac-grid" id="zodiacGrid" aria-label="Twelve zodiac signs"></div><div class="card zodiac-ask"><h3>Ask ASTRO about your zodiac</h3><p>Choose a sign or enter your birth date to identify the corresponding sun sign, then send your question to ASTRO customer support on WhatsApp.</p><form id="zodiacAskForm" class="form"><label>Choose your zodiac sign<select id="zodiacSign" name="sign"><option value="">Select a sign</option></select></label><label>Or identify it from your birth date<input id="zodiacBirthDate" type="date" autocomplete="bday"></label><label>Your question<textarea id="zodiacQuestion" maxlength="1200" minlength="5" required placeholder="What would you like ASTRO to explain about this sign?"></textarea></label><button class="btn" type="submit">Send question to ASTRO support</button><p class="status" id="zodiacStatus" role="status" aria-live="polite"></p></form><small>Your birth date is used in your browser to identify a sun sign. It is not added to the WhatsApp message unless you choose to include it yourself. The WhatsApp zodiac helper uses predefined reference explanations, not an AI model. Automatic replies depend on the WhatsApp Cloud API webhook being configured; this form opens your WhatsApp app.</small></div></section>
 <section class="section" id="moon"><h2 data-i18n="moonTitle">🌙 The 28 Moon Stations</h2><p class="lead" data-i18n="moonLead">The traditional manazil al-qamar divide the Moon's apparent path into 28 stations. This list is a reference, not a calculation of tonight's observed station.</p><div class="grid" id="stations"></div></section>
 
-<section class="section astro-poster-section" id="daily-posters" lang="ar" dir="rtl">
+
+<section class="section moon-observatory-section" id="moon-observatory">
+  <div class="moon-observatory-heading">
+    <div><span class="eyebrow">ASTRO · NATIVE EPHEMERIS</span><h2>🌙 Moon Observatory</h2>
+    <p class="lead">Live lunar phase, illumination, lunar age and upcoming Moon transitions, calculated on this device with ASTRO's independent Astronomy Engine.</p></div>
+    <div class="moon-live-mark"><span></span> LIVE CALCULATION</div>
+  </div>
+  <div class="moon-observatory-hero card">
+    <div class="moon-phase-art" aria-hidden="true"><span id="moonPhaseIcon">🌒</span></div>
+    <div class="moon-observatory-main">
+      <span class="eyebrow">CURRENT LUNAR PHASE</span><h3 id="moonPhaseName">Calculating…</h3>
+      <strong id="moonIllumination">—</strong>
+      <div class="moon-illumination-track" role="progressbar" aria-label="Moon illuminated percentage" aria-valuemin="0" aria-valuemax="100"><span id="moonIlluminationBar"></span></div>
+      <p id="moonObservatoryStatus" role="status" aria-live="polite">Starting local astronomical calculations…</p>
+      <small id="moonObservatoryUpdated">—</small>
+    </div>
+  </div>
+  <div class="moon-observatory-grid">
+    <article class="card moon-metric"><span>LUNAR AGE</span><strong id="moonAge">—</strong><small id="moonLunarDay">—</small></article>
+    <article class="card moon-metric"><span>NEXT LUNAR PHASE</span><strong id="moonNextPhase">—</strong><small id="moonNextPhaseTime">—</small></article>
+    <article class="card moon-metric"><span>CURRENT TROPICAL SIGN</span><strong id="moonSign">—</strong><small id="moonLongitude">—</small></article>
+    <article class="card moon-metric"><span>CURRENT ASTRO MANZILA SECTOR</span><strong id="moonManzila">—</strong><small>28 equal-angle sectors · ASTRO convention</small></article>
+  </div>
+  <div class="moon-transition-grid">
+    <article class="card moon-transition"><span class="eyebrow">NEXT ZODIAC SIGN TRANSITION</span><h3 id="moonNextSign">—</h3><p id="moonNextSignTime">—</p></article>
+    <article class="card moon-transition"><span class="eyebrow">NEXT MANZILA SECTOR TRANSITION</span><h3 id="moonNextManzila">—</h3><p id="moonNextManzilaTime">—</p></article>
+  </div>
+  <p class="small-note">Times are displayed in West Africa Time (WAT). Lunar phase and illumination are geocentric astronomical calculations. ASTRO's 28 Manazil sectors use its existing equal-angle longitude convention; these sectors are not measured star/asterism boundaries and do not replace the owner's original Manazil material.</p>
+</section>
+\n<section class="section astro-poster-section" id="daily-posters" lang="ar" dir="rtl">
 <h2>✦ مرصد القمر والملصقات الفلكية</h2>
 <p class="lead">خمسة ملصقات عربية يومية: الغلاف، التوقعات حسب الأبراج الاستوائية، معلومات العافية التراثية، المنزلة الحسابية، والدعاء. يُحسب طول القمر الكسوفي من مركز الأرض عند الساعة 12:00 بتوقيت Africa/Lagos (WAT). تقسيم المنازل هنا إلى 28 قسماً زاويّاً متساوياً، وليس قياساً لحدود النجوم المرصودة.</p>
 <div class="poster-controls card"><label for="posterDate">اختر التاريخ<input id="posterDate" type="date" required></label><button class="btn" id="posterGenerate" type="button">احسب وأنشئ الملصقات</button><button class="btn poster-all" id="posterAll" type="button" disabled>تنزيل ملف ZIP للملصقات الخمسة</button></div>
@@ -58,5 +87,5 @@
 <footer><div class="wrap"><strong>ASTRO: YAHAYA ABDULLAHI</strong><p data-i18n="footer">Built for accessible learning. Features marked as planned are not yet available.</p><p><a href="https://wa.me/2349033030292" target="_blank" rel="noopener noreferrer">WhatsApp ASTRO</a> · <a href="https://github.com/kswisskanopoly/astro-app">Source repository</a> · <a href="https://www.tiktok.com/@k.swisskanopoly">TikTok</a> · <a href="privacy.html">Privacy</a></p><small>ASTRO does not offer personal-event predictions or claim to issue religious rulings.</small></div></footer>
 <script src="vendor/astronomy.browser.min.js" defer></script>
 <script type="module" src="src/poster-generator.mjs"></script>
-<script src="app.js" defer></script>
+<script type="module" src="src/moon-observatory.mjs"></script>\n<script src="app.js" defer></script>
 </body></html>
