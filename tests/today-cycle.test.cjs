@@ -73,7 +73,7 @@ test("the expected 112 source filenames are enumerated without reading image fil
 test("canonical register is valid while all owner source assets remain unverified", () => {
   const root = path.join(__dirname, "..");
   const index = JSON.parse(fs.readFileSync(path.join(root, "munazil-index.json"), "utf8"));
-  assert.equal(index.cycle.manzil_count, 28);
+  assert.equal(index.cycle.manazil_count, 28);
   assert.equal(index.cycle.primary_pages_expected, 112);
   assert.equal(index.cycle.primary_collection_status, "UNVERIFIED");
   assert.equal(index.records.length, 28);
