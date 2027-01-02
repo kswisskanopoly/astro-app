@@ -1,0 +1,103 @@
+/* ASTRO Topocentric Lunar Observation Engine
+ * Observer-centred Moon coordinates and rise/set searches.
+ * Uses the repository's locally vendored Astronomy Engine; no network calls.
+ */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.ASTRO_LUNAR_OBSERVATION = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const AU_KM = 149597870.7;
+
+  function validateObserver(latitude, longitude, elevationMeters = 0) {
+    const lat = Number(latitude), lon = Number(longitude), elevation = Number(elevationMeters);
+    if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
+      throw new RangeError("Latitude must be between -90 and 90 degrees.");
+    }
+    if (!Number.isFinite(lon) || lon < -180 || lon > 180) {
+      throw new RangeError("Longitude must be between -180 and 180 degrees.");
+    }
+    if (!Number.isFinite(elevation) || elevation < -500 || elevation > 100000) {
+      throw new RangeError("Elevation must be between -500 and 100000 metres.");
+    }
+    return { latitude: lat, longitude: lon, elevationMeters: elevation };
+  }
+
+  function toDate(value) {
+    if (value instanceof Date) return new Date(value.getTime());
+    if (value && value.date instanceof Date) return new Date(value.date.getTime());
+    if (value && typeof value.toDate === "function") return toDate(value.toDate());
+    if (value && Number.isFinite(value.ut)) return new Date((value.ut - 2440587.5) * 86400000);
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) throw new TypeError("A valid observation date is required.");
+    return date;
+  }
+
+  function requireApi(astronomy) {
+    const required = ["Observer", "Equator", "Horizon", "SearchRiseSet"];
+    if (!astronomy || required.some(name => typeof astronomy[name] !== "function") ||
+        !astronomy.Body || !astronomy.Direction || !astronomy.Refraction) {
+      throw new Error("The required local Astronomy Engine observer functions are unavailable.");
+    }
+  }
+
+  function eventResult(value) {
+    if (!value) return { date: null, status: "not-found-within-search-window" };
+    const date = toDate(value);
+    if (!Number.isFinite(date.getTime())) return { date: null, status: "invalid-engine-result" };
+    return { date, status: "found" };
+  }
+
+  function observeMoon(dateValue, latitude, longitude, astronomy, options = {}) {
+    requireApi(astronomy);
+    const date = toDate(dateValue);
+    const location = validateObserver(latitude, longitude, options.elevationMeters ?? 0);
+    const searchDays = Number(options.searchDays ?? 3);
+    if (!Number.isFinite(searchDays) || searchDays <= 0 || searchDays > 10) {
+      throw new RangeError("Rise/set search window must be greater than 0 and no more than 10 days.");
+    }
+    const observer = new astronomy.Observer(location.latitude, location.longitude, location.elevationMeters);
+    const body = astronomy.Body.Moon;
+    const equatorial = astronomy.Equator(body, date, observer, true, true);
+    if (!equatorial || !Number.isFinite(equatorial.ra) ||
+        !Number.isFinite(equatorial.dec) || !Number.isFinite(equatorial.dist) || equatorial.dist <= 0) {
+      throw new Error("Topocentric lunar equatorial coordinates are unavailable.");
+    }
+    const refraction = options.refraction === "none"
+      ? astronomy.Refraction.None
+      : astronomy.Refraction.Normal;
+    const horizontal = astronomy.Horizon(date, observer, equatorial.ra, equatorial.dec, refraction);
+    if (!horizontal || !Number.isFinite(horizontal.azimuth) || !Number.isFinite(horizontal.altitude)) {
+      throw new Error("Topocentric lunar horizontal coordinates are unavailable.");
+    }
+    const rise = astronomy.SearchRiseSet(
+      body, observer, astronomy.Direction.Rise, date, searchDays, location.elevationMeters
+    );
+    const set = astronomy.SearchRiseSet(
+      body, observer, astronomy.Direction.Set, date, searchDays, location.elevationMeters
+    );
+    return {
+      date,
+      observer: location,
+      rightAscensionHours: equatorial.ra,
+      declinationDegrees: equatorial.dec,
+      azimuthDegrees: ((horizontal.azimuth % 360) + 360) % 360,
+      altitudeDegrees: horizontal.altitude,
+      distanceAU: equatorial.dist,
+      distanceKm: equatorial.dist * AU_KM,
+      refraction: options.refraction === "none" ? "none" : "normal",
+      rise: eventResult(rise),
+      set: eventResult(set),
+      method: "Astronomy Engine topocentric equatorial and horizontal coordinates",
+      notes: [
+        "Moon position includes observer-dependent parallax and light-travel-time correction.",
+        "Rise/set uses the engine's apparent upper-limb and standard refraction convention.",
+        "Actual atmospheric refraction and local terrain/horizon conditions can differ."
+      ]
+    };
+  }
+
+  return Object.freeze({ AU_KM, validateObserver, toDate, observeMoon });
+});
