@@ -321,7 +321,7 @@ export async function onRequestPost({ request, env }) {
           answer = languagePrompt();
         } else {
           const simpleText = inboundText.toLowerCase();
-          const menuIntent = /^(hi|hello|hey|start|menu|0|1|2|3|4|5|6|7|about|moon|calendar|letters|huruf|quran|hadith|daily|names|support|human|zodiac|language|lang|change language|change langue|canza harshe|تغيير اللغة)$/.test(simpleText);
+          const menuIntent = Boolean(zodiacFromText(inboundText)) || /^(hi|hello|hey|start|menu|0|1|2|3|4|5|6|7|about|moon|calendar|letters|huruf|quran|hadith|daily|names|support|human|zodiac|horoscope|star sign|sun sign|birthday|birth date|language|lang|change language|change langue|canza harshe|تغيير اللغة)$/.test(simpleText);
           if (menuIntent) {
             answer = localizedReply(message, currentLanguage);
           } else {
