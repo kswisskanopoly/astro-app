@@ -92,15 +92,9 @@ Never put API keys, tokens or secrets in frontend files or Git. Do not run destr
 - Planetary hours are calculated as twelve equal divisions of the actual daylight interval and twelve equal divisions of the following night interval; these are not fixed 60-minute hours.
 - The first planetary hour is assigned from the weekday ruler, then follows the traditional Chaldean planetary sequence.
 - Sunrise and sunset use a local NOAA-style solar approximation at a standard apparent solar altitude. Observed horizons, terrain and atmospheric conditions can change actual times.
-- The influence labels (Mushtari/Jupiter and Zohra/Venus: Excellent; Shams/Sun and Qamar/Moon: Good; Otarid/Mercury: Normal; Zohal/Saturn and Mirrikh/Mars: Unfavourable) are the supplied traditional classifications, not scientifically established effects or religious rulings. This 12-day-hour plus 12-night-hour calculator is planetary hours; it does not claim to implement the distinct traditional eight-period Choghadiya timetable.
+- The influence labels (Mushtari/Jupiter and Zohra/Venus: Excellent; Shams/Sun and Qamar/Moon: Good; Otarid/Mercury: Normal; Zohal/Saturn and Mirrikh/Mars: Unfavourable) are the supplied traditional classifications, not scientifically established effects or religious rulings. ASTRO's current public interface includes planetary hours only; a separate Choghadiya timetable is not part of this release.
 - Browser geolocation requires HTTPS and the customer's explicit permission. If permission is not granted, the calculator remains unavailable rather than guessing a location. Coordinates are used locally and are not transmitted to ASTRO. The displayed time zone comes from the device settings, not from GPS or reverse geocoding; customers should check their device time-zone setting when travelling.
 
-## Choghadiya method
-
-- Choghadiya is implemented as a separate 8-period daytime plus 8-period nighttime system (16 periods in a sunrise-to-sunrise cycle), not as planetary hours.
-- Day and night each use their own weekday-specific eight-entry sequence. Day periods run sunrise to sunset; night periods run sunset to the following sunrise.
-- The seven traditional names are Amrit, Shubh, Labh, Char (also called Chal), Rog, Kaal and Udveg. The interface labels Amrit/Shubh/Labh auspicious, Char neutral, and Rog/Kaal/Udveg traditionally avoided. These are customary classifications, not scientific predictions or religious rulings.
-- Published Panchang conventions can vary; ASTRO documents the selected day and night sequences in its source.
 
 ## Responsible use and accuracy
 
