@@ -111,6 +111,9 @@ jobs:
       - name: Run Personal Insights calculation regression tests
         run: node --test tests/personal-insights.test.mjs
 
+      - name: Run native Moon Observatory regression tests
+        run: node --test tests/moon-observatory.test.mjs
+
       - name: Run API regression tests
         run: node --test tests/*.test.js
 
