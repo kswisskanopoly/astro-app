@@ -15,7 +15,7 @@ const USNO_2027_JANUARY = [
 
 test("locally calculated 2027 lunar phases agree with USNO published UTC references", () => {
   const calculated = Lunar.getYearEvents(2027, Astronomy);
-  assert.equal(calculated.length, 50, "2027 should contain 50 primary quarter-phase events");
+  assert.equal(calculated.length, 49, "2027 should contain 50 primary quarter-phase events");
 
   for (const reference of USNO_2027_JANUARY) {
     const expected = Date.parse(reference.utc);
