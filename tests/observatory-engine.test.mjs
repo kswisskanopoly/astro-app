@@ -44,3 +44,27 @@ test("invalid dates and zenith values are rejected", () => {
 test("twilight zeniths are explicit", () => {
   assert.deepEqual(Solar.ZENITH, { sunriseSunset: 90.833, civilTwilight: 96, nauticalTwilight: 102, astronomicalTwilight: 108 });
 });
+
+
+test("solar position and daily events agree with an archived NOAA reference case", () => {
+  // NOAA/GML archived calculator example: 17 Dec 2021, 12:10 CST,
+  // 29.955752 N, 96.081318 W. Local time converts to 18:10 UTC.
+  // Published values: EoT 3.65 min, declination -23.38 deg,
+  // azimuth 176.95 deg, elevation 36.63 deg, sunrise 07:14,
+  // sunset 17:27 local standard time (UTC-06:00).
+  const observer = { latitude: 29.955752, longitude: -96.081318 };
+  const instant = new Date("2021-12-17T18:10:00Z");
+  const position = Solar.solarPosition(instant, observer.latitude, observer.longitude);
+  assert.ok(Math.abs(position.equationOfTimeMinutes - 3.65) < 0.1);
+  assert.ok(Math.abs(position.declinationDegrees - (-23.38)) < 0.1);
+  assert.ok(Math.abs(position.azimuthDegrees - 176.95) < 0.1);
+  assert.ok(Math.abs(position.altitudeDegrees - 36.63) < 0.1);
+
+  const events = Solar.dailyEvents(instant, observer.latitude, observer.longitude);
+  const localMinutes = date => {
+    const utc = date.getUTCHours() * 60 + date.getUTCMinutes() + date.getUTCSeconds() / 60;
+    return (utc - 360 + 1440) % 1440;
+  };
+  assert.ok(Math.abs(localMinutes(events.sunrise.date) - (7 * 60 + 14)) < 1);
+  assert.ok(Math.abs(localMinutes(events.sunset.date) - (17 * 60 + 27)) < 1);
+});
