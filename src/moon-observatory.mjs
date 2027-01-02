@@ -23,7 +23,7 @@ function formatDuration(days) {
   return d ? `${d}d ${h}h` : `${h}h`;
 }
 
-function phaseDescription(angle) {
+export function phaseDescription(angle) {
   const a = ((angle % 360) + 360) % 360;
   if (a < 22.5 || a >= 337.5) return { name: "New Moon", detail: "Near conjunction", icon: "🌑" };
   if (a < 67.5) return { name: "Waxing Crescent", detail: "Waxing", icon: "🌒" };
@@ -40,7 +40,7 @@ function astroDate(value) {
   return date instanceof Date ? date : date ? new Date(date) : null;
 }
 
-function findNextBoundary(astronomy, now, currentIndex, indexOf, maxDays = 40) {
+export function findNextBoundary(astronomy, now, currentIndex, indexOf, maxDays = 40) {
   const stepMs = 4 * 60 * 60 * 1000;
   let left = new Date(now);
   let leftIndex = currentIndex;
@@ -94,7 +94,7 @@ function calculateTransitions(astronomy, now, position) {
   return transitionCache;
 }
 
-function calculateSnapshot(astronomy, now) {
+export function calculateSnapshot(astronomy, now) {
   const position = astronomy.EclipticGeoMoon(now);
   if (!position || !Number.isFinite(position.lon)) throw new Error("Moon position is unavailable.");
 
@@ -177,7 +177,7 @@ function initialize() {
   });
 }
 
-if (document.readyState === "loading") {
+if (typeof document !== "undefined" && document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initialize, { once: true });
 } else {
   initialize();
