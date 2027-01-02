@@ -114,5 +114,29 @@
     };
   }
 
-  return Object.freeze({ AU_KM, validateObserver, toDate, observeMoon });
+  function toObservationJSON(result) {
+    if (!result || !(result.date instanceof Date) || !Number.isFinite(result.date.getTime()) ||
+        !result.observer || !Number.isFinite(result.observer.latitude) || !Number.isFinite(result.observer.longitude)) {
+      throw new TypeError("A valid lunar observation result is required.");
+    }
+    const finite = value => Number.isFinite(value) ? value : null;
+    const event = value => ({
+      status: value && typeof value.status === "string" ? value.status : "unavailable",
+      timeUTC: value && value.date instanceof Date && Number.isFinite(value.date.getTime()) ? value.date.toISOString() : null
+    });
+    const record = {
+      schema: "org.astro.lunar-observation", schemaVersion: 1,
+      source: { application: "ASTRO", engine: "Locally vendored Astronomy Engine", calculation: "Observer-centred topocentric lunar observation" },
+      observationTimeUTC: result.date.toISOString(),
+      observer: { latitudeDegrees: result.observer.latitude, longitudeDegrees: result.observer.longitude, elevationMeters: finite(result.observer.elevationMeters) },
+      coordinates: { frame: "topocentric", rightAscensionHours: finite(result.rightAscensionHours), declinationDegrees: finite(result.declinationDegrees), azimuthDegrees: finite(result.azimuthDegrees), altitudeDegrees: finite(result.altitudeDegrees), distanceAU: finite(result.distanceAU), distanceKm: finite(result.distanceKm) },
+      convention: { horizontalRefraction: result.refraction || "normal", riseSet: "Astronomy Engine standard apparent upper-limb and refraction convention", timezone: "UTC timestamps; display timezone is not embedded" },
+      events: { moonrise: event(result.rise), moonset: event(result.set) },
+      method: typeof result.method === "string" ? result.method : null,
+      notes: Array.isArray(result.notes) ? result.notes.filter(note => typeof note === "string") : []
+    };
+    return JSON.stringify(record, null, 2) + "\n";
+  }
+
+  return Object.freeze({ AU_KM, validateObserver, toDate, observeMoon, toObservationJSON });
 });
