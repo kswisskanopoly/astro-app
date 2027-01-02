@@ -28,12 +28,12 @@ test("every primary Manzila has the four source categories in exact order", () =
   }
 });
 
-test("collection completion is distinct from repository source ingestion", () => {
+test("collection remains unverified until explicit upload completion", () => {
   for (const record of index.records) {
-    assert.equal(record.primary.collection_status, "COMPLETE", record.name);
+    assert.equal(record.primary.collection_status, "UNVERIFIED", record.name);
     assert.equal(record.ingestion_status, "NOT_IMPORTED", record.name);
     for (const item of record.primary.image_categories) {
-      assert.equal(item.status, "COMPLETE", record.name);
+      assert.equal(item.status, "UNVERIFIED", record.name);
       assert.equal(item.source_image_file, null, record.name);
       assert.equal(item.verbatim_transcription_file, null, record.name);
     }
