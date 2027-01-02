@@ -47,13 +47,13 @@
       observerRise: "Next moonrise",
       observerSet: "Next moonset",
       observerMethod: "Topocentric calculation using the locally vendored Astronomy Engine, including lunar parallax. Rise/set uses a standard apparent upper-limb and refraction convention. Actual refraction and local terrain can change observed times.",
-      observerNotFound: "Not found within the search window",
+      observerNotFound: t("observerNotFound"),
       observerCalculated: "Calculated locally",
-      observerLocationUnavailable: "Device location is not available in this browser. Enter coordinates manually.",
+      observerLocationUnavailable: t("observerLocationUnavailable"),
       observerWaiting: "Waiting for your device’s location permission…",
-      observerDenied: "Location permission was denied. You can enter coordinates manually.",
-      observerLocationFailed: "Unable to obtain device location. Enter coordinates manually.",
-      observerDateInvalid: "Choose a valid local date and time.",
+      observerDenied: t("observerDenied"),
+      observerLocationFailed: t("observerLocationFailed"),
+      observerDateInvalid: t("observerDateInvalid"),
       observerCalculationFailed: "Unable to calculate the Moon’s local position.",
       percent: "%"
     },
@@ -440,9 +440,9 @@
           el("lunar-observer-rise").textContent = eventLabel(result.rise);
           el("lunar-observer-set").textContent = eventLabel(result.set);
           el("lunar-observer-results").hidden = false;
-          observerStatus("Calculated locally · " + (Intl.DateTimeFormat().resolvedOptions().timeZone || "device time zone") + " · " + result.method);
+          observerStatus(t("observerCalculated") + " · " + (Intl.DateTimeFormat().resolvedOptions().timeZone || "device time zone") + " · " + result.method);
         } catch (error) {
-          observerStatus(error && error.message ? error.message : "Unable to calculate the Moon's local position.", true);
+          observerStatus(error && error.message ? error.message : t("observerCalculationFailed"), true);
         }
       }
       observerForm.addEventListener("submit", calculateObserver);
@@ -454,7 +454,7 @@
         if (!root.navigator || !root.navigator.geolocation) {
           observerStatus("Device location is not available in this browser. Enter coordinates manually.", true); return;
         }
-        observerStatus("Waiting for your device's location permission…");
+        observerStatus(t("observerWaiting"));
         root.navigator.geolocation.getCurrentPosition(position => {
           el("lunar-observer-latitude").value = position.coords.latitude.toFixed(6);
           el("lunar-observer-longitude").value = position.coords.longitude.toFixed(6);
