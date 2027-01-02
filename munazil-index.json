@@ -1,0 +1,1693 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ASTRO",
+  "title": "Canonical 28 Manazil source index",
+  "source_authority": "Owner-supplied original 112-image collection only",
+  "cycle": {
+    "manazil_count": 28,
+    "primary_pages_expected": 112,
+    "primary_collection_status": "COMPLETE",
+    "primary_collection_basis": "Owner-confirmed completion of all 28 primary Manazil, four image categories each.",
+    "repository_source_ingestion_status": "NOT_IMPORTED",
+    "note": "Collection completion does not mean the original image files or verbatim transcriptions are present in this repository. Do not fabricate or substitute content."
+  },
+  "category_order": [
+    {
+      "key": "predictions",
+      "label": "التوقعات"
+    },
+    {
+      "key": "medical_advice",
+      "label": "النصائح الطبية"
+    },
+    {
+      "key": "manzila",
+      "label": "المنزلة"
+    },
+    {
+      "key": "dua_dhikr",
+      "label": "الدعاء والذكر"
+    }
+  ],
+  "signature_replacement": {
+    "replace_exact": "عالم الفلك عبدالله الحلبي",
+    "with_exact": "عِلْمُ الْفَلَكِي يَحْيَى عَبْدُالله",
+    "scope": "All four ASTRO draft categories, only when applying the approved attribution replacement; preserve all other source text verbatim."
+  },
+  "variants_policy": "Store every variant independently. Never overwrite primary material. Preserve conflicting source statements and record evidence.",
+  "records": [
+    {
+      "number": 1,
+      "name": "الشرطين",
+      "canonical_name": "الشرطين",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [
+        {
+          "variant_id": "shartain-variant",
+          "status": "INCOMPLETE",
+          "received_categories": [
+            "predictions",
+            "medical_advice",
+            "manzila"
+          ],
+          "missing_categories": [
+            "dua_dhikr"
+          ]
+        }
+      ],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 2,
+      "name": "البطين",
+      "canonical_name": "البطين",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 3,
+      "name": "الثريا",
+      "canonical_name": "الثريا",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 4,
+      "name": "الدبران",
+      "canonical_name": "الدبران",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 5,
+      "name": "الهقعة",
+      "canonical_name": "الهقعة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 6,
+      "name": "الهنعة",
+      "canonical_name": "الهنعة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 7,
+      "name": "الذراع",
+      "canonical_name": "الذراع",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 8,
+      "name": "النثرة",
+      "canonical_name": "النثرة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [
+        {
+          "variant_id": "nathrah-variant",
+          "status": "INCOMPLETE",
+          "received_categories": [
+            "predictions",
+            "medical_advice",
+            "manzila"
+          ],
+          "missing_categories": [
+            "dua_dhikr"
+          ],
+          "entry_wat": "26/11 11:50 AM (year unverified)",
+          "exit_wat": "27/11 08:25 AM (year unverified)",
+          "moon_sign": "السرطان"
+        }
+      ],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 9,
+      "name": "الطرف",
+      "canonical_name": "الطرف",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 10,
+      "name": "الجبهة",
+      "canonical_name": "الجبهة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 11,
+      "name": "الزبرة",
+      "canonical_name": "الزبرة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 12,
+      "name": "الصرفة",
+      "canonical_name": "الصرفة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 13,
+      "name": "العواء",
+      "canonical_name": "العواء",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 14,
+      "name": "السماك",
+      "canonical_name": "السماك",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 15,
+      "name": "الغفر",
+      "canonical_name": "الغفر",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 16,
+      "name": "الزبانا",
+      "canonical_name": "الزبانا",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 17,
+      "name": "الإكليل",
+      "canonical_name": "الإكليل",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 18,
+      "name": "القلب",
+      "canonical_name": "القلب",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 19,
+      "name": "الشولة",
+      "canonical_name": "الشولة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 20,
+      "name": "النعائم",
+      "canonical_name": "النعائم",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 21,
+      "name": "البلدة",
+      "canonical_name": "البلدة",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 22,
+      "name": "سعد الذابح",
+      "canonical_name": "سعد الذابح",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 23,
+      "name": "سعد بلع",
+      "canonical_name": "سعد بلع",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 24,
+      "name": "سعد السعود",
+      "canonical_name": "سعد السعود",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 25,
+      "name": "سعد الأخبية",
+      "canonical_name": "سعد الأخبية",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 26,
+      "name": "الفرغ المقدم",
+      "canonical_name": "الفرغ المقدم",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 27,
+      "name": "الفرغ المؤخر",
+      "canonical_name": "الفرغ المؤخر",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    },
+    {
+      "number": 28,
+      "name": "الرشا",
+      "canonical_name": "الرشا",
+      "primary": {
+        "collection_status": "COMPLETE",
+        "image_categories": [
+          {
+            "category": "predictions",
+            "label": "التوقعات",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "medical_advice",
+            "label": "النصائح الطبية",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "manzila",
+            "label": "المنزلة",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          },
+          {
+            "category": "dua_dhikr",
+            "label": "الدعاء والذكر",
+            "status": "COMPLETE",
+            "source_image_file": null,
+            "verbatim_transcription_file": null
+          }
+        ],
+        "entry": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "exit": {
+          "source_date": null,
+          "source_time": null,
+          "source_timezone": null,
+          "wat_date": null,
+          "wat_time": null
+        },
+        "moon_sign_source": null,
+        "dhikr_text": null,
+        "dhikr_count": null,
+        "notes": []
+      },
+      "variants": [],
+      "ingestion_status": "NOT_IMPORTED"
+    }
+  ]
+}
