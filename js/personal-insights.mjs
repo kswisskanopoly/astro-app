@@ -102,9 +102,19 @@ export function calculateBirthProfile(isoDate, fullName = "") {
   const nameNumbers = String(fullName).trim() ? pythagoreanNameNumbers(fullName) : null;
   if (String(fullName).trim() && !nameNumbers) throw new RangeError("Enter a name containing Latin letters A–Z, or leave the name blank.");
   const maturity = nameNumbers ? reduceNumber(lifePath + nameNumbers.expression) : null;
+  const karmicDebt = findKarmicDebtNumbers([
+    { label: "Life Path compound total", value: sumDigits(isoDate.replaceAll("-", "")) },
+    { label: "Birth Day", value: birth.day },
+    { label: "Attitude compound total", value: birth.month + birth.day },
+    ...(nameNumbers ? [
+      { label: "Expression name total", value: nameNumbers.totals.expression },
+      { label: "Soul Urge name total", value: nameNumbers.totals.soulUrge },
+      { label: "Personality name total", value: nameNumbers.totals.personality }
+    ] : [])
+  ]);
   return Object.freeze({
     birthDate: birth.iso, lifePath, birthDay, attitude,
-    nameNumbers, maturity,
+    nameNumbers, maturity, karmicDebt,
     themes: Object.freeze({
       lifePath: NUMBER_THEMES[lifePath],
       birthDay: NUMBER_THEMES[birthDay],
