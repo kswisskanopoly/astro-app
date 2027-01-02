@@ -6,10 +6,10 @@
   "cycle": {
     "manazil_count": 28,
     "primary_pages_expected": 112,
-    "primary_collection_status": "COMPLETE",
-    "primary_collection_basis": "Owner-confirmed completion of all 28 primary Manazil, four image categories each.",
+    "primary_collection_status": "UNVERIFIED",
+    "primary_collection_basis": "A 10-image test batch is confirmed in the recorded upload workflow; no explicit WE ARE FINISHED or UPLOAD COMPLETE signal has been received.",
     "repository_source_ingestion_status": "NOT_IMPORTED",
-    "note": "Collection completion does not mean the original image files or verbatim transcriptions are present in this repository. Do not fabricate or substitute content."
+    "note": "Collection status remains UNVERIFIED until the user explicitly signals upload completion and authorizes inspection. Repository source ingestion remains NOT_IMPORTED. Do not inspect, extract, classify, sort, or process images before that signal. Do not fabricate or substitute content."
   },
   "category_order": [
     {
@@ -41,33 +41,33 @@
       "name": "الشرطين",
       "canonical_name": "الشرطين",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -112,33 +112,33 @@
       "name": "البطين",
       "canonical_name": "البطين",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -170,33 +170,33 @@
       "name": "الثريا",
       "canonical_name": "الثريا",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -228,33 +228,33 @@
       "name": "الدبران",
       "canonical_name": "الدبران",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -286,33 +286,33 @@
       "name": "الهقعة",
       "canonical_name": "الهقعة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -344,33 +344,33 @@
       "name": "الهنعة",
       "canonical_name": "الهنعة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -402,33 +402,33 @@
       "name": "الذراع",
       "canonical_name": "الذراع",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -460,33 +460,33 @@
       "name": "النثرة",
       "canonical_name": "النثرة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -534,33 +534,33 @@
       "name": "الطرف",
       "canonical_name": "الطرف",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -592,33 +592,33 @@
       "name": "الجبهة",
       "canonical_name": "الجبهة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -650,33 +650,33 @@
       "name": "الزبرة",
       "canonical_name": "الزبرة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -708,33 +708,33 @@
       "name": "الصرفة",
       "canonical_name": "الصرفة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -766,33 +766,33 @@
       "name": "العواء",
       "canonical_name": "العواء",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -824,33 +824,33 @@
       "name": "السماك",
       "canonical_name": "السماك",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -882,33 +882,33 @@
       "name": "الغفر",
       "canonical_name": "الغفر",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -940,33 +940,33 @@
       "name": "الزبانا",
       "canonical_name": "الزبانا",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -998,33 +998,33 @@
       "name": "الإكليل",
       "canonical_name": "الإكليل",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1056,33 +1056,33 @@
       "name": "القلب",
       "canonical_name": "القلب",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1114,33 +1114,33 @@
       "name": "الشولة",
       "canonical_name": "الشولة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1172,33 +1172,33 @@
       "name": "النعائم",
       "canonical_name": "النعائم",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1230,33 +1230,33 @@
       "name": "البلدة",
       "canonical_name": "البلدة",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1288,33 +1288,33 @@
       "name": "سعد الذابح",
       "canonical_name": "سعد الذابح",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1346,33 +1346,33 @@
       "name": "سعد بلع",
       "canonical_name": "سعد بلع",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1404,33 +1404,33 @@
       "name": "سعد السعود",
       "canonical_name": "سعد السعود",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1462,33 +1462,33 @@
       "name": "سعد الأخبية",
       "canonical_name": "سعد الأخبية",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1520,33 +1520,33 @@
       "name": "الفرغ المقدم",
       "canonical_name": "الفرغ المقدم",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1578,33 +1578,33 @@
       "name": "الفرغ المؤخر",
       "canonical_name": "الفرغ المؤخر",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
@@ -1636,33 +1636,33 @@
       "name": "الرشا",
       "canonical_name": "الرشا",
       "primary": {
-        "collection_status": "COMPLETE",
+        "collection_status": "UNVERIFIED",
         "image_categories": [
           {
             "category": "predictions",
             "label": "التوقعات",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "medical_advice",
             "label": "النصائح الطبية",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "manzila",
             "label": "المنزلة",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           },
           {
             "category": "dua_dhikr",
             "label": "الدعاء والذكر",
-            "status": "COMPLETE",
+            "status": "UNVERIFIED",
             "source_image_file": null,
             "verbatim_transcription_file": null
           }
