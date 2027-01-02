@@ -38,25 +38,32 @@ test("Arabic letter reference declares its language and direction", async () => 
   assert.match(html, /id="letters"[^>]*lang="ar"[^>]*dir="rtl"/);
 });
 
-test("location-aware planetary hours and separate Choghadiya calculators are present", async () => {
+test("location-aware planetary-hours calculator uses explicit location permission", async () => {
   const html = await read("index.html");
   const app = await read("app.js");
   assert.match(html, /id="planetary-clock"/);
-  assert.match(html, /id="choghadiya"/);
   assert.match(html, /id="planetaryLocationStatus"/);
-  assert.match(html, /id="choghadiyaList"/);
   assert.match(app, /navigator\.geolocation/);
   assert.match(app, /permission\.state==="granted"\)requestPlanetaryLocation\(\)/);
   assert.doesNotMatch(app, /permission\.state==="prompt"\)requestPlanetaryLocation\(\)/);
-  assert.match(app, /function renderChoghadiya/);
-  assert.match(app, /CHOGHADIYA_DAY/);
-  assert.match(app, /CHOGHADIYA_NIGHT/);
   assert.match(app, /Intl\.DateTimeFormat/);
   assert.match(app, /timeZone:zone/);
   assert.doesNotMatch(html, /id="worldClockGrid"/);
   assert.match(app, /ha:\{/);
   assert.match(app, /ar:\{/);
   assert.match(app, /fr:\{/);
+});
+
+test("Choghadiya is intentionally excluded from the current ASTRO release", async () => {
+  const html = await read("index.html");
+  const app = await read("app.js");
+  const styles = await read("styles.css");
+  const readme = await read("README.md");
+  assert.doesNotMatch(html, /id="choghadiya"|href="#choghadiya"/);
+  assert.doesNotMatch(app, /renderChoghadiya|CHOGHADIYA_DAY|CHOGHADIYA_NIGHT/);
+  assert.doesNotMatch(styles, /choghadiya-/i);
+  assert.doesNotMatch(readme, /^## Choghadiya method$/m);
+  assert.match(readme, /a separate Choghadiya timetable is not part of this release/i);
 });
 test("lead capture endpoint remains documented as requiring abuse controls", async () => {
   const readme = await read("README.md");
