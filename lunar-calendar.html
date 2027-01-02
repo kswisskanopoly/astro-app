@@ -69,6 +69,25 @@
     <article class="lunar-stat"><span data-lunar-i18n="manzil">Calculated Munazil</span><strong id="lunar-manzil">—</strong></article>
   </div>
   <div class="lunar-next"><span data-lunar-i18n="next">Next lunar phase</span><strong id="lunar-next-phase">—</strong></div>
+  <section class="lunar-observer-panel" id="lunar-observer" aria-labelledby="lunar-observer-heading">
+    <h3 id="lunar-observer-heading">Observer-centred Moon position</h3>
+    <p class="lunar-observer-intro">Calculate the Moon’s local altitude, azimuth, distance, moonrise and moonset for a chosen observing location. Coordinates stay in this browser.</p>
+    <form id="lunar-observer-form" class="lunar-observer-form">
+      <label for="lunar-observer-latitude">Latitude (°)<input id="lunar-observer-latitude" type="number" min="-90" max="90" step="any" inputmode="decimal" required placeholder="e.g. 12.00"></label>
+      <label for="lunar-observer-longitude">Longitude (°)<input id="lunar-observer-longitude" type="number" min="-180" max="180" step="any" inputmode="decimal" required placeholder="e.g. 8.52"></label>
+      <label for="lunar-observer-elevation">Elevation above sea level (m)<input id="lunar-observer-elevation" type="number" min="-500" max="100000" step="any" value="0" inputmode="decimal"></label>
+      <label for="lunar-observer-datetime">Local date and time<input id="lunar-observer-datetime" type="datetime-local" required></label>
+      <div class="lunar-observer-actions"><button class="btn hero-primary" type="submit">Calculate Moon position</button><button class="btn" id="lunar-observer-location" type="button">Use device location</button><button class="btn" id="lunar-observer-now" type="button">Use current time</button></div>
+    </form>
+    <p id="lunar-observer-status" class="lunar-status" role="status" aria-live="polite">Enter coordinates or choose device location to calculate the local Moon position.</p>
+    <div id="lunar-observer-results" class="lunar-observer-results" hidden aria-live="polite">
+      <div class="lunar-observer-stats">
+        <article class="lunar-stat"><span>Altitude</span><strong id="lunar-observer-altitude">—</strong></article><article class="lunar-stat"><span>Azimuth</span><strong id="lunar-observer-azimuth">—</strong></article><article class="lunar-stat"><span>Distance</span><strong id="lunar-observer-distance">—</strong></article><article class="lunar-stat"><span>Right ascension</span><strong id="lunar-observer-ra">—</strong></article><article class="lunar-stat"><span>Declination</span><strong id="lunar-observer-dec">—</strong></article><article class="lunar-stat"><span>Observer</span><strong id="lunar-observer-coordinates">—</strong></article>
+      </div>
+      <div class="lunar-observer-events"><article><span>Next moonrise</span><strong id="lunar-observer-rise">—</strong></article><article><span>Next moonset</span><strong id="lunar-observer-set">—</strong></article></div>
+      <p class="lunar-observer-method">Topocentric calculation using the locally vendored Astronomy Engine, including lunar parallax. Rise/set uses a standard apparent upper-limb and refraction convention. Actual refraction and local terrain can change observed times.</p>
+    </div>
+  </section>
   <h3 class="lunar-calendar-heading" data-lunar-i18n="calendar">Monthly phase calendar</h3>
   <div class="lunar-events" id="lunar-events" aria-live="polite"><p class="lunar-empty" data-lunar-i18n="loading">Calculating lunar data…</p></div>
   <p class="lunar-status" id="lunar-status" role="status" aria-live="polite">Loading local astronomical calculations…</p>
@@ -78,6 +97,7 @@
 <footer><div class="wrap"><strong>ASTRO: YAHAYA ABDULLAHI</strong><p>Local calculations · No paid API or external astronomy service required.</p><p><a href="index.html">ASTRO home</a> · <a href="solar-observatory.html">Solar Observatory</a> · <a href="https://github.com/kswisskanopoly/astro-app">Source repository</a> · <a href="privacy.html">Privacy</a></p></div></footer>
 <script src="vendor/astronomy.browser.min.js" defer></script>
 <script src="today-engine.js" defer></script>
+<script src="lunar-observation-engine.js" defer></script>
 <script src="lunar-calendar.js" defer></script>
 </body>
 </html>
