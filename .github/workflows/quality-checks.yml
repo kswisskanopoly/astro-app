@@ -25,6 +25,9 @@ on:
       - "today-engine.js"
       - "munazil-data.js"
       - "munazil-engine.js"
+      - "lunar-calendar.js"
+      - "lunar-calendar.css"
+      - "lunar-calendar.html"
       - "README.md"
       - "docs/**"
       - "_headers"
@@ -54,6 +57,9 @@ on:
       - "today-engine.js"
       - "munazil-data.js"
       - "munazil-engine.js"
+      - "lunar-calendar.js"
+      - "lunar-calendar.css"
+      - "lunar-calendar.html"
       - "_headers"
       - "wrangler.toml"
       - ".github/workflows/**"
@@ -84,7 +90,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
-          files+=(app.js admin.js today-engine.js munazil-data.js munazil-engine.js)
+          files+=(app.js admin.js today-engine.js munazil-data.js munazil-engine.js lunar-calendar.js)
           mapfile -t insights_files < <(find js -maxdepth 1 -type f -name "*.mjs" -print | sort)
           files+=("${insights_files[@]}")
           mapfile -t module_files < <(find src -type f -name "*.mjs" -print | sort)
@@ -102,7 +108,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for page in index.html privacy.html admin.html; do
+          for page in index.html privacy.html admin.html lunar-calendar.html; do
             if grep -Eqi '<style|style[[:space:]]*=' "$page"; then
               echo "Inline CSS is not permitted by the configured CSP: $page"
               exit 1
@@ -124,6 +130,9 @@ jobs:
 
       - name: Run independent astronomy and Manazil clock regressions
         run: node --test tests/today-cycle.test.cjs tests/munazil-engine.test.cjs
+
+      - name: Run lunar calendar and iCalendar regression tests
+        run: node --test tests/lunar-calendar.test.mjs
 
       - name: Validate canonical Manazil register
         run: node --test tests/munazil-index.test.mjs
