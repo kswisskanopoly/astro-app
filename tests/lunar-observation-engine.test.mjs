@@ -80,3 +80,26 @@ test("invalid dates, search windows and incomplete astronomy APIs fail clearly",
   assert.throws(() => Lunar.observeMoon(new Date(), 0, 0, astronomy, { metersAboveGround: -1 }), RangeError);
   assert.throws(() => Lunar.observeMoon(new Date(), 0, 0, {}), /required local Astronomy Engine/);
 });
+
+test("observation JSON export preserves provenance, topocentric convention and UTC event timestamps", () => {
+  const result = Lunar.observeMoon("2027-01-02T12:00:00Z", 12, 8.5, fakeAstronomy(), { elevationMeters: 400 });
+  const record = JSON.parse(Lunar.toObservationJSON(result));
+  assert.equal(record.schema, "org.astro.lunar-observation");
+  assert.equal(record.schemaVersion, 1);
+  assert.equal(record.source.application, "ASTRO");
+  assert.equal(record.coordinates.frame, "topocentric");
+  assert.equal(record.observationTimeUTC, "2027-01-02T12:00:00.000Z");
+  assert.equal(record.events.moonrise.timeUTC, "2027-01-02T18:00:00.000Z");
+  assert.equal(record.events.moonset.timeUTC, "2027-01-03T06:00:00.000Z");
+  assert.equal(record.observer.elevationMeters, 400);
+  assert.throws(() => Lunar.toObservationJSON({}), TypeError);
+});
+
+test("observation JSON export preserves unavailable events without fabricated timestamps", () => {
+  const astronomy = fakeAstronomy();
+  astronomy.SearchRiseSet = () => null;
+  const record = JSON.parse(Lunar.toObservationJSON(Lunar.observeMoon("2027-01-02T12:00:00Z", 0, 0, astronomy)));
+  assert.equal(record.events.moonrise.status, "not-found-within-search-window");
+  assert.equal(record.events.moonrise.timeUTC, null);
+  assert.equal(record.events.moonset.timeUTC, null);
+});
