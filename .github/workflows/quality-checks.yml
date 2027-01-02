@@ -113,6 +113,9 @@ jobs:
       - name: Run Personal Insights calculation regression tests
         run: node --test tests/personal-insights.test.mjs
 
+      - name: Run native Moon Observatory regression tests
+        run: node --test tests/moon-observatory.test.mjs
+
       - name: Validate canonical Manazil register
         run: node --test tests/munazil-index.test.mjs
 
