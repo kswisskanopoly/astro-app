@@ -35,6 +35,7 @@
       observerElevation: "Elevation above sea level (m)",
       observerDateTime: "Local date and time",
       observerCalculate: "Calculate Moon position",
+      observerExport: "Export observation (.json)",
       observerLocation: "Use device location",
       observerNow: "Use current time",
       observerPrompt: "Enter coordinates or choose device location to calculate the local Moon position.",
@@ -76,6 +77,7 @@
       observerElevation: "الارتفاع عن سطح البحر (م)",
       observerDateTime: "التاريخ والوقت المحليان",
       observerCalculate: "احسب موضع القمر",
+      observerExport: "تصدير الرصد (.json)",
       observerLocation: "استخدم موقع الجهاز",
       observerNow: "استخدم الوقت الحالي",
       observerPrompt: "أدخل الإحداثيات أو اختر موقع الجهاز لحساب موضع القمر المحلي.",
@@ -117,6 +119,7 @@
       observerElevation: "Tsawo daga matakin teku (m)",
       observerDateTime: "Kwanan wata da lokacin yankinka",
       observerCalculate: "Lissafa matsayin Wata",
+      observerExport: "Fitar da bayanan lura (.json)",
       observerLocation: "Yi amfani da wurin na'ura",
       observerNow: "Yi amfani da lokacin yanzu",
       observerPrompt: "Shigar da coordinates ko zaɓi wurin na'ura domin lissafa matsayin Wata.",
@@ -158,6 +161,7 @@
       observerElevation: "Altitude au-dessus du niveau de la mer (m)",
       observerDateTime: "Date et heure locales",
       observerCalculate: "Calculer la position de la Lune",
+      observerExport: "Exporter l’observation (.json)",
       observerLocation: "Utiliser la position de l’appareil",
       observerNow: "Utiliser l’heure actuelle",
       observerPrompt: "Saisissez les coordonnées ou choisissez la position de l’appareil pour calculer la position locale de la Lune.",
@@ -412,6 +416,7 @@
     const observerForm = el("lunar-observer-form");
     if (observerForm && root.ASTRO_LUNAR_OBSERVATION && astronomy) {
       const observerEngine = root.ASTRO_LUNAR_OBSERVATION;
+      let lastObservation = null;
       const localInputValue = date => {
         const pad = n => String(n).padStart(2, "0");
         return date.getFullYear() + "-" + pad(date.getMonth()+1) + "-" + pad(date.getDate()) + "T" + pad(date.getHours()) + ":" + pad(date.getMinutes());
@@ -431,6 +436,7 @@
           const date = new Date(el("lunar-observer-datetime").value);
           if (!Number.isFinite(date.getTime())) throw new TypeError(t("observerDateInvalid"));
           const result = observerEngine.observeMoon(date, latitude, longitude, astronomy, { elevationMeters });
+          lastObservation = result;
           el("lunar-observer-altitude").textContent = result.altitudeDegrees.toFixed(3) + "°";
           el("lunar-observer-azimuth").textContent = result.azimuthDegrees.toFixed(3) + "°";
           el("lunar-observer-distance").textContent = Math.round(result.distanceKm).toLocaleString() + " km";
@@ -446,6 +452,19 @@
         }
       }
       observerForm.addEventListener("submit", calculateObserver);
+      el("lunar-observer-export").addEventListener("click", () => {
+        if (!lastObservation) return;
+        const content = observerEngine.toObservationJSON(lastObservation);
+        const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+        const url = root.URL.createObjectURL(blob);
+        const link = doc.createElement("a");
+        link.href = url;
+        link.download = "astro-lunar-observation-" + lastObservation.date.toISOString().replace(/[:.]/g, "-") + ".json";
+        doc.body.appendChild(link);
+        link.click();
+        link.remove();
+        root.setTimeout(() => root.URL.revokeObjectURL(url), 1000);
+      });
       el("lunar-observer-now").addEventListener("click", () => {
         el("lunar-observer-datetime").value = localInputValue(new Date());
         calculateObserver();
