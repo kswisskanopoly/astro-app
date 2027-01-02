@@ -16,4 +16,4 @@ jobs:
       - run: node --check today-engine.js
       - run: node --test tests/munazil-engine.test.cjs tests/today-cycle.test.cjs
 
-# Required source JPG files remain a hard release gate. A failing 112/112 test is intentional until all originals are present.
+# Original JPG files remain a release gate after owner upload completion; unit tests validate the manifest without opening or inspecting source images.
