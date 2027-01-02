@@ -1,0 +1,40 @@
+name: ASTRO Munazil and astronomy tests
+
+on:
+  push:
+    branches: [main, "feat/**"]
+    paths:
+      - "today-engine.js"
+      - "munazil-data.js"
+      - "munazil-engine.js"
+      - "munazil-index.json"
+      - "MASTER.md"
+      - "tests/today-cycle.test.cjs"
+      - "tests/munazil-engine.test.cjs"
+      - ".github/workflows/munazil-tests.yml"
+  pull_request:
+    paths:
+      - "today-engine.js"
+      - "munazil-data.js"
+      - "munazil-engine.js"
+      - "munazil-index.json"
+      - "MASTER.md"
+      - "tests/today-cycle.test.cjs"
+      - "tests/munazil-engine.test.cjs"
+      - ".github/workflows/munazil-tests.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check today-engine.js
+      - run: node --check munazil-engine.js
+      - run: node --test tests/today-cycle.test.cjs tests/munazil-engine.test.cjs
+
+# This workflow validates astronomical calculations and manifest metadata only.
+# It never opens or inspects owner-supplied source images.

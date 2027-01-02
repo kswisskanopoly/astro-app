@@ -3,6 +3,15 @@ name: Deploy ASTRO to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    paths:
+      - "index.html"
+      - "lunar-calendar.html"
+      - "lunar-calendar.js"
+      - "lunar-calendar.css"
+      - "today-engine.js"
+      - "vendor/astronomy.browser.min.js"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +53,12 @@ jobs:
           test -f _site/numerology.html
           test -f _site/js/personal-insights-page.mjs
           test -f _site/personal-insights.css
+          test -f _site/lunar-calendar.html
+          test -f _site/lunar-calendar.js
+          test -f _site/lunar-calendar.css
+          test -f _site/today-engine.js
+          grep -Fq 'id="lunar-calendar"' _site/lunar-calendar.html
+          grep -Fq 'lunar-calendar.js' _site/lunar-calendar.html
           test -f _site/src/moon-observatory.mjs
           test -f _site/src/data/signs.mjs
           test -f _site/vendor/astronomy.browser.min.js
@@ -60,6 +75,7 @@ jobs:
           path: _site
 
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

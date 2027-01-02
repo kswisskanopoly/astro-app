@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251f">
+<meta name="description" content="ASTRO local lunar phase calendar, illumination, age, Moon sign and calculated 28 Manazil.">
+<title>ASTRO Lunar Calendar</title>
+<link rel="icon" type="image/svg+xml" href="astro-mark.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="lunar-calendar.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="hero">
+  <div class="wrap hero-shell">
+    <div class="hero-copy">
+      <a class="brand-lockup" href="index.html" aria-label="ASTRO home">
+        <img src="astro-mark.svg" alt="" width="52" height="52">
+        <span><strong>ASTRO</strong><small>CELESTIAL KNOWLEDGE · HUMAN CURIOSITY</small></span>
+      </a>
+      <div class="eyebrow">Local astronomical calculations</div>
+      <h1>ASTRO <em>Lunar Calendar</em></h1>
+      <p>Explore lunar phase events, illumination, lunar age and ASTRO's calculated 28-station position.</p>
+      <div class="hero-actions"><a class="btn hero-primary" href="index.html">Back to ASTRO home</a></div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main-content">
+<section class="section lunar-calendar-panel" id="lunar-calendar" aria-labelledby="lunar-calendar-heading">
+  <h2 id="lunar-calendar-heading" data-lunar-i18n="title">ASTRO Lunar Calendar</h2>
+  <p class="lead lunar-intro" data-lunar-i18n="intro">Live lunar phase, illumination, lunar age and the calculated 28 Munazil position.</p>
+  <div class="lunar-controls">
+    <label for="lunar-language">Language
+      <select id="lunar-language" aria-label="Lunar calendar language">
+        <option value="en">English</option><option value="ar">العربية</option><option value="ha">Hausa</option><option value="fr">Français</option>
+      </select>
+    </label>
+    <label for="lunar-month"><span data-lunar-i18n="month">Month</span>
+      <input id="lunar-month" type="month" aria-label="Choose lunar calendar month">
+    </label>
+    <button class="btn" id="lunar-prev" type="button" data-lunar-i18n="previous">Previous month</button>
+    <button class="btn" id="lunar-next" type="button" data-lunar-i18n="following">Next month</button>
+    <button class="btn" id="lunar-export" type="button" data-lunar-i18n="exportCalendar">Export calendar (.ics)</button>
+  </div>
+  <div class="lunar-overview" aria-live="polite">
+    <article class="lunar-stat"><span class="lunar-phase-symbol" aria-hidden="true">☾</span><span data-lunar-i18n="currentPhase">Current lunar phase</span><strong id="lunar-current-phase">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="illumination">Illumination</span><strong id="lunar-illumination">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="age">Lunar age</span><strong id="lunar-age">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="moonSign">Tropical Moon sign</span><strong id="lunar-sign">—</strong></article>
+    <article class="lunar-stat"><span data-lunar-i18n="manzil">Calculated Munazil</span><strong id="lunar-manzil">—</strong></article>
+  </div>
+  <div class="lunar-next"><span data-lunar-i18n="next">Next lunar phase</span><strong id="lunar-next-phase">—</strong></div>
+  <h3 class="lunar-calendar-heading" data-lunar-i18n="calendar">Monthly phase calendar</h3>
+  <div class="lunar-events" id="lunar-events" aria-live="polite"><p class="lunar-empty" data-lunar-i18n="loading">Calculating lunar data…</p></div>
+  <p class="lunar-status" id="lunar-status" role="status" aria-live="polite">Loading local astronomical calculations…</p>
+  <p class="lunar-method" data-lunar-i18n="method">The 28 stations use ASTRO's documented equal-arc tropical-longitude convention. They are not observed star-boundary measurements.</p>
+</section>
+</main>
+<footer><div class="wrap"><strong>ASTRO: YAHAYA ABDULLAHI</strong><p>Local calculations · No paid API or external astronomy service required.</p><p><a href="index.html">ASTRO home</a> · <a href="https://github.com/kswisskanopoly/astro-app">Source repository</a> · <a href="privacy.html">Privacy</a></p></div></footer>
+<script src="vendor/astronomy.browser.min.js" defer></script>
+<script src="today-engine.js" defer></script>
+<script src="lunar-calendar.js" defer></script>
+</body>
+</html>
