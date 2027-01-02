@@ -52,9 +52,9 @@ test("location-aware planetary hours remain the sole time calculator and retain 
   assert.match(app, /timeZone:zone/);
   assert.doesNotMatch(html + app, /choghadiya/i);
   assert.doesNotMatch(html, /id="worldClockGrid"/);
-  assert.match(app, /ha:\\{/);
-  assert.match(app, /ar:\\{/);
-  assert.match(app, /fr:\\{/);
+  assert.match(app, /ha:\{/);
+  assert.match(app, /ar:\{/);
+  assert.match(app, /fr:\{/);
 });
 test("lead capture endpoint remains documented as requiring abuse controls", async () => {
   const readme = await read("README.md");
