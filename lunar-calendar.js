@@ -47,13 +47,13 @@
       observerRise: "Next moonrise",
       observerSet: "Next moonset",
       observerMethod: "Topocentric calculation using the locally vendored Astronomy Engine, including lunar parallax. Rise/set uses a standard apparent upper-limb and refraction convention. Actual refraction and local terrain can change observed times.",
-      observerNotFound: t("observerNotFound"),
+      observerNotFound: "Not found within the search window",
       observerCalculated: "Calculated locally",
-      observerLocationUnavailable: t("observerLocationUnavailable"),
+      observerLocationUnavailable: "Device location is not available in this browser. Enter coordinates manually.",
       observerWaiting: "Waiting for your device’s location permission…",
-      observerDenied: t("observerDenied"),
-      observerLocationFailed: t("observerLocationFailed"),
-      observerDateInvalid: t("observerDateInvalid"),
+      observerDenied: "Location permission was denied. You can enter coordinates manually.",
+      observerLocationFailed: "Unable to obtain device location. Enter coordinates manually.",
+      observerDateInvalid: "Choose a valid local date and time.",
       observerCalculationFailed: "Unable to calculate the Moon’s local position.",
       percent: "%"
     },
@@ -420,7 +420,7 @@
         el("lunar-observer-status").textContent = message;
         el("lunar-observer-status").className = error ? "lunar-status is-error" : "lunar-status";
       };
-      const eventLabel = event => !event || !event.date ? "Not found within the search window" :
+      const eventLabel = event => !event || !event.date ? t("observerNotFound") :
         new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(event.date);
       function calculateObserver(event) {
         if (event) event.preventDefault();
@@ -429,7 +429,7 @@
           const longitude = Number(el("lunar-observer-longitude").value);
           const elevationMeters = Number(el("lunar-observer-elevation").value || 0);
           const date = new Date(el("lunar-observer-datetime").value);
-          if (!Number.isFinite(date.getTime())) throw new TypeError("Choose a valid local date and time.");
+          if (!Number.isFinite(date.getTime())) throw new TypeError(t("observerDateInvalid"));
           const result = observerEngine.observeMoon(date, latitude, longitude, astronomy, { elevationMeters });
           el("lunar-observer-altitude").textContent = result.altitudeDegrees.toFixed(3) + "°";
           el("lunar-observer-azimuth").textContent = result.azimuthDegrees.toFixed(3) + "°";
@@ -452,7 +452,7 @@
       });
       el("lunar-observer-location").addEventListener("click", () => {
         if (!root.navigator || !root.navigator.geolocation) {
-          observerStatus("Device location is not available in this browser. Enter coordinates manually.", true); return;
+          observerStatus(t("observerLocationUnavailable"), true); return;
         }
         observerStatus(t("observerWaiting"));
         root.navigator.geolocation.getCurrentPosition(position => {
@@ -460,7 +460,7 @@
           el("lunar-observer-longitude").value = position.coords.longitude.toFixed(6);
           calculateObserver();
         }, error => {
-          observerStatus(error.code === 1 ? "Location permission was denied. You can enter coordinates manually." : "Unable to obtain device location. Enter coordinates manually.", true);
+          observerStatus(error.code === 1 ? t("observerDenied") : t("observerLocationFailed"), true);
         }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
       });
       el("lunar-observer-datetime").value = localInputValue(new Date());
