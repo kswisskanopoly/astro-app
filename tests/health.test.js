@@ -12,7 +12,8 @@ const required = [
   "astro_ops_events",
   "astro_whatsapp_events",
   "astro_whatsapp_preferences",
-  "astro_feedback_rate_limits"
+  "astro_feedback_rate_limits",
+  "astro_ai_rate_limits"
 ];
 
 function database(tableNames) {
