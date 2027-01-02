@@ -72,3 +72,18 @@ test("calendar export emits RFC 5545 UTC events with escaped summaries", () => {
   assert.match(output,/SUMMARY:New Moon\\, test/);
   assert.match(output,/END:VCALENDAR\r\n$/);
 });
+
+test("Moon visual path models new, quarter and full phases without invalid geometry", () => {
+  const fresh = Lunar.moonIlluminationPath(0);
+  const quarter = Lunar.moonIlluminationPath(90);
+  const full = Lunar.moonIlluminationPath(180);
+  const waningQuarter = Lunar.moonIlluminationPath(270);
+  assert.match(fresh,/A 48 48 0 0 1/);
+  assert.match(quarter,/C 60 76 60 44 60 12/);
+  assert.match(full,/A 48 48 0 0 0/);
+  assert.match(waningQuarter,/A 48 48 0 0 0/);
+  for (const path of [fresh,quarter,full,waningQuarter]) {
+    assert.ok(!/NaN|Infinity/.test(path));
+    assert.ok(path.endsWith("Z"));
+  }
+});
