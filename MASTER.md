@@ -49,7 +49,7 @@ Each primary Manzila has exactly four source categories, in this order:
 3. (3/4) المنزلة
 4. (4/4) الدعاء والذكر
 
-The owner has confirmed the primary collection is 28/28 Manazil and 112/112 images. This collection-level completion statement must not be confused with repository ingestion: the current repository does not yet contain the 112 original image files or complete verbatim transcriptions. Keep source ingestion marked NOT_IMPORTED until those files and transcriptions are actually present and verified.
+The target primary collection is 28 Manazil and 112 images (four categories per station). The recorded upload workflow confirms a 10-image test batch only; no explicit `WE ARE FINISHED` or `UPLOAD COMPLETE` signal has been received. Therefore, collection status remains UNVERIFIED. Collection-only mode remains active: do not inspect, extract, classify, sort, or process uploaded images until the user explicitly signals completion. Repository source ingestion remains NOT_IMPORTED until the original files and verbatim transcriptions are subsequently imported and verified.
 
 ## 3. Primary and variant separation
 
