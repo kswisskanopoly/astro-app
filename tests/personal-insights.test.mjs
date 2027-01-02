@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   reduceNumber, parseISODate, pythagoreanNameNumbers,
   calculateBirthProfile, calculatePersonalCycles,
-  buildPersonalCalendar, compareBirthProfiles
+  buildPersonalCalendar, compareBirthProfiles, findKarmicDebtNumbers
 } from "../js/personal-insights.mjs";
 
 // Independent test oracle: iterative arithmetic digit summing, intentionally
