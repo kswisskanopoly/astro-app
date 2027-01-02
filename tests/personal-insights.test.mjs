@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   reduceNumber, parseISODate, pythagoreanNameNumbers,
   calculateBirthProfile, calculatePersonalCycles,
-  buildPersonalCalendar, compareBirthProfiles
+  buildPersonalCalendar, compareBirthProfiles, findKarmicDebtNumbers
 } from "../js/personal-insights.mjs";
 
 // Independent test oracle: iterative arithmetic digit summing, intentionally
@@ -100,4 +100,20 @@ test("compatibility output avoids scores and deterministic verdicts", () => {
   assert.equal(result.sharedTheme, null);
   assert.match(result.note, /cannot measure relationship quality/);
   assert.equal("score" in result, false);
+});
+
+test("karmic debt labels are limited to the documented compound numbers", () => {
+  const found = findKarmicDebtNumbers([
+    { label: "a", value: 13 }, { label: "b", value: 14 },
+    { label: "c", value: 16 }, { label: "d", value: 19 },
+    { label: "ordinary", value: 20 }
+  ]);
+  assert.deepEqual(found.map(item => item.number), [13, 14, 16, 19]);
+  assert.equal(findKarmicDebtNumbers([]).length, 0);
+  assert.throws(() => findKarmicDebtNumbers("13"), TypeError);
+});
+test("birth profile reports traditional karmic compound values separately", () => {
+  const profile = calculateBirthProfile("1984-03-17", "John Lennon");
+  assert.ok(Array.isArray(profile.karmicDebt));
+  assert.ok(profile.karmicDebt.every(item => [13,14,16,19].includes(item.number)));
 });
