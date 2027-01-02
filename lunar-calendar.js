@@ -28,7 +28,34 @@
       source: "Local Astronomy Engine calculation · geocentric phase · device time zone",
       method: "The 28 stations use ASTRO's documented equal-arc tropical-longitude convention. They are not observed star-boundary measurements.",
       loading: "Calculating lunar data…", unavailable: "Astronomy data is unavailable. Reload the page and try again.",
-      noEvents: "No phase events found for this month.", percent: "%"
+      noEvents: "No phase events found for this month.", observerTitle: "Observer-centred Moon position",
+      observerIntro: "Calculate the Moon’s local altitude, azimuth, distance, moonrise and moonset for a chosen observing location. Coordinates stay in this browser.",
+      observerLatitude: "Latitude (°)",
+      observerLongitude: "Longitude (°)",
+      observerElevation: "Elevation above sea level (m)",
+      observerDateTime: "Local date and time",
+      observerCalculate: "Calculate Moon position",
+      observerLocation: "Use device location",
+      observerNow: "Use current time",
+      observerPrompt: "Enter coordinates or choose device location to calculate the local Moon position.",
+      observerAltitude: "Altitude",
+      observerAzimuth: "Azimuth",
+      observerDistance: "Distance",
+      observerRA: "Right ascension",
+      observerDeclination: "Declination",
+      observerCoordinates: "Observer",
+      observerRise: "Next moonrise",
+      observerSet: "Next moonset",
+      observerMethod: "Topocentric calculation using the locally vendored Astronomy Engine, including lunar parallax. Rise/set uses a standard apparent upper-limb and refraction convention. Actual refraction and local terrain can change observed times.",
+      observerNotFound: "Not found within the search window",
+      observerCalculated: "Calculated locally",
+      observerLocationUnavailable: "Device location is not available in this browser. Enter coordinates manually.",
+      observerWaiting: "Waiting for your device’s location permission…",
+      observerDenied: "Location permission was denied. You can enter coordinates manually.",
+      observerLocationFailed: "Unable to obtain device location. Enter coordinates manually.",
+      observerDateInvalid: "Choose a valid local date and time.",
+      observerCalculationFailed: "Unable to calculate the Moon’s local position.",
+      percent: "%"
     },
     ar: {
       title: "التقويم القمري ASTRO", intro: "طور القمر والإضاءة وعمر القمر والمنزلة الحسابية الحالية.",
@@ -42,7 +69,34 @@
       source: "حساب محلي بواسطة Astronomy Engine · طور قمري مركزي · المنطقة الزمنية للجهاز",
       method: "المنازل الـ28 تعتمد تقسيم ASTRO الزاوي المتساوي للطول الاستوائي، ولا تمثل قياس حدود النجوم المرصودة.",
       loading: "جارٍ حساب البيانات القمرية…", unavailable: "بيانات الفلك غير متاحة. أعد تحميل الصفحة وحاول مجدداً.",
-      noEvents: "لا توجد أطوار في هذا الشهر.", percent: "%"
+      noEvents: "لا توجد أطوار في هذا الشهر.", observerTitle: "موضع القمر بالنسبة إلى الراصد",
+      observerIntro: "احسب ارتفاع القمر وسمته ومسافته وموعدي طلوعه وغروبه للموقع المحدد. تبقى الإحداثيات داخل هذا المتصفح.",
+      observerLatitude: "خط العرض (°)",
+      observerLongitude: "خط الطول (°)",
+      observerElevation: "الارتفاع عن سطح البحر (م)",
+      observerDateTime: "التاريخ والوقت المحليان",
+      observerCalculate: "احسب موضع القمر",
+      observerLocation: "استخدم موقع الجهاز",
+      observerNow: "استخدم الوقت الحالي",
+      observerPrompt: "أدخل الإحداثيات أو اختر موقع الجهاز لحساب موضع القمر المحلي.",
+      observerAltitude: "الارتفاع",
+      observerAzimuth: "السمت",
+      observerDistance: "المسافة",
+      observerRA: "المطلع المستقيم",
+      observerDeclination: "الميل",
+      observerCoordinates: "موقع الراصد",
+      observerRise: "طلوع القمر التالي",
+      observerSet: "غروب القمر التالي",
+      observerMethod: "حساب موضعي باستخدام Astronomy Engine المحلي مع مراعاة اختلاف المنظر القمري. يعتمد الطلوع والغروب اصطلاحاً معيارياً للحافة الظاهرة والانكسار. وقد يغيّر الانكسار الفعلي والتضاريس المحلية الأوقات المرصودة.",
+      observerNotFound: "لم يُعثر عليه ضمن فترة البحث",
+      observerCalculated: "حُسب محلياً",
+      observerLocationUnavailable: "موقع الجهاز غير متاح في هذا المتصفح. أدخل الإحداثيات يدوياً.",
+      observerWaiting: "بانتظار إذن الوصول إلى موقع الجهاز…",
+      observerDenied: "تم رفض إذن الموقع. يمكنك إدخال الإحداثيات يدوياً.",
+      observerLocationFailed: "تعذر الحصول على موقع الجهاز. أدخل الإحداثيات يدوياً.",
+      observerDateInvalid: "اختر تاريخاً ووقتاً محليين صالحين.",
+      observerCalculationFailed: "تعذر حساب موضع القمر المحلي.",
+      percent: "%"
     },
     ha: {
       title: "Kalanda Wata ta ASTRO", intro: "Matakin wata, haskensa, shekarun watan da gidan wata na lissafi.",
@@ -56,7 +110,34 @@
       source: "Lissafi a na'ura ta Astronomy Engine · lokacin wata na tsakiya · agogon na'ura",
       method: "Gidaje 28 suna amfani da rabe-raben kusurwar ASTRO; ba ma'aunin iyakokin taurari da ido ba ne.",
       loading: "Ana lissafin bayanan wata…", unavailable: "Ba a samu bayanan falaki ba. Sake buɗe shafin.",
-      noEvents: "Ba a sami wani matakin wata a wannan watan ba.", percent: "%"
+      noEvents: "Ba a sami wani matakin wata a wannan watan ba.", observerTitle: "Matsayin Wata daga wurin mai kallo",
+      observerIntro: "Lissafa tsayin Wata, azimuth, nisa, fitowarta da faduwarta daga wurin da aka zaɓa. Bayanai na wurin suna nan a wannan burauzar.",
+      observerLatitude: "Latitude (°)",
+      observerLongitude: "Longitude (°)",
+      observerElevation: "Tsawo daga matakin teku (m)",
+      observerDateTime: "Kwanan wata da lokacin yankinka",
+      observerCalculate: "Lissafa matsayin Wata",
+      observerLocation: "Yi amfani da wurin na'ura",
+      observerNow: "Yi amfani da lokacin yanzu",
+      observerPrompt: "Shigar da coordinates ko zaɓi wurin na'ura domin lissafa matsayin Wata.",
+      observerAltitude: "Tsawo",
+      observerAzimuth: "Azimuth",
+      observerDistance: "Nisa",
+      observerRA: "Right ascension",
+      observerDeclination: "Declination",
+      observerCoordinates: "Wurin mai kallo",
+      observerRise: "Fitowar Wata ta gaba",
+      observerSet: "Faduwar Wata ta gaba",
+      observerMethod: "Lissafin topocentric ta amfani da Astronomy Engine da ke cikin na'ura, tare da la'akari da lunar parallax. Lissafin fitowa da faduwa yana amfani da ƙa'idar apparent upper-limb da refraction. Yanayin iska da tsaunukan wurin na iya sauya lokacin gani.",
+      observerNotFound: "Ba a same shi cikin lokacin bincike ba",
+      observerCalculated: "An lissafa a cikin na'ura",
+      observerLocationUnavailable: "Ba a samun wurin na'ura a wannan burauzar. Shigar da coordinates da hannu.",
+      observerWaiting: "Ana jiran izinin wurin na'ura…",
+      observerDenied: "An ƙi izinin wurin. Za ka iya shigar da coordinates da hannu.",
+      observerLocationFailed: "An kasa samun wurin na'ura. Shigar da coordinates da hannu.",
+      observerDateInvalid: "Zaɓi ingantaccen kwanan wata da lokaci.",
+      observerCalculationFailed: "An kasa lissafa matsayin Wata.",
+      percent: "%"
     },
     fr: {
       title: "Calendrier lunaire ASTRO", intro: "Phase lunaire, illumination, âge de la Lune et position calculée parmi les 28 manazil.",
@@ -70,7 +151,34 @@
       source: "Calcul local Astronomy Engine · phase géocentrique · fuseau de l'appareil",
       method: "Les 28 stations utilisent la division angulaire égale tropicale d'ASTRO, et non des limites stellaires observées.",
       loading: "Calcul des données lunaires…", unavailable: "Données astronomiques indisponibles. Rechargez la page.",
-      noEvents: "Aucune phase trouvée pour ce mois.", percent: "%"
+      noEvents: "Aucune phase trouvée pour ce mois.", observerTitle: "Position de la Lune pour l’observateur",
+      observerIntro: "Calculez l’altitude, l’azimut, la distance, le lever et le coucher de la Lune pour le lieu choisi. Les coordonnées restent dans ce navigateur.",
+      observerLatitude: "Latitude (°)",
+      observerLongitude: "Longitude (°)",
+      observerElevation: "Altitude au-dessus du niveau de la mer (m)",
+      observerDateTime: "Date et heure locales",
+      observerCalculate: "Calculer la position de la Lune",
+      observerLocation: "Utiliser la position de l’appareil",
+      observerNow: "Utiliser l’heure actuelle",
+      observerPrompt: "Saisissez les coordonnées ou choisissez la position de l’appareil pour calculer la position locale de la Lune.",
+      observerAltitude: "Altitude",
+      observerAzimuth: "Azimut",
+      observerDistance: "Distance",
+      observerRA: "Ascension droite",
+      observerDeclination: "Déclinaison",
+      observerCoordinates: "Observateur",
+      observerRise: "Prochain lever de Lune",
+      observerSet: "Prochain coucher de Lune",
+      observerMethod: "Calcul topocentrique avec Astronomy Engine intégré localement, incluant la parallaxe lunaire. Le lever et le coucher suivent une convention standard de limbe supérieur apparent et de réfraction. La réfraction réelle et le relief local peuvent modifier les heures observées.",
+      observerNotFound: "Non trouvé dans la fenêtre de recherche",
+      observerCalculated: "Calculé localement",
+      observerLocationUnavailable: "La position de l’appareil n’est pas disponible dans ce navigateur. Saisissez les coordonnées manuellement.",
+      observerWaiting: "En attente de l’autorisation de localisation…",
+      observerDenied: "L’autorisation de localisation a été refusée. Vous pouvez saisir les coordonnées manuellement.",
+      observerLocationFailed: "Impossible d’obtenir la position de l’appareil. Saisissez les coordonnées manuellement.",
+      observerDateInvalid: "Choisissez une date et une heure locales valides.",
+      observerCalculationFailed: "Impossible de calculer la position locale de la Lune.",
+      percent: "%"
     }
   };
   const SIGNS = {
@@ -312,7 +420,7 @@
         el("lunar-observer-status").textContent = message;
         el("lunar-observer-status").className = error ? "lunar-status is-error" : "lunar-status";
       };
-      const eventLabel = event => !event || !event.date ? "Not found within the search window" :
+      const eventLabel = event => !event || !event.date ? t("observerNotFound") :
         new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(event.date);
       function calculateObserver(event) {
         if (event) event.preventDefault();
@@ -321,7 +429,7 @@
           const longitude = Number(el("lunar-observer-longitude").value);
           const elevationMeters = Number(el("lunar-observer-elevation").value || 0);
           const date = new Date(el("lunar-observer-datetime").value);
-          if (!Number.isFinite(date.getTime())) throw new TypeError("Choose a valid local date and time.");
+          if (!Number.isFinite(date.getTime())) throw new TypeError(t("observerDateInvalid"));
           const result = observerEngine.observeMoon(date, latitude, longitude, astronomy, { elevationMeters });
           el("lunar-observer-altitude").textContent = result.altitudeDegrees.toFixed(3) + "°";
           el("lunar-observer-azimuth").textContent = result.azimuthDegrees.toFixed(3) + "°";
@@ -332,9 +440,9 @@
           el("lunar-observer-rise").textContent = eventLabel(result.rise);
           el("lunar-observer-set").textContent = eventLabel(result.set);
           el("lunar-observer-results").hidden = false;
-          observerStatus("Calculated locally · " + (Intl.DateTimeFormat().resolvedOptions().timeZone || "device time zone") + " · " + result.method);
+          observerStatus(t("observerCalculated") + " · " + (Intl.DateTimeFormat().resolvedOptions().timeZone || "device time zone") + " · " + result.method);
         } catch (error) {
-          observerStatus(error && error.message ? error.message : "Unable to calculate the Moon's local position.", true);
+          observerStatus(error && error.message ? error.message : t("observerCalculationFailed"), true);
         }
       }
       observerForm.addEventListener("submit", calculateObserver);
@@ -344,15 +452,15 @@
       });
       el("lunar-observer-location").addEventListener("click", () => {
         if (!root.navigator || !root.navigator.geolocation) {
-          observerStatus("Device location is not available in this browser. Enter coordinates manually.", true); return;
+          observerStatus(t("observerLocationUnavailable"), true); return;
         }
-        observerStatus("Waiting for your device's location permission…");
+        observerStatus(t("observerWaiting"));
         root.navigator.geolocation.getCurrentPosition(position => {
           el("lunar-observer-latitude").value = position.coords.latitude.toFixed(6);
           el("lunar-observer-longitude").value = position.coords.longitude.toFixed(6);
           calculateObserver();
         }, error => {
-          observerStatus(error.code === 1 ? "Location permission was denied. You can enter coordinates manually." : "Unable to obtain device location. Enter coordinates manually.", true);
+          observerStatus(error.code === 1 ? t("observerDenied") : t("observerLocationFailed"), true);
         }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
       });
       el("lunar-observer-datetime").value = localInputValue(new Date());
