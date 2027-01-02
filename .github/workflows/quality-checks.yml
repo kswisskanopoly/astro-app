@@ -22,6 +22,9 @@ on:
       - "personal-insights.css"
       - "numerology.html"
       - "munazil-index.json"
+      - "today-engine.js"
+      - "munazil-data.js"
+      - "munazil-engine.js"
       - "README.md"
       - "docs/**"
       - "_headers"
@@ -78,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
-          files+=(app.js admin.js)
+          files+=(app.js admin.js today-engine.js munazil-data.js munazil-engine.js)
           mapfile -t insights_files < <(find js -maxdepth 1 -type f -name "*.mjs" -print | sort)
           files+=("${insights_files[@]}")
           mapfile -t module_files < <(find src -type f -name "*.mjs" -print | sort)
@@ -115,6 +118,9 @@ jobs:
 
       - name: Run native Moon Observatory regression tests
         run: node --test tests/moon-observatory.test.mjs
+
+      - name: Run independent astronomy and Manazil clock regressions
+        run: node --test tests/today-cycle.test.cjs tests/munazil-engine.test.cjs
 
       - name: Validate canonical Manazil register
         run: node --test tests/munazil-index.test.mjs
