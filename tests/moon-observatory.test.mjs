@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { calculateSnapshot, phaseDescription } from "../src/moon-observatory.mjs";
+import { MANAZIL_28 } from "../src/data/signs.mjs";
 
 test("Moon phase labels cover the eight conventional phases", () => {
   assert.equal(phaseDescription(0).name, "New Moon");
@@ -48,4 +49,14 @@ test("browser initialization targets the actual Moon Observatory section id", as
   const { fileURLToPath } = await import("node:url");
   const source = readFileSync(fileURLToPath(new URL("../src/moon-observatory.mjs", import.meta.url)), "utf8");
   assert.match(source, /\$\("moon-observatory"\)/);
+});
+
+test("calculated Manazil labels follow the canonical ASTRO 28-station sequence", () => {
+  assert.deepEqual(MANAZIL_28, [
+    "الشرطين", "البطين", "الثريا", "الدبران", "الهقعة", "الهنعة", "الذراع",
+    "النثرة", "الطرف", "الجبهة", "الزبرة", "الصرفة", "العواء", "السماك",
+    "الغفر", "الزبانا", "الإكليل", "القلب", "الشولة", "النعائم", "البلدة",
+    "سعد الذابح", "سعد بلع", "سعد السعود", "سعد الأخبية", "الفرغ المقدم",
+    "الفرغ المؤخر", "الرشا"
+  ]);
 });
