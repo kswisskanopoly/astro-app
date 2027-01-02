@@ -2,7 +2,7 @@ name: ASTRO quality checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/munazil-time-driven-multilingual"]
     paths:
       - "functions/**"
       - "migrations/**"
