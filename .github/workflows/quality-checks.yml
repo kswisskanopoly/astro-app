@@ -26,6 +26,7 @@ on:
       - "munazil-data.js"
       - "munazil-engine.js"
       - "lunar-calendar.js"
+      - "lunar-observation-engine.js"
       - "lunar-calendar.css"
       - "lunar-calendar.html"
       - "README.md"
@@ -90,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t files < <(find functions -type f -name '*.js' -print | sort)
-          files+=(app.js admin.js today-engine.js munazil-data.js munazil-engine.js lunar-calendar.js)
+          files+=(app.js admin.js today-engine.js munazil-data.js munazil-engine.js lunar-calendar.js lunar-observation-engine.js)
           mapfile -t insights_files < <(find js -maxdepth 1 -type f -name "*.mjs" -print | sort)
           files+=("${insights_files[@]}")
           mapfile -t module_files < <(find src -type f -name "*.mjs" -print | sort)
@@ -134,6 +135,9 @@ jobs:
 
       - name: Run lunar calendar and iCalendar regression tests
         run: node --test tests/lunar-calendar.test.mjs
+
+      - name: Run topocentric lunar observation regressions
+        run: node --test tests/lunar-observation-engine.test.mjs
 
       - name: Validate canonical Manazil register
         run: node --test tests/munazil-index.test.mjs
