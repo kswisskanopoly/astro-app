@@ -91,6 +91,16 @@
     if (a < 292.5) return "lastQuarter";
     return "waningCrescent";
   }
+  function moonIlluminationPath(phaseAngle, radius = 48, cx = 60, cy = 60) {
+    const angle = mod(Number(phaseAngle), 360) * Math.PI / 180;
+    const waxing = angle < Math.PI;
+    const direction = waxing ? 1 : -1;
+    const offset = Math.max(-radius, Math.min(radius, Math.cos(angle) * direction * radius));
+    const sweep = waxing ? 1 : 0;
+    const control = (4 * offset) / 3;
+    const n = value => Number(value.toFixed(4));
+    return `M ${n(cx)} ${n(cy-radius)} A ${n(radius)} ${n(radius)} 0 0 ${sweep} ${n(cx)} ${n(cy+radius)} C ${n(cx+control)} ${n(cy+radius/3)} ${n(cx+control)} ${n(cy-radius/3)} ${n(cx)} ${n(cy-radius)} Z`;
+  }
   function asDate(value) {
     if (value instanceof Date) return value;
     if (value && value.date instanceof Date) return value.date;
@@ -184,7 +194,7 @@
     const astronomy = options.astronomy || root.Astronomy;
     const astroMaster = options.astroMaster || root.ASTRO_MASTER;
     const ids = ["lunar-language","lunar-month","lunar-current-phase","lunar-illumination",
-      "lunar-age","lunar-sign","lunar-manzil","lunar-next-phase","lunar-events","lunar-status","lunar-export"];
+      "lunar-age","lunar-sign","lunar-manzil","lunar-next-phase","lunar-events","lunar-status","lunar-export","lunar-moon-lit","lunar-visual-phase","lunar-visual-caption","lunar-moon-svg"];
     const el = id => doc.getElementById(id);
     if (ids.some(id => !el(id))) return false;
     let language = "en";
@@ -240,6 +250,10 @@
         }
         const events = eventCache;
         el("lunar-current-phase").textContent = t(snapshot.phaseKey);
+        el("lunar-moon-lit").setAttribute("d", moonIlluminationPath(snapshot.phaseAngle));
+        el("lunar-moon-svg").setAttribute("aria-label", t(snapshot.phaseKey) + ", " + (snapshot.illumination * 100).toFixed(1) + t("percent") + " illuminated");
+        el("lunar-visual-phase").textContent = t(snapshot.phaseKey);
+        el("lunar-visual-caption").textContent = (snapshot.illumination * 100).toFixed(1) + t("percent") + " · " + snapshot.ageDays.toFixed(2) + " " + t("ageUnit");
         el("lunar-illumination").textContent = (snapshot.illumination * 100).toFixed(1) + t("percent");
         el("lunar-age").textContent = snapshot.ageDays === null ? "—" : snapshot.ageDays.toFixed(2) + " " + t("ageUnit");
         const signIndex = snapshot.moonLongitude === null ? -1 : Math.floor(mod(snapshot.moonLongitude,360) / 30);
@@ -291,7 +305,7 @@
     const timer = root.setInterval ? root.setInterval(render, 60000) : null;
     return { render, destroy() { if (timer !== null && root.clearInterval) root.clearInterval(timer); } };
   }
-  return Object.freeze({ PHASES, SYNODIC_MONTH, phaseKey, asDate, getSnapshot, getYearEvents, formatDate, monthKey, toICalendar, mount });
+  return Object.freeze({ PHASES, SYNODIC_MONTH, phaseKey, moonIlluminationPath, asDate, getSnapshot, getYearEvents, formatDate, monthKey, toICalendar, mount });
 });
 (function(root) {
   if (!root || !root.document) return;

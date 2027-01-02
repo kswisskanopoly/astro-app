@@ -30,6 +30,24 @@
 <section class="section lunar-calendar-panel" id="lunar-calendar" aria-labelledby="lunar-calendar-heading">
   <h2 id="lunar-calendar-heading" data-lunar-i18n="title">ASTRO Lunar Calendar</h2>
   <p class="lead lunar-intro" data-lunar-i18n="intro">Live lunar phase, illumination, lunar age and the calculated 28 Munazil position.</p>
+  <div class="lunar-visual-stage" aria-label="Live visual representation of the current Moon phase">
+    <div class="lunar-moon-orbit" aria-hidden="true">
+      <span class="lunar-orbit-star star-one">✦</span><span class="lunar-orbit-star star-two">·</span><span class="lunar-orbit-star star-three">✧</span>
+      <svg id="lunar-moon-svg" class="lunar-moon-svg" viewBox="0 0 120 120" role="img" aria-label="Current Moon phase">
+        <title>Current Moon phase</title>
+        <defs><radialGradient id="lunar-moon-surface" cx="35%" cy="30%"><stop offset="0%" stop-color="#fff7d9"/><stop offset="72%" stop-color="#d9c89d"/><stop offset="100%" stop-color="#a58d62"/></radialGradient></defs>
+        <circle cx="60" cy="60" r="48" class="lunar-moon-dark"/>
+        <path id="lunar-moon-lit" d="M 60 12 A 48 48 0 0 1 60 108 C 124 76 124 44 60 12 Z" fill="url(#lunar-moon-surface)"/>
+        <circle cx="60" cy="60" r="48" class="lunar-moon-rim"/>
+      </svg>
+    </div>
+    <div class="lunar-visual-copy">
+      <span class="lunar-visual-kicker">ASTRO · LIVE SKY</span>
+      <strong id="lunar-visual-phase">—</strong>
+      <span id="lunar-visual-caption" class="lunar-visual-caption">—</span>
+      <span class="lunar-visual-note">Locally calculated · refreshed every minute</span>
+    </div>
+  </div>
   <div class="lunar-controls">
     <label for="lunar-language">Language
       <select id="lunar-language" aria-label="Lunar calendar language">
