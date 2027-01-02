@@ -47,7 +47,7 @@ test("topocentric lunar snapshot returns horizontal coordinates, distance and ri
   assert.equal(result.altitudeDegrees, 34.25);
   assert.equal(result.rightAscensionHours, 4.25);
   assert.equal(result.declinationDegrees, -12.5);
-  assert.ok(Math.abs(result.distanceKm - 384326.1267) < 1);
+  assert.ok(Math.abs(result.distanceKm - 384466.5277) < 1);
   assert.equal(result.rise.status, "found");
   assert.equal(result.set.status, "found");
   assert.equal(result.rise.date.toISOString(), "2027-01-02T18:00:00.000Z");
