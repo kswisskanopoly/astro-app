@@ -44,11 +44,11 @@ test("location-aware planetary hours remain the sole time calculator and retain 
   assert.match(html, /id="planetary-clock"/);
   assert.match(html, /id="planetaryLocationStatus"/);
   assert.match(html, /id="planetaryHoursList"/);
-  assert.match(app, /navigator\\.geolocation/);
-  assert.match(app, /permission\\.state==="granted"\\)requestPlanetaryLocation\\(\\)/);
-  assert.doesNotMatch(app, /permission\\.state==="prompt"\\)requestPlanetaryLocation\\(\\)/);
+  assert.match(app, /navigator\.geolocation/);
+  assert.match(app, /permission\.state==="granted"\)requestPlanetaryLocation\(\)/);
+  assert.doesNotMatch(app, /permission\.state==="prompt"\)requestPlanetaryLocation\(\)/);
   assert.match(app, /function requestPlanetaryLocation/);
-  assert.match(app, /Intl\\.DateTimeFormat/);
+  assert.match(app, /Intl\.DateTimeFormat/);
   assert.match(app, /timeZone:zone/);
   assert.doesNotMatch(html + app, /choghadiya/i);
   assert.doesNotMatch(html, /id="worldClockGrid"/);
