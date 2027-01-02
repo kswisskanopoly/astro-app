@@ -3,6 +3,31 @@
  * Numerology is a cultural belief system, not a scientifically validated assessment.
  */
 export const MASTER_NUMBERS = Object.freeze([11, 22, 33]);
+export const KARMIC_DEBT_NUMBERS = Object.freeze([13, 14, 16, 19]);
+export const DAILY_AFFIRMATIONS = Object.freeze({
+  1:"I can take thoughtful initiative and choose my next step.",
+  2:"I make room for patience, listening and cooperation.",
+  3:"I express ideas with clarity, curiosity and creativity.",
+  4:"I build steadily through practical and consistent effort.",
+  5:"I can meet change with flexibility and thoughtful choices.",
+  6:"I contribute care while respecting my own boundaries.",
+  7:"I make time to reflect, learn and ask better questions.",
+  8:"I use responsibility and resources with care.",
+  9:"I approach others with compassion and a broad perspective.",
+  11:"I welcome inspiration while testing ideas thoughtfully.",
+  22:"I turn meaningful plans into practical, measured steps.",
+  33:"I share what I learn with generosity and humility."
+});
+export const CRYSTAL_ASSOCIATIONS = Object.freeze({
+  1:"Garnet", 2:"Moonstone", 3:"Citrine", 4:"Smoky quartz",
+  5:"Aquamarine", 6:"Rose quartz", 7:"Amethyst", 8:"Tiger’s eye",
+  9:"Clear quartz", 11:"Labradorite", 22:"Hematite", 33:"Selenite"
+});
+export function findKarmicDebtNumbers(entries) {
+  if (!Array.isArray(entries)) throw new TypeError("Expected an array of number entries.");
+  return entries.filter(entry => entry && KARMIC_DEBT_NUMBERS.includes(entry.value))
+    .map(entry => Object.freeze({ label: String(entry.label), number: entry.value }));
+}
 export const NUMBER_THEMES = Object.freeze({
   1:"Initiative, independence and self-direction",
   2:"Cooperation, patience and partnership",
