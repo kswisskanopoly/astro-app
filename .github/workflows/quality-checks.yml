@@ -2,7 +2,7 @@ name: ASTRO quality checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
     paths:
       - "functions/**"
       - "migrations/**"
@@ -51,6 +51,9 @@ on:
       - "personal-insights.css"
       - "numerology.html"
       - "munazil-index.json"
+      - "today-engine.js"
+      - "munazil-data.js"
+      - "munazil-engine.js"
       - "_headers"
       - "wrangler.toml"
       - ".github/workflows/**"
