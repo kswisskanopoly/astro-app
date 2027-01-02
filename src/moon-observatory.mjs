@@ -179,6 +179,6 @@ function initialize() {
 
 if (typeof document !== "undefined" && document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initialize, { once: true });
-} else {
+} else if (typeof document !== "undefined") {
   initialize();
 }
