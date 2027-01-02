@@ -136,6 +136,9 @@ jobs:
       - name: Run lunar calendar and iCalendar regression tests
         run: node --test tests/lunar-calendar.test.mjs
 
+      - name: Run independent USNO lunar phase reference regressions
+        run: node --test tests/usno-lunar-phase-reference.test.mjs
+
       - name: Run topocentric lunar observation regressions
         run: node --test tests/lunar-observation-engine.test.mjs
 
