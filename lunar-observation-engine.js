@@ -58,6 +58,10 @@
     if (!Number.isFinite(searchDays) || searchDays <= 0 || searchDays > 10) {
       throw new RangeError("Rise/set search window must be greater than 0 and no more than 10 days.");
     }
+    const metersAboveGround = Number(options.metersAboveGround ?? 0);
+    if (!Number.isFinite(metersAboveGround) || metersAboveGround < 0 || metersAboveGround > 100000) {
+      throw new RangeError("Height above ground must be between 0 and 100000 metres.");
+    }
     const observer = new astronomy.Observer(location.latitude, location.longitude, location.elevationMeters);
     const body = astronomy.Body.Moon;
     const equatorial = astronomy.Equator(body, date, observer, true, true);
@@ -73,10 +77,10 @@
       throw new Error("Topocentric lunar horizontal coordinates are unavailable.");
     }
     const rise = astronomy.SearchRiseSet(
-      body, observer, astronomy.Direction.Rise, date, searchDays, location.elevationMeters
+      body, observer, astronomy.Direction.Rise, date, searchDays, metersAboveGround
     );
     const set = astronomy.SearchRiseSet(
-      body, observer, astronomy.Direction.Set, date, searchDays, location.elevationMeters
+      body, observer, astronomy.Direction.Set, date, searchDays, metersAboveGround
     );
     return {
       date,

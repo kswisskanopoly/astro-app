@@ -50,6 +50,7 @@ test("topocentric lunar snapshot returns horizontal coordinates, distance and ri
   assert.ok(Math.abs(result.distanceKm - 384466.5277) < 1);
   assert.equal(result.rise.status, "found");
   assert.equal(result.set.status, "found");
+  assert.equal(astronomy.calls.find(call => call[0] === "SearchRiseSet")[3], 0);
   assert.equal(result.rise.date.toISOString(), "2027-01-02T18:00:00.000Z");
   assert.equal(result.set.date.toISOString(), "2027-01-03T06:00:00.000Z");
   assert.equal(astronomy.calls.filter(call => call[0] === "SearchRiseSet").length, 2);
@@ -73,5 +74,6 @@ test("invalid dates, search windows and incomplete astronomy APIs fail clearly",
   const astronomy = fakeAstronomy();
   assert.throws(() => Lunar.observeMoon("not-a-date", 0, 0, astronomy), TypeError);
   assert.throws(() => Lunar.observeMoon(new Date(), 0, 0, astronomy, { searchDays: 11 }), RangeError);
+  assert.throws(() => Lunar.observeMoon(new Date(), 0, 0, astronomy, { metersAboveGround: -1 }), RangeError);
   assert.throws(() => Lunar.observeMoon(new Date(), 0, 0, {}), /required local Astronomy Engine/);
 });
