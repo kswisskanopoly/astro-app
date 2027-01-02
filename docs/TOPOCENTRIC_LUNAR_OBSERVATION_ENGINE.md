@@ -30,7 +30,7 @@ Moonrise and moonset use Astronomy Engine's SearchRiseSet convention, which acco
 
 Run `node --test tests/lunar-observation-engine.test.mjs`.
 
-The tests use a deterministic Astronomy Engine interface stub to verify input validation, observer-aware coordinates, event handling, refraction selection, and explicit no-event behavior. Production calculations continue to use the repository's locally vendored Astronomy Engine.
+The tests use a deterministic Astronomy Engine interface stub to verify input validation, observer-aware coordinates, event handling, refraction selection, and explicit no-event behavior. Date inputs are validated after conversion, including native `Date` objects, wrapped date values, and Julian-date-style `ut` values, so invalid or out-of-range timestamps fail before reaching the astronomy engine. Production calculations continue to use the repository's locally vendored Astronomy Engine.
 
 ## Independent lunar phase regression reference
 

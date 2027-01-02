@@ -26,12 +26,23 @@
   }
 
   function toDate(value) {
-    if (value instanceof Date) return new Date(value.getTime());
-    if (value && value.date instanceof Date) return new Date(value.date.getTime());
-    if (value && typeof value.toDate === "function") return toDate(value.toDate());
-    if (value && Number.isFinite(value.ut)) return new Date((value.ut - 2440587.5) * 86400000);
-    const date = new Date(value);
-    if (!Number.isFinite(date.getTime())) throw new TypeError("A valid observation date is required.");
+    let date;
+    if (value instanceof Date) {
+      date = new Date(value.getTime());
+    } else if (value && value.date instanceof Date) {
+      date = new Date(value.date.getTime());
+    } else if (value && typeof value.toDate === "function") {
+      const converted = value.toDate();
+      if (converted === value) throw new TypeError("A valid observation date is required.");
+      return toDate(converted);
+    } else if (value && Number.isFinite(value.ut)) {
+      date = new Date((value.ut - 2440587.5) * 86400000);
+    } else {
+      date = new Date(value);
+    }
+    if (!Number.isFinite(date.getTime())) {
+      throw new TypeError("A valid observation date is required.");
+    }
     return date;
   }
 
