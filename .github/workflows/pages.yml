@@ -8,6 +8,7 @@ on:
       - "index.html"
       - "lunar-calendar.html"
       - "lunar-calendar.js"
+      - "lunar-observation-engine.js"
       - "lunar-calendar.css"
       - "today-engine.js"
       - "vendor/astronomy.browser.min.js"
@@ -55,6 +56,9 @@ jobs:
           test -f _site/personal-insights.css
           test -f _site/lunar-calendar.html
           test -f _site/lunar-calendar.js
+          test -f _site/lunar-observation-engine.js
+          grep -Fq 'id="lunar-observer-form"' _site/lunar-calendar.html
+          grep -Fq 'lunar-observation-engine.js' _site/lunar-calendar.html
           test -f _site/lunar-calendar.css
           test -f _site/today-engine.js
           grep -Fq 'id="lunar-calendar"' _site/lunar-calendar.html

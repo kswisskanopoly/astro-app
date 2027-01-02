@@ -300,6 +300,63 @@
       link.remove();
       root.setTimeout(() => root.URL.revokeObjectURL(url), 1000);
     });
+
+    const observerForm = el("lunar-observer-form");
+    if (observerForm && root.ASTRO_LUNAR_OBSERVATION && astronomy) {
+      const observerEngine = root.ASTRO_LUNAR_OBSERVATION;
+      const localInputValue = date => {
+        const pad = n => String(n).padStart(2, "0");
+        return date.getFullYear() + "-" + pad(date.getMonth()+1) + "-" + pad(date.getDate()) + "T" + pad(date.getHours()) + ":" + pad(date.getMinutes());
+      };
+      const observerStatus = (message, error = false) => {
+        el("lunar-observer-status").textContent = message;
+        el("lunar-observer-status").className = error ? "lunar-status is-error" : "lunar-status";
+      };
+      const eventLabel = event => !event || !event.date ? "Not found within the search window" :
+        new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(event.date);
+      function calculateObserver(event) {
+        if (event) event.preventDefault();
+        try {
+          const latitude = Number(el("lunar-observer-latitude").value);
+          const longitude = Number(el("lunar-observer-longitude").value);
+          const elevationMeters = Number(el("lunar-observer-elevation").value || 0);
+          const date = new Date(el("lunar-observer-datetime").value);
+          if (!Number.isFinite(date.getTime())) throw new TypeError("Choose a valid local date and time.");
+          const result = observerEngine.observeMoon(date, latitude, longitude, astronomy, { elevationMeters });
+          el("lunar-observer-altitude").textContent = result.altitudeDegrees.toFixed(3) + "°";
+          el("lunar-observer-azimuth").textContent = result.azimuthDegrees.toFixed(3) + "°";
+          el("lunar-observer-distance").textContent = Math.round(result.distanceKm).toLocaleString() + " km";
+          el("lunar-observer-ra").textContent = result.rightAscensionHours.toFixed(4) + " h";
+          el("lunar-observer-dec").textContent = result.declinationDegrees.toFixed(4) + "°";
+          el("lunar-observer-coordinates").textContent = latitude.toFixed(4) + "°, " + longitude.toFixed(4) + "° · " + elevationMeters.toFixed(0) + " m";
+          el("lunar-observer-rise").textContent = eventLabel(result.rise);
+          el("lunar-observer-set").textContent = eventLabel(result.set);
+          el("lunar-observer-results").hidden = false;
+          observerStatus("Calculated locally · " + (Intl.DateTimeFormat().resolvedOptions().timeZone || "device time zone") + " · " + result.method);
+        } catch (error) {
+          observerStatus(error && error.message ? error.message : "Unable to calculate the Moon's local position.", true);
+        }
+      }
+      observerForm.addEventListener("submit", calculateObserver);
+      el("lunar-observer-now").addEventListener("click", () => {
+        el("lunar-observer-datetime").value = localInputValue(new Date());
+        calculateObserver();
+      });
+      el("lunar-observer-location").addEventListener("click", () => {
+        if (!root.navigator || !root.navigator.geolocation) {
+          observerStatus("Device location is not available in this browser. Enter coordinates manually.", true); return;
+        }
+        observerStatus("Waiting for your device's location permission…");
+        root.navigator.geolocation.getCurrentPosition(position => {
+          el("lunar-observer-latitude").value = position.coords.latitude.toFixed(6);
+          el("lunar-observer-longitude").value = position.coords.longitude.toFixed(6);
+          calculateObserver();
+        }, error => {
+          observerStatus(error.code === 1 ? "Location permission was denied. You can enter coordinates manually." : "Unable to obtain device location. Enter coordinates manually.", true);
+        }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+      });
+      el("lunar-observer-datetime").value = localInputValue(new Date());
+    }
     el("lunar-month").value = selectedMonth;
     updateLanguage();
     const timer = root.setInterval ? root.setInterval(render, 60000) : null;

@@ -2,3 +2,21 @@
 .lunar-calendar-heading{margin-top:20px}
 
 .lunar-visual-stage{display:flex;align-items:center;gap:clamp(20px,5vw,42px);padding:22px 26px;margin:22px 0 26px;border:1px solid rgba(192,166,112,.34);border-radius:22px;background:radial-gradient(ellipse at 22% 50%,rgba(190,163,109,.18),transparent 46%),linear-gradient(115deg,#101d1a,#172c25 62%,#101b1a);color:#f7efd9;overflow:hidden;position:relative;isolation:isolate}.lunar-visual-stage:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(226,205,158,.12);border-radius:50%;left:14px;top:50%;transform:translateY(-50%);z-index:-1}.lunar-moon-orbit{width:154px;height:154px;flex:0 0 154px;display:grid;place-items:center;position:relative}.lunar-moon-svg{width:124px;height:124px;overflow:visible;filter:drop-shadow(0 0 17px rgba(228,204,151,.22))}.lunar-moon-dark{fill:#25332e;stroke:#6b725f;stroke-width:.8}.lunar-moon-rim{fill:none;stroke:rgba(255,244,211,.56);stroke-width:1}.lunar-orbit-star{position:absolute;color:#d9c99f;opacity:.8}.star-one{top:8px;right:18px;font-size:17px}.star-two{bottom:16px;left:12px;font-size:26px}.star-three{top:26px;left:10px;font-size:13px}.lunar-visual-copy{display:grid;gap:8px;min-width:0}.lunar-visual-kicker{font-size:.72rem;letter-spacing:.16em;color:#c9b47e;font-weight:750}.lunar-visual-copy strong{font-family:Georgia,serif;font-size:clamp(1.45rem,3vw,2.2rem);font-weight:500;color:#fff6dc}.lunar-visual-caption{font-variant-numeric:tabular-nums;color:#e3d8bb}.lunar-visual-note{font-size:.78rem;color:#aab8ad}@media(max-width:520px){.lunar-visual-stage{gap:10px;padding:16px}.lunar-moon-orbit{width:116px;height:116px;flex-basis:116px}.lunar-moon-svg{width:100px;height:100px}.lunar-visual-copy strong{font-size:1.3rem}.lunar-visual-note{font-size:.7rem}}
+
+.lunar-observer-panel{margin:24px 0;padding:20px;border:1px solid var(--line,#d9d3c6);border-radius:18px;background:var(--card,#fff)}
+.lunar-observer-intro{max-width:760px;color:var(--muted,#68716c)}
+.lunar-observer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.lunar-observer-form label{display:grid;gap:6px;font-weight:650;font-size:.9rem}
+.lunar-observer-form input{width:100%;min-height:44px}
+.lunar-observer-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.lunar-observer-results{margin-top:14px}
+.lunar-observer-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lunar-observer-stats .lunar-stat{padding:12px}
+.lunar-observer-stats .lunar-stat strong{font-size:1.05rem}
+.lunar-observer-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.lunar-observer-events article{display:grid;gap:6px;padding:14px;border-radius:12px;background:var(--surface,#f3f0e8)}
+.lunar-observer-events article span{font-size:.86rem;color:var(--muted,#68716c)}
+.lunar-observer-events article strong{font-size:1rem;font-variant-numeric:tabular-nums}
+.lunar-observer-method{font-size:.82rem;color:var(--muted,#68716c);margin-top:12px}
+@media(max-width:600px){.lunar-observer-form,.lunar-observer-stats,.lunar-observer-events{grid-template-columns:1fr}.lunar-observer-actions>*{flex:1 1 100%}}
+@media(prefers-color-scheme:dark){.lunar-observer-panel{background:#182820;border-color:#40594c}.lunar-observer-events article{background:#21372c}}
