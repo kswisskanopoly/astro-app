@@ -44,6 +44,11 @@ jobs:
           test -f _site/numerology.html
           test -f _site/js/personal-insights-page.mjs
           test -f _site/personal-insights.css
+          test -f _site/src/moon-observatory.mjs
+          test -f _site/src/data/signs.mjs
+          test -f _site/vendor/astronomy.browser.min.js
+          grep -Fq 'id="moon-observatory"' _site/index.html
+          grep -Fq 'src/moon-observatory.mjs' _site/index.html
           touch _site/.nojekyll
 
       - name: Configure GitHub Pages
